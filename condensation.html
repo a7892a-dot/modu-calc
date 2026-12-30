@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>겨울철 결로·곰팡이 위험 자가진단기｜모두의 생활백서</title>
+  <meta name="description" content="실내 온도·상대습도·창문 표면 온도(또는 바깥 기온)를 넣으면 이슬점(Magnus 공식)으로 결로 위험 등급을 바로 계산하고, 오늘의 환기·습도 체크리스트를 저장해 주는 무료 자가진단기. 환경부·질병관리청·국토교통부 공식 기준.">
+  <meta name="theme-color" content="#FFF8F0">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://a7892a-dot.github.io/modu-calc/condensation.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="모두의 생활백서">
+  <meta property="og:title" content="겨울철 결로·곰팡이 위험 자가진단기｜모두의 생활백서">
+  <meta property="og:description" content="실내 온도·습도·표면 온도만 넣으면 이슬점으로 결로 위험도를 바로 계산. 오늘의 환기 체크리스트도 함께.">
+  <meta property="og:url" content="https://a7892a-dot.github.io/modu-calc/condensation.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="겨울철 결로·곰팡이 위험 자가진단기">
+  <meta name="twitter:description" content="실내 온도·습도·표면 온도로 이슬점을 계산해 결로 위험 등급과 오늘의 환기 체크리스트를 알려 드려요.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F97316'/%3E%3Cpath d='M32 13c7 11 14 18 14 26a14 14 0 0 1-28 0c0-8 7-15 14-26Z' fill='%23fff'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "겨울철 결로·곰팡이 위험 자가진단기",
+    "description": "실내 온도·상대습도·표면 온도를 입력해 이슬점(Magnus 공식)과 결로 위험 등급을 계산하고 오늘의 환기·습도 체크리스트를 제공하는 무료 도구",
+    "url": "https://a7892a-dot.github.io/modu-calc/condensation.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <style>
+    :root {
+      --cream: #FFF8F0;
+      --cream-deep: #FFF1E4;
+      --orange: #F97316;
+      --orange-dark: #C2410C;
+      --orange-soft: #FFF0E4;
+      --mint: #10B981;
+      --mint-deep: #047857;
+      --mint-soft: #ECFDF5;
+      --blue: #1C76DC;
+      --blue-soft: #EEF6FF;
+      --red: #DC2626;
+      --red-dark: #991B1B;
+      --red-soft: #FEF2F2;
+      --ink: #241C17;
+      --muted: #74675D;
+      --line: #F1E2D3;
+      --line-soft: #F7EDE3;
+      --white: #FFFFFF;
+      --shadow: 0 22px 60px rgba(120, 72, 30, 0.10);
+      --shadow-soft: 0 8px 26px rgba(120, 72, 30, 0.07);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 15px;
+      --font: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; color: var(--ink); font-family: var(--font);
+      background:
+        radial-gradient(ellipse at 4% 0%, rgba(249, 115, 22, 0.14), transparent 30rem),
+        radial-gradient(ellipse at 100% 16%, rgba(16, 185, 129, 0.10), transparent 28rem),
+        var(--cream);
+      min-height: 100vh; line-height: 1.5; word-break: keep-all;
+    }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    [hidden] { display: none !important; }
+    a { color: inherit; }
+    .skip-link { position: fixed; left: 16px; top: -80px; z-index: 100; padding: 10px 14px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; }
+    .skip-link:focus { top: 16px; }
+    .page { width: min(100%, 980px); margin: 0 auto; padding: 0 20px 32px; }
+
+    .site-header { padding-top: 18px; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 14px; flex: 0 0 42px; display: grid; place-items: center; color: #fff; background: linear-gradient(145deg, #FB923C 0%, #F97316 58%, #EA580C 100%); box-shadow: 0 8px 18px rgba(249, 115, 22, 0.28); }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+    .brand-text strong { font-size: 17px; font-weight: 850; letter-spacing: -0.035em; }
+    .brand-text small { margin-top: 2px; font-size: 10.5px; color: var(--muted); font-weight: 650; letter-spacing: 0.04em; }
+    .channel-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .channel { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.72); color: #5E4B3D; font-size: 11.5px; font-weight: 750; text-decoration: none; white-space: nowrap; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease; }
+    .channel svg { width: 14px; height: 14px; flex: 0 0 14px; }
+    .channel:hover { background: #fff; box-shadow: var(--shadow-soft); transform: translateY(-1px); }
+    .channel--youtube { color: #C2410C; }
+    .channel--blog { color: #047857; }
+
+    .hero { text-align: center; padding: 20px 0 18px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: center; padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.75); border: 1px solid #F5E4D5; color: #A35B29; font-size: 11.5px; font-weight: 750; letter-spacing: -0.01em; }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12); }
+    .eyebrow strong { color: var(--orange-dark); font-weight: 850; }
+    .hero h1 { margin: 11px 0 7px; font-size: clamp(29px, 4.6vw, 42px); line-height: 1.16; font-weight: 900; letter-spacing: -0.06em; }
+    .hero h1 span { color: var(--orange); position: relative; white-space: nowrap; }
+    .hero h1 span::after { content: ""; position: absolute; left: 2%; right: 0; bottom: 2px; height: 7px; z-index: -1; border-radius: 10px; background: rgba(249, 115, 22, 0.15); }
+    .hero p { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: 14px; line-height: 1.65; letter-spacing: -0.015em; }
+
+    .card { background: var(--white); border: 1px solid rgba(239, 219, 202, 0.92); border-radius: var(--radius-xl); padding: 24px; box-shadow: var(--shadow); position: relative; overflow: hidden; overflow: clip; margin-bottom: 16px; }
+    .card-kicker { display: block; margin-bottom: 2px; color: #B05B25; font-size: 11px; font-weight: 800; letter-spacing: 0.015em; }
+    .card-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .card-head h2 { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 850; letter-spacing: -0.045em; }
+    .card-head p { margin: 3px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .preset-btn { min-height: 38px; padding: 7px 12px; border-radius: 999px; border: 1.5px solid #EFDED0; background: #FFFBF7; color: #6E5B4C; font-size: 12px; font-weight: 800; cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+    .preset-btn:hover { border-color: #FDBA74; color: var(--orange-dark); background: #FFF8F1; }
+    .preset-btn:focus-visible, .action-btn:focus-visible, .mode-btn:focus-visible, .check-row:focus-within { outline: 3px solid rgba(249, 115, 22, 0.35); outline-offset: 2px; }
+
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .field { border: 1px solid #EFE1D4; border-radius: 18px; background: #FFFBF7; padding: 14px 14px 12px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { display: block; color: #3A2A20; font-size: 13px; font-weight: 850; letter-spacing: -0.03em; line-height: 1.4; }
+    .field .hint { display: block; margin-top: 2px; color: #8B7A6D; font-size: 11px; line-height: 1.5; }
+    .input-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+    .input-row input[type="number"] { width: 96px; min-height: 46px; padding: 0 10px; border: 1.5px solid #E4D2C2; border-radius: 13px; background: #fff; color: var(--ink); font-size: 18px; font-weight: 850; text-align: right; font-variant-numeric: tabular-nums; }
+    .input-row input[type="number"]:focus { outline: 3px solid rgba(249, 115, 22, 0.25); border-color: var(--orange); }
+    .input-row .unit { color: #7A6656; font-size: 13px; font-weight: 800; flex: 0 0 auto; }
+    .input-row input[type="range"] { flex: 1 1 auto; min-width: 60px; accent-color: var(--orange); height: 32px; }
+    .field select { width: 100%; min-height: 46px; margin-top: 9px; padding: 0 10px; border: 1.5px solid #E4D2C2; border-radius: 13px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 750; }
+    .field select:focus { outline: 3px solid rgba(249, 115, 22, 0.25); border-color: var(--orange); }
+
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: 15px; background: #FFF1E4; border: 1px solid #F5DEC9; margin-bottom: 12px; }
+    .mode-btn { min-height: 42px; border: 0; border-radius: 11px; background: transparent; color: #8A6A52; font-size: 12.5px; font-weight: 850; cursor: pointer; transition: background 0.15s, color 0.15s, box-shadow 0.15s; }
+    .mode-btn[aria-pressed="true"] { background: #fff; color: var(--orange-dark); box-shadow: 0 3px 10px rgba(120, 72, 30, 0.10); }
+    .method-note { margin: 10px 2px 0; color: #8C7B6E; font-size: 11.5px; line-height: 1.6; }
+    .method-note strong { color: #6E5543; font-weight: 800; }
+
+    /* Result */
+    .result-card { padding: 0; }
+    .result-inner { padding: 24px; }
+    .result-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .grade-pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; font-size: 16px; font-weight: 900; letter-spacing: -0.03em; }
+    .grade-pill .dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+    .grade-pill.safe { background: var(--mint-soft); color: var(--mint-deep); border: 1px solid #A7F3D0; }
+    .grade-pill.caution { background: #FFF7E6; color: #B45309; border: 1px solid #FDE68A; }
+    .grade-pill.danger { background: var(--red-soft); color: var(--red-dark); border: 1px solid #FCA5A5; }
+    .result-sub { color: var(--muted); font-size: 12px; font-weight: 650; }
+
+    .result-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .value-box { border-radius: 18px; padding: 14px 14px 12px; background: #FCF9F5; border: 1px solid #F3E6DA; min-width: 0; }
+    .value-box > span { display: block; color: #988879; font-size: 11px; font-weight: 700; }
+    .value-box strong { display: block; margin-top: 2px; color: #33251C; font-size: clamp(22px, 4vw, 30px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .value-box strong em { font-style: normal; font-size: 13px; font-weight: 800; color: #7A6553; margin-left: 2px; }
+    .value-box.is-dew strong { color: var(--blue); }
+    .value-box.is-surface strong { color: #3F2E23; }
+    .value-box.is-margin strong.safe { color: var(--mint-deep); }
+    .value-box.is-margin strong.caution { color: #B45309; }
+    .value-box.is-margin strong.danger { color: var(--red); }
+
+    .result-desc { margin: 14px 0 0; padding: 13px 15px; border-radius: 16px; background: #FFF8F0; border: 1px solid #F6E4D3; color: #55443A; font-size: 13px; line-height: 1.65; }
+    .result-desc strong { color: #33251C; font-weight: 850; }
+    .formula-box { margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: #F4F8FF; border: 1px solid #DBEAFE; color: #33506F; font-size: 11.5px; line-height: 1.65; }
+    .formula-box code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: #1E3A5F; word-break: break-word; }
+
+    .warning-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 7px; }
+    .warning-list li { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 13px; background: #FFF7E6; border: 1px solid #FDE68A; color: #854D0E; font-size: 12px; font-weight: 650; line-height: 1.55; }
+    .warning-list li.is-danger { background: var(--red-soft); border-color: #FCA5A5; color: var(--red-dark); }
+    .warning-list li.is-info { background: #F4F8FF; border-color: #DBEAFE; color: #33506F; }
+    .warning-list li svg { width: 16px; height: 16px; flex: 0 0 16px; margin-top: 1px; }
+
+    .action-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .action-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 0 18px; border-radius: 14px; font-size: 13.5px; font-weight: 850; letter-spacing: -0.025em; cursor: pointer; border: 1.5px solid transparent; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+    .action-btn svg { width: 17px; height: 17px; flex: 0 0 17px; }
+    .action-btn.primary { flex: 1 1 230px; color: #fff; background: linear-gradient(135deg, #FB923C 0%, #F97316 58%, #EA580C 100%); box-shadow: 0 8px 20px rgba(249, 115, 22, 0.28); }
+    .action-btn.primary:hover { transform: translateY(-1px); }
+    .action-btn.primary.is-copied { background: linear-gradient(135deg, #34D399 0%, #10B981 58%, #059669 100%); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.26); }
+    .action-btn.ghost { flex: 0 1 auto; background: #FFFBF7; border-color: #EFDED0; color: #7A6656; }
+    .action-btn.ghost:hover { border-color: #FDBA74; color: var(--orange-dark); background: #FFF8F1; }
+    .action-btn.ghost.is-arming { border-color: #FCA5A5; background: var(--red-soft); color: #B91C1C; }
+    .action-status { min-height: 18px; margin: 10px 2px 0; color: #8B7767; font-size: 11.5px; font-weight: 650; line-height: 1.5; }
+    .action-status.is-ok { color: var(--mint-deep); font-weight: 750; }
+    .action-status.is-warn { color: #B45309; font-weight: 750; }
+
+    /* Checklist */
+    .check-progress-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .check-progress-number { display: flex; align-items: baseline; gap: 3px; color: var(--orange); font-variant-numeric: tabular-nums; }
+    .check-progress-number strong { font-size: 34px; line-height: 1; font-weight: 900; letter-spacing: -0.05em; }
+    .check-progress-number span { font-size: 12px; font-weight: 800; color: #7A6553; }
+    .check-fraction { padding: 5px 10px; border-radius: 999px; background: #FFF4E8; border: 1px solid #FAD7B5; color: #9A4E16; font-size: 12px; font-weight: 850; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .check-track { height: 13px; margin-top: 11px; border-radius: 999px; background: #F6E7D8; overflow: hidden; box-shadow: inset 0 1px 2px rgba(120, 72, 30, 0.10); }
+    .check-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #FDBA74 0%, #F97316 55%, #EA580C 100%); transition: width 0.3s ease; }
+    .check-fill.is-complete { background: linear-gradient(90deg, #34D399 0%, #10B981 55%, #059669 100%); }
+    .check-date { margin-top: 8px; color: #8B7A6D; font-size: 11.5px; }
+    .check-list { display: grid; gap: 8px; margin-top: 14px; }
+    .check-item { border: 1px solid #EFE1D4; border-radius: 17px; background: #FFFBF7; transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease; }
+    .check-item:hover { border-color: #F8C99D; }
+    .check-item.is-checked { border-color: #9FE3C5; background: #F4FEF9; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.07); }
+    .check-row { display: flex; align-items: flex-start; gap: 11px; padding: 12px 14px; border-radius: 17px; cursor: pointer; }
+    .check-input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+    .check-box { position: relative; flex: 0 0 22px; width: 22px; height: 22px; margin-top: 1px; border-radius: 7px; border: 1.5px solid #D8C6B5; background: #fff; transition: all 0.15s ease; }
+    .check-input:checked + .check-box { border-color: var(--mint); background: var(--mint); }
+    .check-input:checked + .check-box::after { content: ""; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.2px 2.2px 0; transform: rotate(45deg); }
+    .check-input:focus-visible + .check-box { outline: 3px solid rgba(16, 185, 129, 0.30); outline-offset: 2px; }
+    .check-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; line-height: 1.5; }
+    .check-title { color: #33251C; font-size: 13.5px; font-weight: 850; letter-spacing: -0.035em; line-height: 1.45; }
+    .check-input:checked ~ .check-body .check-title { color: #6C7E73; }
+    .check-desc { color: #6B5B50; font-size: 11.5px; font-weight: 550; line-height: 1.6; }
+    .meta-pill { display: inline-flex; align-self: flex-start; margin-top: 3px; padding: 2px 7px; border-radius: 999px; background: #FFF1E3; border: 1px solid #FED7AA; color: #B45309; font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .meta-pill.mint { background: #E9FBF4; border-color: #A7F3D0; color: #047857; }
+    .meta-pill.blue { background: var(--blue-soft); border-color: #BFDBFE; color: #1D4ED8; }
+
+    /* Safety */
+    .safety-card { background: #FFF8F7; border-color: #FCD5D2; }
+    .safety-card .card-kicker { color: var(--red); }
+    .safety-list { margin: 0; padding-left: 18px; color: #5B3A38; font-size: 13px; line-height: 1.7; }
+    .safety-list li + li { margin-top: 4px; }
+    .safety-list strong { color: var(--red-dark); font-weight: 850; }
+
+    /* Sources & links */
+    .source-list { margin: 0; padding-left: 18px; color: #5E4D42; font-size: 12px; line-height: 1.7; }
+    .source-list li + li { margin-top: 3px; }
+    .source-list a, .inline-source { color: #9A4E16; font-weight: 750; text-decoration: underline; text-underline-offset: 2px; }
+    .disclaimer { margin: 12px 0 0; padding: 11px 13px; border-radius: 13px; background: #FFF8F0; border: 1px solid #F6E4D3; color: #786557; font-size: 11.5px; line-height: 1.65; }
+    .link-grid { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 12px; }
+    .link-card { display: flex; align-items: center; gap: 11px; padding: 13px 14px; border-radius: 16px; border: 1px solid #EFE1D4; background: #FFFBF7; text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+    .link-card:hover { transform: translateY(-1px); border-color: #FDBA74; box-shadow: var(--shadow-soft); }
+    .link-icon { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 12px; display: grid; place-items: center; background: #FFF0E4; color: var(--orange-dark); }
+    .link-icon svg { width: 20px; height: 20px; }
+    .link-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; line-height: 1.4; }
+    .link-copy strong { color: #3A2A20; font-size: 13px; font-weight: 850; letter-spacing: -0.03em; }
+    .link-copy small { color: #8D7C6F; font-size: 11px; font-weight: 650; }
+    .link-arrow { flex: 0 0 auto; color: #C9B09B; font-weight: 900; font-size: 15px; }
+
+    .site-footer { margin-top: 20px; }
+    .footer-card { display: grid; gap: 12px; padding: 20px 22px; border-radius: 24px; color: #F4E9DF; background: radial-gradient(ellipse at 92% 0%, rgba(249, 115, 22, 0.28), transparent 19rem), linear-gradient(135deg, #30231C 0%, #261C17 100%); box-shadow: 0 18px 44px rgba(48, 35, 28, 0.18); }
+    .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+    .footer-brand .brand-mark { width: 34px; height: 34px; flex-basis: 34px; border-radius: 11px; box-shadow: none; }
+    .footer-brand .brand-mark svg { width: 20px; height: 20px; }
+    .footer-brand strong { display: block; color: #fff; font-size: 15px; font-weight: 850; letter-spacing: -0.03em; }
+    .footer-brand small { display: block; margin-top: 1px; color: #C5B5A8; font-size: 10.5px; font-weight: 600; }
+    .footer-links { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .footer-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: #F9E7D8; font-size: 11px; font-weight: 700; text-decoration: none; }
+    .footer-link:hover { background: rgba(255,255,255,0.12); }
+    .footer-disclaimer { margin: 0; color: #CDBEB1; font-size: 11px; line-height: 1.68; }
+    .footer-disclaimer strong { color: #F4D7BF; font-weight: 750; }
+    .footer-meta { margin: 0; color: #9E8C7E; font-size: 10.5px; line-height: 1.55; }
+    .noscript { margin: 16px auto; padding: 14px 16px; max-width: 700px; border-radius: 14px; background: #FFF7E8; border: 1px solid #FDE3A7; color: #92400E; font-size: 13px; text-align: center; }
+
+    @media (min-width: 600px) { .link-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) {
+      .page { padding-left: 14px; padding-right: 14px; }
+      .card, .result-inner { padding: 19px 17px; }
+      .card { border-radius: 24px; }
+      .brand-text small { display: none; }
+      .channel { padding: 7px 8px; }
+      .channel span { display: none; }
+      .channel svg { width: 16px; height: 16px; flex-basis: 16px; }
+      .field-grid { grid-template-columns: 1fr; }
+      .field { padding: 13px 12px 11px; }
+      .result-values { grid-template-columns: 1fr; }
+      .value-box { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 11px 13px; }
+      .value-box strong { margin-top: 0; font-size: 24px; }
+      .action-btn.ghost { flex: 1 1 100%; }
+      .mode-btn { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#calculator">자가진단기 바로가기</a>
+  <div class="page">
+    <header class="site-header">
+      <div class="brand-row">
+        <a class="brand" href="index.html" aria-label="모두의 생활백서 생활 계산기 홈">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5c3.4 5.2 6.6 8.3 6.6 12.2a6.6 6.6 0 0 1-13.2 0c0-3.9 3.2-7 6.6-12.2Z" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 15.2c.3 1.3 1.2 2.1 2.5 2.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-text">
+            <strong>모두의 생활백서</strong>
+            <small>MODU LIFE LAB · 생활 도구</small>
+          </span>
+        </a>
+        <nav class="channel-links" aria-label="모두의 생활백서 공식 채널">
+          <a class="channel channel--youtube" href="https://youtube.com/@TV-zd8pb" target="_blank" rel="noopener noreferrer" aria-label="모두의 생활백서 유튜브 채널">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="m10.2 9.3 4.8 2.7-4.8 2.7V9.3Z" fill="currentColor"/></svg><span>유튜브</span>
+          </a>
+          <a class="channel channel--blog" href="https://modu-living-pick.blogspot.com/" target="_blank" rel="noopener noreferrer" aria-label="모두의 생활백서 구글 블로그">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 4.5h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>블로그</span>
+          </a>
+          <a class="channel channel--blog" href="https://a3365a.tistory.com/" target="_blank" rel="noopener noreferrer" aria-label="모두의 생활백서 티스토리 블로그">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.5h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8.5h7.6M12 8.5v8.5M9.4 13h5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>티스토리</span>
+          </a>
+        </nav>
+      </div>
+      <div class="hero">
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span> 겨울철 결로·곰팡이 예방 · <strong>이슬점 계산</strong></div>
+        <h1>우리 집 결로, <span>위험할까?</span></h1>
+        <p>실내 온도·습도와 창문 표면 온도를 넣으면 이슬점(Magnus 공식)으로 결로 위험 등급을 바로 계산해 드려요. 오늘의 환기 체크리스트도 이 브라우저에 저장돼요.</p>
+      </div>
+    </header>
+
+    <main id="main">
+      <noscript><div class="noscript">계산과 체크리스트 저장을 사용하려면 브라우저에서 JavaScript를 허용해 주세요.</div></noscript>
+
+      <section class="card" id="calculator" aria-labelledby="calc-title">
+        <div class="card-head">
+          <div>
+            <span class="card-kicker">① 실내·표면 온도 입력</span>
+            <h2 id="calc-title">우리 집 숫자를 넣어 보세요</h2>
+            <p>온습도계가 없으면 가까운 값으로 먼저 확인해 봐도 좋아요.</p>
+          </div>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="상황별 예시 채우기">
+          <button class="preset-btn" type="button" data-preset="living">겨울 거실 20℃ · 50%</button>
+          <button class="preset-btn" type="button" data-preset="bath">목욕 후 24℃ · 70%</button>
+          <button class="preset-btn" type="button" data-preset="cold">한파 창가 22℃ · 50% · −10℃</button>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="indoor-temp">실내 온도</label>
+            <span class="hint">겨울 권장 18~21℃ (환경부)</span>
+            <div class="input-row">
+              <input type="number" id="indoor-temp" min="5" max="35" step="0.5" value="20" inputmode="decimal">
+              <span class="unit">℃</span>
+              <input type="range" id="indoor-temp-range" min="5" max="35" step="0.5" value="20" aria-label="실내 온도 슬라이더">
+            </div>
+          </div>
+          <div class="field">
+            <label for="indoor-rh">실내 상대습도</label>
+            <span class="hint">겨울 권장 40~60% (질병관리청 40~50%)</span>
+            <div class="input-row">
+              <input type="number" id="indoor-rh" min="10" max="95" step="1" value="50" inputmode="numeric">
+              <span class="unit">%</span>
+              <input type="range" id="indoor-rh-range" min="10" max="95" step="1" value="50" aria-label="실내 상대습도 슬라이더">
+            </div>
+          </div>
+          <div class="field full">
+            <div class="mode-switch" role="group" aria-label="표면 온도 입력 방식">
+              <button class="mode-btn" type="button" id="mode-direct" aria-pressed="true">표면 온도 직접 입력</button>
+              <button class="mode-btn" type="button" id="mode-estimate" aria-pressed="false">바깥 기온으로 추정</button>
+            </div>
+
+            <div id="direct-panel">
+              <label for="surface-temp">창문·벽 표면 온도</label>
+              <span class="hint">적외선 온도계로 창유리·창틀을 재면 더 정확해요. 모르면 ‘바깥 기온으로 추정’을 선택하세요.</span>
+              <div class="input-row">
+                <input type="number" id="surface-temp" min="-20" max="35" step="0.5" value="12" inputmode="decimal">
+                <span class="unit">℃</span>
+                <input type="range" id="surface-temp-range" min="-20" max="35" step="0.5" value="12" aria-label="표면 온도 슬라이더">
+              </div>
+            </div>
+
+            <div id="estimate-panel" hidden>
+              <div class="field-grid" style="margin-top:2px;">
+                <div>
+                  <label for="outdoor-temp">바깥 기온</label>
+                  <span class="hint">오늘 최저·현재 기온</span>
+                  <div class="input-row">
+                    <input type="number" id="outdoor-temp" min="-30" max="20" step="1" value="-10" inputmode="decimal">
+                    <span class="unit">℃</span>
+                  </div>
+                </div>
+                <div>
+                  <label for="tdr-select">단열·위치 기준</label>
+                  <span class="hint">국토교통부 설계기준 TDR 참고</span>
+                  <select id="tdr-select">
+                    <option value="0.18">유리 중앙부 · 서울 기준 0.18</option>
+                    <option value="0.24">유리 모서리 · 서울 기준 0.24</option>
+                    <option value="0.28">창틀·창짝 · 서울 기준 0.28</option>
+                    <option value="0.45">단열 취약·단창(가정 0.45)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <p class="method-note" id="surface-method-note"><strong>직접 입력 모드</strong> · 입력한 표면 온도를 그대로 사용해요.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card result-card" aria-labelledby="result-title">
+        <div class="result-inner">
+          <div class="result-top">
+            <div>
+              <span class="card-kicker">② 자가진단 결과</span>
+              <h2 id="result-title" style="margin:0;font-size:20px;line-height:1.25;font-weight:850;letter-spacing:-0.045em;">이슬점과 결로 위험 등급</h2>
+            </div>
+            <div class="grade-pill safe" id="grade-pill" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="grade-text">안전</span></div>
+          </div>
+
+          <div class="result-values">
+            <div class="value-box is-dew"><span>이슬점 (Td)</span><strong><span id="dew-point">9.3</span><em>℃</em></strong></div>
+            <div class="value-box is-surface"><span>표면 온도</span><strong><span id="surface-out">12.0</span><em>℃</em></strong></div>
+            <div class="value-box is-margin"><span>표면 − 이슬점</span><strong id="margin-out" class="safe">+2.7<em>℃</em></strong></div>
+          </div>
+
+          <p class="result-desc" id="result-desc" aria-live="polite"><strong>주의</strong> · 표면 온도가 이슬점에 3℃ 이내로 가까워요. 창문에 물방울이 맺히기 시작할 수 있어요.</p>
+
+          <div class="formula-box">
+            <strong>Magnus 공식</strong> (Alduchov &amp; Eskridge, 1996 / −45~60℃)<br>
+            <code>γ = ln(RH/100) + 17.62 × T ÷ (243.12 + T)</code><br>
+            <code>Td = 243.12 × γ ÷ (17.62 − γ)</code><br>
+            <span id="formula-value">γ = 0.4041 · RH 50% · T 20℃ → Td 9.3℃</span>
+          </div>
+
+          <ul class="warning-list" id="warning-list" aria-live="polite"></ul>
+
+          <div class="action-row">
+            <button class="action-btn primary" id="copy-result" type="button">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8.5" y="8.5" width="10.5" height="10.5" rx="2.4" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 8.5V6.8a2.3 2.3 0 0 0-2.3-2.3H6.8a2.3 2.3 0 0 0-2.3 2.3v6.4a2.3 2.3 0 0 0 2.3 2.3h1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span id="copy-result-label">결과·링크 복사</span>
+            </button>
+            <button class="action-btn ghost" id="reset-inputs" type="button">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5.5 12a6.5 6.5 0 1 0 2-4.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5 5.5v3.2h3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>기본값으로 되돌리기</span>
+            </button>
+          </div>
+          <p class="action-status" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="card" id="checklist" aria-labelledby="check-title">
+        <div class="check-progress-top">
+          <div>
+            <span class="card-kicker">③ 오늘의 환기·습도 체크리스트</span>
+            <h2 id="check-title" style="margin:0;font-size:20px;line-height:1.25;font-weight:850;letter-spacing:-0.045em;">오늘 챙긴 루틴</h2>
+            <p class="check-date" id="check-date">2026년 12월 30일 (KST) · 매일 새로 시작해요</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;">
+            <div class="check-progress-number"><strong id="check-percent">0%</strong><span>완료</span></div>
+            <div class="check-fraction" id="check-fraction">0 / 7</div>
+          </div>
+        </div>
+        <div class="check-track" id="check-track" role="progressbar" aria-label="오늘의 환기 체크리스트 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="check-fill" id="check-fill"></div></div>
+
+        <div class="check-list" id="check-list">
+          <div class="check-item"><label class="check-row"><input class="check-input" type="checkbox" id="chk-morning" data-key="morning"><span class="check-box" aria-hidden="true"></span><span class="check-body"><span class="check-title">기상 후 창문 열고 맞통풍 10분 이상</span><span class="check-desc">두 개의 창문을 함께 열면 공기가 더 잘 바뀌어요.</span><span class="meta-pill blue">질병관리청</span></span></label></div>
+          <div class="check-item"><label class="check-row"><input class="check-input" type="checkbox" id="chk-afternoon" data-key="afternoon"><span class="check-box" aria-hidden="true"></span><span class="check-body"><span class="check-title">오전 10시~오후 7시 사이 두 번째 환기 10~30분</span><span class="check-desc">하루 3번, 2~3시간 간격이 기준이에요.</span><span class="meta-pill blue">질병관리청 · 환경부</span></span></label></div>
+          <div class="check-item"><label class="check-row"><input class="check-input" type="checkbox" id="chk-night" data-key="night"><span class="check-box" aria-hidden="true"></span><span class="check-body"><span class="check-title">취침 전 짧게 환기하기</span><span class="check-desc">8시간 주기로 하루 3번 환기를 권장해요.</span><span class="meta-pill blue">환경부 · 질병관리청</span></span></label></div>
+          <div class="check-item"><label class="check-row"><input class="check-input" type="checkbox" id="chk-humidity" data-key="humidity"><span class="check-box" aria-hidden="true"></span><span class="check-body"><span class="check-title">실내 온도 18~21℃ · 습도 40~60% 확인</span><span class="check-desc">결로 저감 목표는 습도 50% 이하 (국토교통부).</span><span class="meta-pill mint">환경부</span></span></label></div>
+          <div class="check-item"><label class="check-row"><input class="check-input" type="checkbox" id="chk-wipe" data-key="wipe"><span class="check-box" aria-hidden="true"></span><span class="check-body"><span class="check-title">창문·창틀 물기 바로 닦고 말리기</span><span class="check-desc">선풍기·제습기로 건조하고 습기가 남지 않게 해요.</span><span class="meta-pill">국토교통부</span></span></label></div>
+          <div class="check-item"><label class="check-row"><input class="check-input" type="checkbox" id="chk-bath" data-key="bath"><span class="check-box" aria-hidden="true"></span><span class="check-body"><span class="check-title">샤워 후 문 닫고 환풍기 20분 이상</span><span class="check-desc">조리 중에는 후드 가동, 가습기 사용 전후 10분 환기.</span><span class="meta-pill">국토교통부</span></span></label></div>
+          <div class="check-item"><label class="check-row"><input class="check-input" type="checkbox" id="chk-mold" data-key="mold"><span class="check-box" aria-hidden="true"></span><span class="check-body"><span class="check-title">가구 벽에서 띄우고 곰팡이 흔적 확인</span><span class="check-desc">제거 시 환기 + 고무장갑·마스크, 락스와 산성 세제는 절대 섞지 마세요.</span><span class="meta-pill">환경부 · LH</span></span></label></div>
+        </div>
+
+        <div class="action-row">
+          <button class="action-btn ghost" id="reset-checklist" type="button" style="flex:1 1 200px;">오늘 체크 초기화</button>
+        </div>
+        <p class="action-status" id="check-status" role="status" aria-live="polite">체크 상태는 이 브라우저(localStorage)에만 저장돼요.</p>
+      </section>
+
+      <section class="card safety-card" aria-labelledby="safety-title">
+        <span class="card-kicker">⚠ 꼭 지켜 주세요</span>
+        <h2 id="safety-title" style="margin:0 0 8px;font-size:20px;line-height:1.25;font-weight:850;letter-spacing:-0.045em;">곰팡이 제거 시 안전 주의</h2>
+        <ul class="safety-list">
+          <li><strong>락스(차아염소산나트륨)는 절대 섞지 마세요.</strong> 식초·구연산 같은 산성 세제, 뜨거운 물, 암모니아가 든 표백제와 섞으면 <strong>염소가스</strong>가 발생할 수 있어요.</li>
+          <li>락스는 <strong>차가운 물에 충분히 희석</strong>해 쓰고, 제품 라벨의 용도·용량·주의사항을 따르세요.</li>
+          <li>환기가 되는 상태에서 <strong>고무장갑·마스크</strong>를 착용하고, 밀폐된 공간에서는 사용하지 마세요.</li>
+          <li>눈·피부에 닿으면 즉시 물로 씻고, 증상이 있으면 제품 표시사항을 지참해 의사와 상담하세요.</li>
+        </ul>
+        <p class="disclaimer" style="margin-top:12px;">출처: <a class="inline-source" href="https://www.ndmi.go.kr/home/sub.do?menukey=6033&mode=view&no=1888148" target="_blank" rel="noopener">국립재난안전연구원 실증(2025)</a> · <a class="inline-source" href="https://www.kca.go.kr/home/sub.do?menukey=4002&mode=view&no=1003385555" target="_blank" rel="noopener">한국소비자원(2022)</a> · <a class="inline-source" href="https://www.ehtis.or.kr/cmn/sym/mnu/mpm/111021211/htmlCnView.do" target="_blank" rel="noopener">환경부 곰팡이 관리</a></p>
+      </section>
+
+      <section class="card" aria-labelledby="source-title">
+        <span class="card-kicker">④ 근거 자료</span>
+        <h2 id="source-title" style="margin:0 0 8px;font-size:20px;line-height:1.25;font-weight:850;letter-spacing:-0.045em;">공식 기준과 계산 근거</h2>
+        <ul class="source-list">
+          <li><a href="https://www.ehtis.or.kr/cmn/sym/mnu/mpm/60001024/htmlMenuView.do" target="_blank" rel="noopener">환경부·국립환경과학원, 「주택 실내공기질 관리를 위한 매뉴얼」</a> — 적정 18~22℃·40~60%, 겨울 18~21℃·40%, 환기 하루 3회 이상</li>
+          <li><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=2048" target="_blank" rel="noopener">질병관리청 국가건강정보포털, 「겨울철 한파대비 건강수칙」</a> — 18~20℃, 하루 3번 10~30분, 습도 40~50%</li>
+          <li><a href="https://www.molit.go.kr/USR/policyData/m_34681/dtl.jsp?id=4099" target="_blank" rel="noopener">국토교통부, 「결로 저감 위한 공동주택 생활환경 홍보물」(2016)</a> — 결로 즉시 제거, 환풍기 20분 이상, 습도 50% 이하</li>
+          <li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148909591" target="_blank" rel="noopener">정책브리핑(국립환경과학원), 「실내생활 늘어나는 겨울철, 공기질 관리 어떻게?」</a> — 맞통풍 하루 3회 이상, 1회 30분 이상</li>
+          <li><a href="https://law.go.kr/admRulLsInfoP.do?admRulSeq=2100000067930" target="_blank" rel="noopener">국토교통부 고시 「공동주택 결로 방지를 위한 설계기준」 별표 1</a> — 부위별 온도차이비율(TDR) 기준</li>
+          <li><a href="https://heri.lh.or.kr/housing/viewMenu?housingmenuid=008&menuid=001009001" target="_blank" rel="noopener">LH APT-hi, 「실내 결로가 발생하는 이유와 방지 대책」</a> — 이슬점 아래 표면에서 결로, 습도 80% 이상 지속 시 곰팡이 서식 가능</li>
+          <li><a href="https://www.kca.go.kr/webzine/board/view?div=kca_2512&linkId=948&menuId=MENU00306" target="_blank" rel="noopener">한국소비자원 소비자시대, 「겨울철 결로 현상은 이렇게 대비해요」</a> — 18~20℃·40~60%, 짧은 환기 10분 내외</li>
+        </ul>
+        <p class="disclaimer">
+          <strong>참고용 안내</strong> · 이슬점은 개선된 Magnus 공식(계수 17.62 / 243.12)으로 계산한 근사값이고, 실제 결로·곰팡이 발생은 단열·기밀·외풍·생활 습관에 따라 달라집니다. ‘바깥 기온으로 추정’의 표면 온도는 국토교통부 설계기준 TDR(서울 중부2 기준 유리 중앙 0.18·유리 모서리 0.24·창틀·창짝 0.28, 단열 취약 0.45는 가정)로 계산한 <strong>참고값</strong>이며 실측값이 아닙니다. 정확한 표면 온도는 적외선 온도계로 측정하세요. 공식 자료 확인일: 2026-12-30.
+        </p>
+      </section>
+
+      <section class="card" aria-labelledby="more-title">
+        <span class="card-kicker">더 보기</span>
+        <h2 id="more-title" style="margin:0 0 2px;font-size:20px;line-height:1.25;font-weight:850;letter-spacing:-0.045em;">함께 보면 좋은 생활 도구</h2>
+        <div class="link-grid">
+          <a class="link-card" href="https://modu-living-pick.blogspot.com/" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 4.5h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <span class="link-copy"><strong>모두의 생활백서 구글 블로그</strong><small>결로·곰팡이 예방 총정리 글 보기</small></span><span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="link-card" href="checklist.html">
+            <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4.5h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12 2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="link-copy"><strong>2026 연말정산 누락 방지 체크리스트</strong><small>19개 항목 진행률·자동 저장</small></span><span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="link-card" href="index.html">
+            <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="3.5" width="15" height="17" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h2M12 12h2M16 12h.1M8 16h2M12 16h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="link-copy"><strong>생활 계산기 3종</strong><small>자동차세 연납 · 최저임금 · 겨울 난방비</small></span><span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="link-card" href="https://youtube.com/@TV-zd8pb" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="m10.2 9.3 4.8 2.7-4.8 2.7V9.3Z" fill="currentColor"/></svg></span>
+            <span class="link-copy"><strong>모두의 생활백서 유튜브</strong><small>Shorts로 1분 만에 보기</small></span><span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-card">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5c3.4 5.2 6.6 8.3 6.6 12.2a6.6 6.6 0 0 1-13.2 0c0-3.9 3.2-7 6.6-12.2Z" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <div><strong>모두의 생활백서</strong><small>생활꿀팁·절약 노하우 · 무료 생활 도구</small></div>
+          </div>
+          <div class="footer-links">
+            <a class="footer-link" href="https://youtube.com/@TV-zd8pb" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a class="footer-link" href="https://modu-living-pick.blogspot.com/" target="_blank" rel="noopener noreferrer">블로그</a>
+            <a class="footer-link" href="https://a3365a.tistory.com/" target="_blank" rel="noopener noreferrer">티스토리</a>
+          </div>
+        </div>
+        <p class="footer-disclaimer"><strong>안내</strong> · 체크 상태는 방문자의 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다. 이 도구는 공식 자료를 정리한 참고용 자가진단기로, 의료·시공·곰팡이 제거 업체의 전문 자문을 대신하지 않습니다.</p>
+        <p class="footer-meta">공식 자료 확인일 2026-12-30 · GitHub Pages 정적 도구 · 외부 스크립트·트래커 없음</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      var STORE_KEY = "modu-condensation-checklist-v1";
+      var SHARE_URL = "https://a7892a-dot.github.io/modu-calc/condensation.html";
+
+      var indoorTemp = document.getElementById("indoor-temp");
+      var indoorTempRange = document.getElementById("indoor-temp-range");
+      var indoorRh = document.getElementById("indoor-rh");
+      var indoorRhRange = document.getElementById("indoor-rh-range");
+      var surfaceTemp = document.getElementById("surface-temp");
+      var surfaceTempRange = document.getElementById("surface-temp-range");
+      var outdoorTemp = document.getElementById("outdoor-temp");
+      var tdrSelect = document.getElementById("tdr-select");
+      var modeDirect = document.getElementById("mode-direct");
+      var modeEstimate = document.getElementById("mode-estimate");
+      var directPanel = document.getElementById("direct-panel");
+      var estimatePanel = document.getElementById("estimate-panel");
+      var methodNote = document.getElementById("surface-method-note");
+
+      var gradePill = document.getElementById("grade-pill");
+      var gradeText = document.getElementById("grade-text");
+      var dewOut = document.getElementById("dew-point");
+      var surfaceOut = document.getElementById("surface-out");
+      var marginOut = document.getElementById("margin-out");
+      var resultDesc = document.getElementById("result-desc");
+      var formulaValue = document.getElementById("formula-value");
+      var warningList = document.getElementById("warning-list");
+      var copyResultBtn = document.getElementById("copy-result");
+      var copyResultLabel = document.getElementById("copy-result-label");
+      var copyStatus = document.getElementById("copy-status");
+      var resetInputsBtn = document.getElementById("reset-inputs");
+
+      var checkInputs = Array.prototype.slice.call(document.querySelectorAll(".check-input"));
+      var checkPercent = document.getElementById("check-percent");
+      var checkFraction = document.getElementById("check-fraction");
+      var checkTrack = document.getElementById("check-track");
+      var checkFill = document.getElementById("check-fill");
+      var checkDate = document.getElementById("check-date");
+      var resetChecklistBtn = document.getElementById("reset-checklist");
+      var checkStatus = document.getElementById("check-status");
+
+      var mode = "direct";
+
+      function clamp(v, min, max) {
+        return Math.min(max, Math.max(min, v));
+      }
+      function num(el, fallback) {
+        var v = parseFloat(el.value);
+        return isFinite(v) ? v : fallback;
+      }
+      function dewPoint(t, rh) {
+        var g = Math.log(rh / 100) + (17.62 * t) / (243.12 + t);
+        var td = (243.12 * g) / (17.62 - g);
+        return { td: td, gamma: g };
+      }
+      function kstToday() {
+        return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+      }
+      function kstLabel(iso) {
+        var p = iso.split("-");
+        return p[0] + "년 " + parseInt(p[1], 10) + "월 " + parseInt(p[2], 10) + "일 (KST)";
+      }
+
+      function getValues() {
+        var t = clamp(num(indoorTemp, 20), 5, 35);
+        var rh = clamp(num(indoorRh, 50), 10, 95);
+        var surf;
+        var tdr = null;
+        var out = null;
+        if (mode === "direct") {
+          surf = clamp(num(surfaceTemp, 12), -20, 35);
+        } else {
+          out = clamp(num(outdoorTemp, -10), -30, 20);
+          tdr = parseFloat(tdrSelect.value);
+          surf = t - tdr * (t - out);
+          if (surf > t) surf = t;
+        }
+        return { t: t, rh: rh, surf: surf, tdr: tdr, out: out };
+      }
+
+      function riskOf(surf, td) {
+        var margin = surf - td;
+        if (margin <= 0) return "danger";
+        if (margin <= 3) return "caution";
+        return "safe";
+      }
+
+      var GRADE = {
+        safe: { text: "안전", desc: "<strong>안전</strong> · 표면 온도가 이슬점보다 3℃ 이상 높아요. 지금처럼 환기와 습도만 유지해 주세요." },
+        caution: { text: "주의", desc: "<strong>주의</strong> · 표면 온도가 이슬점에 3℃ 이내로 가까워요. 창문에 물방울이 맺히기 시작할 수 있어요." },
+        danger: { text: "위험", desc: "<strong>위험</strong> · 표면 온도가 이슬점 이하예요. 지금 바로 결로가 생길 수 있으니 환기·제습하고 물기를 닦아 주세요." }
+      };
+
+      function render() {
+        var v = getValues();
+        var dp = dewPoint(v.t, v.rh);
+        var td = dp.td;
+        var margin = v.surf - td;
+        var level = riskOf(v.surf, td);
+
+        dewOut.textContent = td.toFixed(1);
+        surfaceOut.textContent = v.surf.toFixed(1);
+        var sign = margin >= 0 ? "+" : "";
+        marginOut.className = level;
+        marginOut.innerHTML = sign + margin.toFixed(1) + "<em>℃</em>";
+
+        gradePill.className = "grade-pill " + level;
+        gradeText.textContent = GRADE[level].text;
+        resultDesc.innerHTML = GRADE[level].desc;
+
+        formulaValue.textContent = "γ = " + dp.gamma.toFixed(4) + " · RH " + v.rh + "% · T " + v.t + "℃ → Td " + td.toFixed(1) + "℃";
+
+        if (mode === "direct") {
+          methodNote.innerHTML = "<strong>직접 입력 모드</strong> · 입력한 표면 온도 <b>" + v.surf.toFixed(1) + "℃</b>를 그대로 사용해요.";
+        } else {
+          methodNote.innerHTML = "<strong>바깥 기온 추정</strong> · 실내 " + v.t + "℃ − TDR " + v.tdr.toFixed(2) + " × (실내 " + v.t + "℃ − 바깥 " + v.out + "℃) = 표면 <b>" + v.surf.toFixed(1) + "℃</b> (설계기준 기반 참고값)";
+        }
+
+        var warns = [];
+        if (level === "danger") {
+          warns.push({ cls: "is-danger", text: "표면 온도가 이슬점 이하예요. 창문·벽 물기를 바로 닦고 선풍기·제습기로 말려 주세요." });
+        }
+        if (v.rh >= 80) {
+          warns.push({ cls: "is-danger", text: "실내 습도가 80% 이상이에요. 결로가 없어도 곰팡이가 서식할 수 있어요(LH)." });
+        } else if (v.rh > 60) {
+          warns.push({ cls: "", text: "습도가 권장 상한 60%를 넘었어요. 가습기를 줄이거나 환기로 습도를 낮춰 주세요." });
+        } else if (v.rh < 40) {
+          warns.push({ cls: "is-info", text: "습도가 40% 미만이면 건조할 수 있어요. 실내 습도 40~60%를 권장해요(환경부)." });
+        }
+        if (v.t > 22) {
+          warns.push({ cls: "", text: "실내 온도가 22℃를 넘으면 이슬점도 함께 올라가요. 겨울 권장 18~21℃를 확인해 주세요." });
+        } else if (v.t < 18) {
+          warns.push({ cls: "is-info", text: "실내 온도가 18℃ 미만이에요. 겨울 권장 18~21℃(질병관리청 18~20℃)를 지켜 주세요." });
+        }
+        if (level === "caution") {
+          warns.push({ cls: "", text: "창문틀·창문 모서리처럼 표면이 더 차가운 곳부터 물방울이 생길 수 있어요." });
+        }
+        if (mode === "estimate") {
+          warns.push({ cls: "is-info", text: "표면 온도는 설계기준 TDR로 계산한 참고값이에요. 정확한 값은 적온계로 측정해 보세요." });
+        }
+        if (warns.length === 0) {
+          warns.push({ cls: "is-info", text: "현재 입력값은 결로 위험이 낮아요. 그래도 하루 3번 환기와 물기 닦기는 계속 챙겨 주세요." });
+        }
+        warningList.innerHTML = warns.map(function (w) {
+          return '<li class="' + w.cls + '"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4.5 3.5 19.5h17L12 4.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.2h.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span>' + w.text + '</span></li>';
+        }).join("");
+
+        return { v: v, td: td, margin: margin, level: level };
+      }
+
+      function syncRange(numberEl, rangeEl) {
+        numberEl.addEventListener("input", function () {
+          rangeEl.value = numberEl.value;
+          render();
+        });
+        rangeEl.addEventListener("input", function () {
+          numberEl.value = rangeEl.value;
+          render();
+        });
+      }
+      syncRange(indoorTemp, indoorTempRange);
+      syncRange(indoorRh, indoorRhRange);
+      syncRange(surfaceTemp, surfaceTempRange);
+      outdoorTemp.addEventListener("input", render);
+      tdrSelect.addEventListener("change", render);
+
+      function setMode(next) {
+        mode = next;
+        modeDirect.setAttribute("aria-pressed", next === "direct" ? "true" : "false");
+        modeEstimate.setAttribute("aria-pressed", next === "estimate" ? "true" : "false");
+        directPanel.hidden = next !== "direct";
+        estimatePanel.hidden = next !== "estimate";
+        render();
+      }
+      modeDirect.addEventListener("click", function () { setMode("direct"); });
+      modeEstimate.addEventListener("click", function () { setMode("estimate"); });
+
+      var PRESETS = {
+        living: { t: 20, rh: 50, surf: 12, mode: "direct" },
+        bath: { t: 24, rh: 70, surf: 16, mode: "direct" },
+        cold: { t: 22, rh: 50, out: -10, tdr: "0.24", mode: "estimate" }
+      };
+      Array.prototype.slice.call(document.querySelectorAll(".preset-btn")).forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var p = PRESETS[btn.getAttribute("data-preset")];
+          indoorTemp.value = p.t; indoorTempRange.value = p.t;
+          indoorRh.value = p.rh; indoorRhRange.value = p.rh;
+          if (p.mode === "direct") {
+            surfaceTemp.value = p.surf; surfaceTempRange.value = p.surf;
+            setMode("direct");
+          } else {
+            outdoorTemp.value = p.out; tdrSelect.value = p.tdr;
+            setMode("estimate");
+          }
+          copyStatus.textContent = "";
+          copyStatus.className = "action-status";
+        });
+      });
+
+      resetInputsBtn.addEventListener("click", function () {
+        indoorTemp.value = 20; indoorTempRange.value = 20;
+        indoorRh.value = 50; indoorRhRange.value = 50;
+        surfaceTemp.value = 12; surfaceTempRange.value = 12;
+        outdoorTemp.value = -10; tdrSelect.value = "0.18";
+        setMode("direct");
+        copyStatus.textContent = "기본값으로 되돌렸어요.";
+        copyStatus.className = "action-status is-ok";
+      });
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed"; ta.style.left = "-9999px";
+            document.body.appendChild(ta); ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            resolve();
+          } catch (e) { reject(e); }
+        });
+      }
+
+      copyResultBtn.addEventListener("click", function () {
+        var r = render();
+        var c = getCheckState();
+        var done = countChecked();
+        var text = "겨울철 결로·곰팡이 자가진단 결과\n" +
+          "실내 " + r.v.t + "℃ · 습도 " + r.v.rh + "% → 이슬점 " + r.td.toFixed(1) + "℃\n" +
+          "표면 " + r.v.surf.toFixed(1) + "℃ → 표면−이슬점 " + (r.margin >= 0 ? "+" : "") + r.margin.toFixed(1) + "℃ · " + GRADE[r.level].text + "\n" +
+          "오늘의 환기 체크리스트: " + done + " / " + checkInputs.length + " 완료\n" +
+          "직접 계산해 보기: " + SHARE_URL;
+        copyText(text).then(function () {
+          copyResultBtn.classList.add("is-copied");
+          copyResultLabel.textContent = "복사됐어요!";
+          copyStatus.textContent = "결과와 링크를 클립보드에 복사했어요.";
+          copyStatus.className = "action-status is-ok";
+          window.setTimeout(function () {
+            copyResultBtn.classList.remove("is-copied");
+            copyResultLabel.textContent = "결과·링크 복사";
+          }, 2200);
+        }).catch(function () {
+          copyStatus.textContent = "복사가 막혔어요. 주소창의 링크를 복사해 주세요.";
+          copyStatus.className = "action-status is-warn";
+        });
+      });
+
+      // ---------- checklist (localStorage, KST date) ----------
+      function getCheckState() {
+        try {
+          var raw = window.localStorage.getItem(STORE_KEY);
+          if (!raw) return {};
+          var obj = JSON.parse(raw);
+          if (!obj || obj.date !== kstToday() || typeof obj.items !== "object" || obj.items === null) return {};
+          return obj.items;
+        } catch (e) { return {}; }
+      }
+      function saveCheckState(items) {
+        try {
+          window.localStorage.setItem(STORE_KEY, JSON.stringify({ date: kstToday(), items: items }));
+        } catch (e) {}
+      }
+      function countChecked() {
+        return checkInputs.filter(function (c) { return c.checked; }).length;
+      }
+      function updateCheckUI() {
+        var done = countChecked();
+        var total = checkInputs.length;
+        var pct = Math.round((done / total) * 100);
+        checkPercent.textContent = pct + "%";
+        checkFraction.textContent = done + " / " + total;
+        checkTrack.setAttribute("aria-valuenow", String(pct));
+        checkFill.style.width = pct + "%";
+        checkFill.classList.toggle("is-complete", done === total);
+        checkInputs.forEach(function (c) {
+          var item = c.closest(".check-item");
+          if (item) item.classList.toggle("is-checked", c.checked);
+        });
+      }
+      function loadChecklist() {
+        var today = kstToday();
+        checkDate.textContent = kstLabel(today) + " · 매일 새로 시작해요";
+        var items = getCheckState();
+        checkInputs.forEach(function (c) {
+          c.checked = !!items[c.getAttribute("data-key")];
+        });
+        updateCheckUI();
+      }
+      checkInputs.forEach(function (c) {
+        c.addEventListener("change", function () {
+          var items = {};
+          checkInputs.forEach(function (x) {
+            if (x.checked) items[x.getAttribute("data-key")] = true;
+          });
+          saveCheckState(items);
+          updateCheckUI();
+          checkStatus.textContent = c.checked ? "저장했어요. 오늘 체크는 이 브라우저에 남아요." : "체크를 해제했어요.";
+          checkStatus.className = "action-status is-ok";
+        });
+      });
+
+      var resetArmed = false;
+      var resetTimer = null;
+      resetChecklistBtn.addEventListener("click", function () {
+        if (!resetArmed) {
+          resetArmed = true;
+          resetChecklistBtn.classList.add("is-arming");
+          resetChecklistBtn.textContent = "한 번 더 누르면 오늘 체크가 지워져요";
+          window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(function () {
+            resetArmed = false;
+            resetChecklistBtn.classList.remove("is-arming");
+            resetChecklistBtn.textContent = "오늘 체크 초기화";
+          }, 4000);
+          return;
+        }
+        resetArmed = false;
+        window.clearTimeout(resetTimer);
+        resetChecklistBtn.classList.remove("is-arming");
+        resetChecklistBtn.textContent = "오늘 체크 초기화";
+        checkInputs.forEach(function (c) { c.checked = false; });
+        saveCheckState({});
+        updateCheckUI();
+        checkStatus.textContent = "오늘 체크를 모두 지웠어요.";
+        checkStatus.className = "action-status is-ok";
+      });
+
+      loadChecklist();
+      render();
+    })();
+  </script>
+</body>
+</html>

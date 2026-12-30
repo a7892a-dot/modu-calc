@@ -1,8 +1,9 @@
-# 모두의 생활백서 — 생활 계산기 3종 + 연말정산 체크리스트 + Smart Living Lab 대기전력 계산기
+# 모두의 생활백서 — 생활 계산기 3종 + 결로 자가진단기 + 연말정산 체크리스트 + Smart Living Lab 대기전력 계산기
 
 GitHub Pages에서 바로 쓰는 **무료 생활 도구**입니다. 빌드 도구·외부 스크립트·트래커 없이 정적 HTML 파일만으로 동작합니다.
 
 - 라이브: https://a7892a-dot.github.io/modu-calc/
+- 겨울철 결로·곰팡이 위험 자가진단기: https://a7892a-dot.github.io/modu-calc/condensation.html
 - 연말정산 체크리스트: https://a7892a-dot.github.io/modu-calc/checklist.html
 - 영문 대기전력 계산기(Smart Living Lab): https://a7892a-dot.github.io/modu-calc/energy-calc.html
 
@@ -10,13 +11,24 @@ GitHub Pages에서 바로 쓰는 **무료 생활 도구**입니다. 빌드 도�
 
 | 파일 | 설명 |
 |---|---|
-| `index.html` | 2027년 기준 생활 계산기 3종 (자동차세 연납 · 최저임금/주휴수당 · 겨울 난방비 절약) + 체크리스트 배너 + 결과별 `결과·링크 복사 공유` 버튼 |
+| `index.html` | 2027년 기준 생활 계산기 3종 (자동차세 연납 · 최저임금/주휴수당 · 겨울 난방비 절약) + 결로 자가진단기·연말정산 체크리스트 배너 + 결과별 `결과·링크 복사 공유` 버튼 |
+| `condensation.html` | 겨울철 결로·곰팡이 위험 자가진단기 (실내온도·상대습도·표면온도 또는 바깥기온+TDR 입력 → Magnus 공식 이슬점·결로 위험 등급 안전/주의/위험, 오늘의 환기 체크리스트 7개 localStorage 저장(KST 날짜별), 결과·링크 복사, 안전 주의·공식 출처) |
 | `checklist.html` | 2026 귀속 연말정산 누락 방지 체크리스트 (19개 항목, 진행률·필터·localStorage 저장·요약 복사·결과·링크 복사 공유·전체 초기화) |
 | `energy-calc.html` | Smart Living Lab 영문 `Standby Power Cost Calculator` (기기 프리셋 6종·일/월/연 kWh·비용·스마트 전원 스트립 회수 기간·Share/Copy Result) |
 | `fonts/` | Smart Living Lab 브랜드 폰트 Poppins 3종(Regular·SemiBold·ExtraBold, OFL) — `energy-calc.html`에서만 자체 호스팅(외부 폰트 요청 없음) |
-| `sitemap.xml` · `robots.txt` | 검색엔진용 사이트맵(3개 페이지)·크롤링 안내 |
+| `sitemap.xml` · `robots.txt` | 검색엔진용 사이트맵(4개 페이지)·크롤링 안내 |
 | `sources.md` | 생활 계산기 공식 수치·근거·가정 정리 |
 | `work/sll-energy-calc/sources.md` | 대기전력 계산기 기기별 기준값·공식 출처·확인 내역(작업 폴더, 저장소 밖) |
+
+## 겨울철 결로·곰팡이 위험 자가진단기 (`condensation.html`)
+
+- **입력**: 실내 온도(5~35℃) · 상대습도(10~95%) · 표면 온도 직접 입력 또는 바깥 기온 + 국토교통부 설계기준 TDR(서울 유리 중앙 0.18 / 유리 모서리 0.24 / 창틀·창짝 0.28, 단열 취약 0.45는 가정)로 추정
+- **계산**: 개선된 Magnus 공식(계수 17.62 / 243.12, Alduchov & Eskridge 1996)으로 이슬점 Td 계산. `γ = ln(RH/100) + 17.62×T/(243.12+T)`, `Td = 243.12×γ/(17.62−γ)`
+- **판정**: 표면온도 ≤ 이슬점 → 위험 / 이슬점+3℃ 이내 → 주의 / 3℃ 초과 → 안전. 습도 80% 이상(결로 없이도 곰팡이 서식 가능, LH)·60% 초과·40% 미만, 실내 22℃ 초과·18℃ 미만 경고
+- **체크리스트**: 오늘의 환기·습도 루틴 7개, 한국 시간(KST) 날짜별 `localStorage` 저장(`modu-condensation-checklist-v1`), 진행률·2단계 초기화
+- **기타**: 프리셋 3종(겨울 거실 / 목욕 후 / 한파 창가), 결과·링크 복사, 락스+산성 세제(식초·구연산)·온수 혼합 금지 등 안전 주의, 공식 출처 7개 링크
+- **검증**: `work/modu-auto-20261230-pm/verify_condensation.py` — 데스크톱·모바일(390×844) 82개 검사 통과(계산·등급 전환·경고·프리셋·TDR 추정·localStorage 저장/복원/초기화·복사·가로 넘침 0·콘솔 오류 0·기존 3개 페이지 회귀 포함)
+- **참고**: 표면온도 추정은 설계기준 TDR 기반 참고값이며 실측값이 아님. 공식 자료 확인일 2026-12-30.
 
 ## 연말정산 체크리스트 (`checklist.html`)
 
