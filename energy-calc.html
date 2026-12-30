@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Standby Power Cost Calculator — Vampire Power Cost &amp; Smart Strip Payback | Smart Living Lab</title>
+  <meta name="description" content="Free standby power calculator. Choose a TV, game console, cable box, microwave, phone charger or desktop PC, enter standby watts and your electricity rate, and see the daily, monthly and yearly wasted kWh and cost — plus smart power strip payback.">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://a7892a-dot.github.io/modu-calc/energy-calc.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Smart Living Lab">
+  <meta property="og:title" content="Standby Power Cost Calculator — Smart Living Lab">
+  <meta property="og:description" content="See how much 'vampire power' your devices waste while they're off — daily, monthly and yearly — and how fast a smart power strip pays for itself.">
+  <meta property="og:url" content="https://a7892a-dot.github.io/modu-calc/energy-calc.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Standby Power Cost Calculator — Smart Living Lab">
+  <meta name="twitter:description" content="Enter standby watts and your electricity rate to see daily, monthly and yearly wasted kWh and cost.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%230F172A'/%3E%3Cpath d='M36 12 20 35h10l-3 17 17-24H34l2-16Z' fill='%2310B981'/%3E%3Ccircle cx='47' cy='17' r='4' fill='%23F59E0B'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Standby Power Cost Calculator",
+    "description": "Calculate the daily, monthly and yearly energy (kWh) and cost of standby power, with U.S. official reference values and smart power strip payback.",
+    "url": "https://a7892a-dot.github.io/modu-calc/energy-calc.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en-US",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    @font-face {
+      font-family: "Poppins";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("fonts/Poppins-Regular.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Poppins";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("fonts/Poppins-SemiBold.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "Poppins";
+      font-style: normal;
+      font-weight: 800;
+      font-display: swap;
+      src: url("fonts/Poppins-ExtraBold.ttf") format("truetype");
+    }
+    :root {
+      --navy: #0F172A;
+      --navy-700: #1E293B;
+      --navy-600: #334155;
+      --emerald: #10B981;
+      --emerald-bright: #34D399;
+      --emerald-dark: #047857;
+      --emerald-soft: #ECFDF5;
+      --amber: #F59E0B;
+      --amber-dark: #B45309;
+      --amber-soft: #FFFBEB;
+      --bg: #F8FAFC;
+      --ink: #0F172A;
+      --body: #334155;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --line-soft: #F1F5F9;
+      --white: #FFFFFF;
+      --shadow: 0 22px 60px rgba(15, 23, 42, 0.10);
+      --shadow-soft: 0 8px 26px rgba(15, 23, 42, 0.07);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 15px;
+      --font: "Poppins", "Inter", "Segoe UI", "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--font);
+      background:
+        radial-gradient(ellipse at 0% 0%, rgba(16, 185, 129, 0.13), transparent 30rem),
+        radial-gradient(ellipse at 100% 12%, rgba(245, 158, 11, 0.11), transparent 28rem),
+        var(--bg);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-wrap: break-word;
+    }
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    [hidden] { display: none !important; }
+    a { color: inherit; }
+    .skip-link {
+      position: absolute; left: 16px; top: -80px; z-index: 100;
+      padding: 10px 14px; border-radius: 12px; background: var(--navy); color: #fff;
+      font-size: 13px; font-weight: 700; text-decoration: none;
+    }
+    .skip-link:focus { top: 16px; }
+
+    .page { width: min(100%, 1160px); margin: 0 auto; padding: 0 20px 32px; }
+
+    /* Header */
+    .site-header { padding-top: 18px; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-mark {
+      width: 42px; height: 42px; border-radius: 14px; flex: 0 0 42px;
+      display: grid; place-items: center; color: #fff;
+      background: linear-gradient(145deg, #1E293B 0%, #0F172A 62%, #0B1222 100%);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.28);
+    }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+    .brand-text strong { font-size: 17px; font-weight: 850; letter-spacing: -0.02em; color: var(--navy); }
+    .brand-text small { margin-top: 2px; font-size: 10.5px; color: var(--muted); font-weight: 650; letter-spacing: 0.05em; text-transform: uppercase; }
+    .channel-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .channel {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.78); color: var(--navy-600);
+      font-size: 11.5px; font-weight: 750; text-decoration: none; white-space: nowrap;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .channel svg { width: 14px; height: 14px; flex: 0 0 14px; }
+    .channel:hover { background: #fff; box-shadow: var(--shadow-soft); transform: translateY(-1px); border-color: #CBD5E1; }
+    .channel--youtube { color: #B45309; }
+    .channel--blog { color: var(--emerald-dark); }
+
+    .hero { text-align: center; padding: 20px 0 18px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 11px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.8); border: 1px solid #E2E8F0;
+      color: #0F766E; font-size: 11.5px; font-weight: 750; letter-spacing: 0.01em;
+    }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.14); }
+    .hero h1 { margin: 11px 0 7px; font-size: clamp(30px, 4.4vw, 45px); line-height: 1.12; font-weight: 900; letter-spacing: -0.045em; color: var(--navy); }
+    .hero h1 span { color: var(--emerald-dark); position: relative; white-space: nowrap; }
+    .hero h1 span::after {
+      content: ""; position: absolute; left: 2%; right: 0; bottom: 1px; height: 7px;
+      z-index: -1; border-radius: 10px; background: rgba(245, 158, 11, 0.28);
+    }
+    .hero p { max-width: 650px; margin: 0 auto; color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+
+    /* Guide link banner */
+    .tool-link {
+      width: min(100%, 800px); margin: 0 auto 16px; padding: 11px 14px;
+      display: flex; align-items: center; gap: 11px;
+      border-radius: 18px; border: 1px solid #FCD34D;
+      background: linear-gradient(135deg, #FFFBEB 0%, #FFFFFF 72%);
+      box-shadow: var(--shadow-soft); text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .tool-link:hover { transform: translateY(-1px); border-color: var(--amber); box-shadow: var(--shadow); }
+    .tool-link-badge {
+      flex: 0 0 auto; padding: 3px 7px; border-radius: 8px; background: var(--amber); color: #3B2503;
+      font-size: 10px; font-weight: 850; letter-spacing: 0.05em; line-height: 1.4;
+    }
+    .tool-link-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; line-height: 1.35; }
+    .tool-link-copy strong { color: var(--navy); font-size: 13px; font-weight: 800; letter-spacing: -0.01em; }
+    .tool-link-copy small { color: #78716C; font-size: 11px; font-weight: 600; }
+    .tool-link-arrow { flex: 0 0 auto; color: var(--amber-dark); font-size: 17px; font-weight: 900; line-height: 1; }
+    .tool-link:focus-visible { outline: 3px solid rgba(16, 185, 129, 0.35); outline-offset: 2px; }
+    @media (max-width: 520px) {
+      .tool-link { padding: 10px 12px; gap: 9px; }
+      .tool-link-copy strong { font-size: 12px; }
+      .tool-link-copy small { font-size: 10.5px; }
+    }
+
+    /* Layout */
+    .calc-grid { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
+    @media (min-width: 920px) {
+      .calc-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 20px; }
+    }
+
+    .card {
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: var(--radius-xl); padding: 24px; box-shadow: var(--shadow);
+      position: relative; overflow: hidden; overflow: clip;
+    }
+    .input-card::before {
+      content: ""; position: absolute; right: -46px; top: -46px; width: 150px; height: 150px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.12), transparent 68%); pointer-events: none;
+    }
+    .input-card > * { position: relative; z-index: 1; }
+    @media (max-width: 520px) {
+      .page { padding-left: 14px; padding-right: 14px; }
+      .card { padding: 19px 17px; border-radius: 24px; }
+      .brand-text small { display: none; }
+      .channel { padding: 7px 8px; }
+      .channel span { display: none; }
+      .channel svg { width: 16px; height: 16px; flex-basis: 16px; }
+    }
+
+    .card-head { display: flex; align-items: center; gap: 11px; margin-bottom: 18px; }
+    .icon-badge {
+      width: 43px; height: 43px; flex: 0 0 43px; border-radius: 14px; display: grid; place-items: center;
+      background: var(--emerald-soft); color: var(--emerald-dark);
+    }
+    .icon-badge svg { width: 23px; height: 23px; }
+    .card-kicker { display: block; margin-bottom: 1px; color: #0F766E; font-size: 11px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; }
+    .card-head h2 { margin: 0; font-size: 21px; line-height: 1.25; font-weight: 850; letter-spacing: -0.03em; color: var(--navy); }
+
+    /* Presets */
+    .preset-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .preset-head .label { font-size: 12.5px; font-weight: 800; color: var(--navy-600); }
+    .preset-head .mini-note { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .preset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 540px) { .preset-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .preset {
+      display: flex; align-items: center; gap: 8px; min-width: 0;
+      padding: 10px 10px; min-height: 52px;
+      border: 1.5px solid var(--line); border-radius: 14px; background: #fff;
+      cursor: pointer; text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+    .preset:hover { border-color: #6EE7B7; background: #F0FDF9; transform: translateY(-1px); }
+    .preset:focus-visible { outline: 3px solid rgba(16, 185, 129, 0.35); outline-offset: 2px; }
+    .preset-icon { flex: 0 0 22px; width: 22px; height: 22px; display: grid; place-items: center; color: var(--emerald-dark); }
+    .preset-icon svg { width: 20px; height: 20px; }
+    .preset-copy { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; flex: 1 1 auto; }
+    .preset-name { font-size: 12px; font-weight: 800; color: var(--navy); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+    .preset-watt { font-size: 11px; font-weight: 800; color: var(--emerald-dark); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .preset.is-active {
+      border-color: var(--emerald); background: var(--emerald-soft);
+      box-shadow: 0 6px 14px rgba(16, 185, 129, 0.16);
+    }
+    .preset.is-active .preset-watt { color: var(--emerald-dark); }
+    .basis-note {
+      display: flex; align-items: flex-start; gap: 8px; margin: 9px 0 0; min-height: 46px;
+      padding: 9px 11px; border-radius: 13px; background: var(--line-soft); border: 1px solid #E2E8F0;
+      color: #475569; font-size: 11.5px; font-weight: 600; line-height: 1.55;
+    }
+    .basis-note svg { width: 15px; height: 15px; flex: 0 0 15px; margin-top: 2px; color: var(--amber-dark); }
+    .basis-note strong { color: var(--navy); font-weight: 800; }
+
+    /* Fields */
+    .fields { margin-top: 16px; }
+    .field { margin-bottom: 14px; }
+    .field:last-child { margin-bottom: 0; }
+    .field-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 560px) { .field-grid.two { grid-template-columns: 1fr 1fr; } }
+    .field-top { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .field-top label { font-size: 12.5px; font-weight: 800; color: var(--navy-600); letter-spacing: -0.01em; }
+    .field-top .mini-note { font-size: 11px; font-weight: 650; color: #94A3B8; white-space: nowrap; }
+    .input-wrap {
+      display: flex; align-items: center; height: 52px; padding: 0 14px;
+      background: var(--bg); border: 1.5px solid var(--line); border-radius: 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .input-wrap:focus-within { border-color: var(--emerald); background: #fff; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12); }
+    .input-wrap .prefix { flex: 0 0 auto; margin-right: 5px; color: var(--muted); font-size: 15px; font-weight: 800; }
+    .input-wrap input {
+      width: 100%; min-width: 0; flex: 1 1 auto; border: 0; outline: 0; background: transparent;
+      color: var(--navy); font-size: 21px; font-weight: 850; letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .input-wrap input::placeholder { color: #CBD5E1; font-weight: 650; }
+    .input-wrap input[type="number"] { appearance: textfield; -moz-appearance: textfield; }
+    .input-wrap input[type="number"]::-webkit-inner-spin-button,
+    .input-wrap input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    .input-wrap .unit { flex: 0 0 auto; margin-left: 6px; color: var(--muted); font-size: 12.5px; font-weight: 750; white-space: nowrap; }
+    .field-help { margin: 6px 0 0; color: #7C8BA1; font-size: 11px; line-height: 1.55; }
+    .field-help strong { color: #475569; font-weight: 750; }
+
+    .callout {
+      display: flex; align-items: flex-start; gap: 9px; margin-top: 15px; padding: 11px 12px; border-radius: 15px;
+      background: var(--amber-soft); border: 1px solid #FDE68A; color: #78613A; font-size: 11.5px; line-height: 1.6;
+    }
+    .callout svg { width: 16px; height: 16px; flex: 0 0 16px; margin-top: 1px; color: var(--amber-dark); }
+    .callout strong { color: #5B4314; font-weight: 800; }
+
+    /* Result card (navy) */
+    .result-card {
+      background:
+        radial-gradient(ellipse at 100% 0%, rgba(16, 185, 129, 0.22), transparent 19rem),
+        radial-gradient(ellipse at 0% 100%, rgba(245, 158, 11, 0.13), transparent 17rem),
+        linear-gradient(160deg, #111C33 0%, #0F172A 58%, #0B1222 100%);
+      border: 1px solid rgba(148, 163, 184, 0.2); color: #E2E8F0;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+    }
+    .result-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px;
+      color: #6EE7B7; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+    .result-head h2 { margin: 0; font-size: 21px; font-weight: 850; line-height: 1.25; letter-spacing: -0.025em; color: #fff; }
+    .result-context {
+      flex: 0 0 auto; padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14); color: #CBD5E1; font-size: 11px; font-weight: 750;
+      white-space: nowrap; margin-top: 2px; font-variant-numeric: tabular-nums;
+    }
+
+    .hero-result {
+      padding: 16px 17px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px;
+    }
+    .hero-main { min-width: 0; }
+    .hero-label { display: block; margin-bottom: 2px; color: #94A3B8; font-size: 11.5px; font-weight: 750; letter-spacing: 0.02em; }
+    .hero-number { display: flex; align-items: baseline; gap: 4px; color: var(--emerald-bright); font-variant-numeric: tabular-nums; }
+    .hero-number strong { font-size: clamp(38px, 5vw, 52px); line-height: 1.08; font-weight: 900; letter-spacing: -0.04em; }
+    .kwh-badge {
+      display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      padding: 8px 11px; border-radius: 13px; background: rgba(245, 158, 11, 0.13); border: 1px solid rgba(251, 191, 36, 0.34);
+      color: #FDE68A; font-size: 11px; font-weight: 700; white-space: nowrap;
+    }
+    .kwh-badge strong { font-size: 14px; font-weight: 850; color: #FCD34D; font-variant-numeric: tabular-nums; }
+
+    .period-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+    .period {
+      display: flex; flex-direction: column; gap: 1px; min-width: 0;
+      padding: 11px 10px; border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.035); line-height: 1.35;
+    }
+    .period span { color: #94A3B8; font-size: 10.5px; font-weight: 750; letter-spacing: 0.03em; text-transform: uppercase; }
+    .period strong { margin-top: 2px; color: #F8FAFC; font-size: 18px; font-weight: 850; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .period small { color: #94A3B8; font-size: 11px; font-weight: 650; font-variant-numeric: tabular-nums; }
+    .period.is-yearly { border-color: rgba(52, 211, 153, 0.42); background: rgba(16, 185, 129, 0.1); }
+    .period.is-yearly strong { color: #6EE7B7; }
+
+    .breakdown { margin-top: 14px; padding-top: 13px; border-top: 1px dashed rgba(148, 163, 184, 0.25); }
+    .breakdown h3 { margin: 0 0 4px; font-size: 12.5px; font-weight: 850; color: #E2E8F0; letter-spacing: 0.01em; }
+    .breakdown dl { margin: 0; }
+    .breakdown dl > div {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
+      padding: 6px 0; border-bottom: 1px dashed rgba(148, 163, 184, 0.18); font-size: 12.5px; line-height: 1.45;
+    }
+    .breakdown dl > div:last-child { border-bottom: 0; }
+    .breakdown dt { color: #94A3B8; font-weight: 600; }
+    .breakdown dd { margin: 0; flex: 0 1 auto; color: #F1F5F9; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    .breakdown dl > div.total { margin-top: 3px; padding-top: 9px; border-top: 1.5px solid rgba(255, 255, 255, 0.2); border-bottom: 0; font-size: 14px; }
+    .breakdown dl > div.total dt { color: #fff; font-weight: 800; }
+    .breakdown dl > div.total dd { color: #6EE7B7; font-weight: 900; font-size: 15px; }
+
+    .payback {
+      display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; padding: 12px 13px;
+      border-radius: 16px; background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(251, 191, 36, 0.3);
+    }
+    .payback-icon {
+      width: 34px; height: 34px; flex: 0 0 34px; border-radius: 11px; display: grid; place-items: center;
+      background: rgba(245, 158, 11, 0.18); color: #FCD34D;
+    }
+    .payback-icon svg { width: 19px; height: 19px; }
+    .payback-copy { min-width: 0; }
+    .payback-label { display: block; margin-bottom: 2px; color: #FCD34D; font-size: 10.5px; font-weight: 850; letter-spacing: 0.07em; text-transform: uppercase; }
+    .payback-copy p { margin: 0; color: #E2E8F0; font-size: 12.5px; line-height: 1.6; font-weight: 550; }
+
+    .share-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .share-btn {
+      flex: 1 1 170px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 48px; padding: 0 16px; border: 0; border-radius: 14px; cursor: pointer;
+      color: #052E22; font-size: 13.5px; font-weight: 850; letter-spacing: -0.01em;
+      background: linear-gradient(135deg, #34D399 0%, #10B981 60%, #059669 100%);
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+    .share-btn svg { width: 17px; height: 17px; flex: 0 0 17px; }
+    .share-btn:hover { transform: translateY(-1px); }
+    .share-btn:focus-visible, .link-btn:focus-visible, .preset:focus-visible { outline: 3px solid rgba(52, 211, 153, 0.5); outline-offset: 2px; }
+    .share-btn.is-copied {
+      background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 60%, #D97706 100%);
+      color: #3B2503; box-shadow: 0 8px 20px rgba(245, 158, 11, 0.3);
+    }
+    .link-btn {
+      flex: 0 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      min-height: 48px; padding: 0 15px; border-radius: 14px; cursor: pointer;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #E2E8F0; font-size: 12.5px; font-weight: 800; white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .link-btn svg { width: 15px; height: 15px; flex: 0 0 15px; }
+    .link-btn:hover { background: rgba(255, 255, 255, 0.11); border-color: rgba(255, 255, 255, 0.3); }
+    .share-status { min-height: 17px; margin: 8px 2px 0; color: #6EE7B7; font-size: 11.5px; font-weight: 700; line-height: 1.5; }
+    .share-status.is-error { color: #FCA5A5; }
+    @media (max-width: 420px) {
+      .link-btn { flex: 1 1 100%; }
+    }
+
+    .result-footnotes {
+      margin: 13px 0 0; padding: 11px 0 0; border-top: 1px solid rgba(148, 163, 184, 0.2);
+      color: #94A3B8; font-size: 11px; line-height: 1.65;
+    }
+    .result-footnotes p { position: relative; margin: 0; padding-left: 11px; }
+    .result-footnotes p + p { margin-top: 4px; }
+    .result-footnotes p::before { content: "·"; position: absolute; left: 1px; top: 0; color: #64748B; font-weight: 900; }
+    .result-footnotes strong { color: #CBD5E1; font-weight: 800; }
+
+    /* Sources */
+    .sources { margin-top: 26px; }
+    .sources-head { text-align: center; margin-bottom: 14px; }
+    .sources-head .card-kicker { color: var(--emerald-dark); }
+    .sources-head h2 { margin: 2px 0 4px; font-size: 21px; font-weight: 850; letter-spacing: -0.03em; color: var(--navy); }
+    .sources-head p { margin: 0 auto; max-width: 640px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+    .source-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 740px) { .source-grid { grid-template-columns: 1fr 1fr; } }
+    .source-card {
+      padding: 14px 15px; border-radius: 18px; border: 1px solid var(--line); background: #fff;
+      box-shadow: var(--shadow-soft);
+    }
+    .source-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap; }
+    .src-tag {
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px;
+      background: var(--emerald-soft); border: 1px solid #A7F3D0; color: var(--emerald-dark);
+      font-size: 10px; font-weight: 850; letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .src-watt { font-size: 13px; font-weight: 850; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .source-card p { margin: 0 0 6px; color: var(--body); font-size: 12px; line-height: 1.62; }
+    .source-card a {
+      color: var(--emerald-dark); font-size: 11px; font-weight: 750; text-decoration: underline;
+      text-underline-offset: 2px; overflow-wrap: anywhere;
+    }
+    .source-card a:hover { color: var(--navy); }
+
+    /* Footer */
+    .site-footer { margin-top: 24px; }
+    .footer-card {
+      display: grid; gap: 12px; padding: 20px 22px; border-radius: 24px; color: #CBD5E1;
+      background:
+        radial-gradient(ellipse at 92% 0%, rgba(16, 185, 129, 0.24), transparent 19rem),
+        radial-gradient(ellipse at 4% 100%, rgba(245, 158, 11, 0.14), transparent 17rem),
+        linear-gradient(135deg, #111C33 0%, #0F172A 100%);
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.22);
+    }
+    .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+    .footer-brand .brand-mark { width: 34px; height: 34px; flex-basis: 34px; border-radius: 11px; box-shadow: none; }
+    .footer-brand .brand-mark svg { width: 20px; height: 20px; }
+    .footer-brand strong { display: block; color: #fff; font-size: 15px; font-weight: 850; letter-spacing: -0.02em; }
+    .footer-brand small { display: block; margin-top: 1px; color: #94A3B8; font-size: 10.5px; font-weight: 600; }
+    .footer-links { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .footer-link {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.15); background: rgba(255, 255, 255, 0.06);
+      color: #E2E8F0; font-size: 11px; font-weight: 700; text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .footer-link:hover { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.3); }
+    .footer-link svg { width: 14px; height: 14px; flex: 0 0 14px; }
+    .footer-disclaimer { margin: 0; color: #A8B7CB; font-size: 11px; line-height: 1.68; }
+    .footer-disclaimer strong { color: #E2E8F0; font-weight: 750; }
+    .footer-meta { margin: 0; color: #7C8BA1; font-size: 10.5px; line-height: 1.55; }
+
+    .noscript { margin: 16px auto; padding: 14px 16px; max-width: 700px; border-radius: 14px; background: #FFF7E8; border: 1px solid #FDE68A; color: #92400E; font-size: 13px; text-align: center; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to calculator</a>
+
+  <div class="page">
+    <header class="site-header">
+      <div class="brand-row">
+        <a class="brand" href="energy-calc.html" aria-label="Smart Living Lab Standby Power Cost Calculator">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M13.3 3.5 7 13.4h4.1l-1.1 7.1 6.9-10.4h-4.2l.6-6.6Z" fill="#10B981"/><circle cx="18.6" cy="5.6" r="1.7" fill="#F59E0B"/></svg>
+          </span>
+          <span class="brand-text">
+            <strong>Smart Living Lab</strong>
+            <small>Home energy · Smart upgrades</small>
+          </span>
+        </a>
+        <nav class="channel-links" aria-label="Smart Living Lab official channels">
+          <a class="channel channel--youtube" href="https://www.youtube.com/@SmartLivingLabDaily" target="_blank" rel="noopener noreferrer" aria-label="Smart Living Lab on YouTube">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="m10.2 9.3 4.8 2.7-4.8 2.7V9.3Z" fill="currentColor"/></svg>
+            <span>YouTube</span>
+          </a>
+          <a class="channel channel--blog" href="https://smart-living-lab-tips.blogspot.com/" target="_blank" rel="noopener noreferrer" aria-label="Smart Living Lab blog">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 4.5h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>Blog</span>
+          </a>
+          <a class="channel channel--blog" href="https://www.pinterest.com/smartlivinglabtips/" target="_blank" rel="noopener noreferrer" aria-label="Smart Living Lab on Pinterest">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.8"/><path d="M10.4 17.6 12.6 8.2M11.2 13.4c.6 1 1.7 1.4 2.7 1 1.6-.6 2.2-2.8 1.4-4.4-.7-1.5-2.9-1.9-4.4-1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span>Pinterest</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hero">
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span> Smart Living Lab · Free home energy tool</div>
+        <h1>Standby Power <span>Cost Calculator</span></h1>
+        <p>Your TV, console and charger keep sipping electricity while they look switched off. Pick a device, enter its standby watts, and see what that “vampire power” costs you — per day, month and year.</p>
+      </div>
+    </header>
+
+    <main id="main">
+      <noscript><div class="noscript">Please allow JavaScript in your browser to use the calculator. All math runs on this page — nothing is sent anywhere.</div></noscript>
+
+      <a class="tool-link" href="https://smart-living-lab-tips.blogspot.com/2026/12/stop-vampire-energy-drain-standby-power-fixes.html" target="_blank" rel="noopener noreferrer">
+        <span class="tool-link-badge">GUIDE</span>
+        <span class="tool-link-copy">
+          <strong>Stop “Vampire” Energy Drain: 3 Smart Fixes to Cut Standby Power</strong>
+          <small>Read the Smart Living Lab guide that goes with this calculator →</small>
+        </span>
+        <span class="tool-link-arrow" aria-hidden="true">→</span>
+      </a>
+
+      <div class="calc-grid">
+        <article class="card input-card">
+          <div class="card-head">
+            <div class="icon-badge" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M13.4 3.2 6.8 13.5h4.3L10 20.8l7-10.7h-4.4l.8-6.9Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <span class="card-kicker">Step 1 · Your device</span>
+              <h2>What’s plugged in?</h2>
+            </div>
+          </div>
+
+          <div class="preset-head">
+            <span class="label" id="preset-label">Quick presets</span>
+            <span class="mini-note">Reference value — tap, then adjust</span>
+          </div>
+          <div class="preset-grid" role="group" aria-labelledby="preset-label">
+            <button type="button" class="preset" data-preset="tv" data-watts="1" aria-pressed="false">
+              <span class="preset-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.2" y="5" width="17.6" height="11.4" rx="2.4" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 19.5h7M12 16.4v3.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+              <span class="preset-copy"><span class="preset-name">TV</span><span class="preset-watt">1.0 W</span></span>
+            </button>
+            <button type="button" class="preset" data-preset="console" data-watts="0.5" aria-pressed="false">
+              <span class="preset-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7.2 8.2h9.6a3.4 3.4 0 0 1 3.3 2.6l1 4.3a2 2 0 0 1-3.5 1.8l-1.2-1.5H7.6l-1.2 1.5a2 2 0 0 1-3.5-1.8l1-4.3a3.4 3.4 0 0 1 3.3-2.6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.2 11.2v2.4M7 12.4h2.4M15.5 11.6h.1M17.4 13.1h.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <span class="preset-copy"><span class="preset-name">Game Console</span><span class="preset-watt">0.5 W</span></span>
+            </button>
+            <button type="button" class="preset" data-preset="cable" data-watts="15" aria-pressed="false">
+              <span class="preset-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.2" y="8" width="17.6" height="8.2" rx="2.2" stroke="currentColor" stroke-width="1.7"/><path d="M7 12.1h4M17.2 12.1h.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="15" cy="12.1" r="1" fill="currentColor"/></svg></span>
+              <span class="preset-copy"><span class="preset-name">Cable Box</span><span class="preset-watt">15 W</span></span>
+            </button>
+            <button type="button" class="preset" data-preset="microwave" data-watts="3" aria-pressed="false">
+              <span class="preset-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.2" y="6.2" width="17.6" height="11.6" rx="2.4" stroke="currentColor" stroke-width="1.7"/><rect x="6" y="9" width="8.2" height="6" rx="1.3" stroke="currentColor" stroke-width="1.6"/><path d="M17.2 9.4h.1M17.2 12.4h.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+              <span class="preset-copy"><span class="preset-name">Microwave</span><span class="preset-watt">3 W</span></span>
+            </button>
+            <button type="button" class="preset" data-preset="charger" data-watts="0.1" aria-pressed="false">
+              <span class="preset-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="7.6" y="3.4" width="8.8" height="13.2" rx="2.2" stroke="currentColor" stroke-width="1.7"/><path d="M10.4 20.6h3.2M12 16.6v4M10.4 8.2h3.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+              <span class="preset-copy"><span class="preset-name">Phone Charger</span><span class="preset-watt">0.1 W</span></span>
+            </button>
+            <button type="button" class="preset" data-preset="desktop" data-watts="8" aria-pressed="false">
+              <span class="preset-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3.2" y="4.6" width="12.6" height="9.4" rx="1.9" stroke="currentColor" stroke-width="1.7"/><path d="M7 18.6h5M9.5 14v4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="18" y="6" width="3" height="10.6" rx="1" stroke="currentColor" stroke-width="1.6"/></svg></span>
+              <span class="preset-copy"><span class="preset-name">Desktop PC</span><span class="preset-watt">8.0 W</span></span>
+            </button>
+          </div>
+          <p class="basis-note" id="preset-basis-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.7v5M12 7.7v.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            <span id="preset-basis">Custom value — enter the watts from the device label, or measure it with a plug-in watt meter.</span>
+          </p>
+
+          <div class="fields">
+            <div class="field">
+              <div class="field-top">
+                <label for="watts">Standby Watts (W)</label>
+                <span class="mini-note">per device</span>
+              </div>
+              <div class="input-wrap">
+                <input id="watts" type="number" inputmode="decimal" min="0" max="500" step="0.1" value="5" aria-describedby="watts-help">
+                <span class="unit">W</span>
+              </div>
+              <p class="field-help" id="watts-help">Not sure? Check the label or a manual, or measure it with a watt meter. Berkeley Lab notes meters can be found for <strong>less than $50</strong> (some libraries lend them).</p>
+            </div>
+
+            <div class="field-grid two">
+              <div class="field">
+                <div class="field-top">
+                  <label for="hours">Hours/day in standby</label>
+                </div>
+                <div class="input-wrap">
+                  <input id="hours" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="24">
+                  <span class="unit">h/day</span>
+                </div>
+              </div>
+              <div class="field">
+                <div class="field-top">
+                  <label for="rate">Electricity rate</label>
+                </div>
+                <div class="input-wrap">
+                  <span class="prefix" aria-hidden="true">$</span>
+                  <input id="rate" type="number" inputmode="decimal" min="0" max="5" step="0.01" value="0.13" aria-describedby="rate-help">
+                  <span class="unit">/kWh</span>
+                </div>
+              </div>
+            </div>
+            <p class="field-help" id="rate-help"><strong>13¢/kWh</strong> is the example rate used by Berkeley Lab’s Standby Power FAQ — a reference, not a live average. Check your own utility bill and edit it.</p>
+
+            <div class="field-grid two" style="margin-top:14px">
+              <div class="field">
+                <div class="field-top">
+                  <label for="count">Number of devices</label>
+                </div>
+                <div class="input-wrap">
+                  <input id="count" type="number" inputmode="numeric" min="1" max="99" step="1" value="1">
+                  <span class="unit">×</span>
+                </div>
+              </div>
+              <div class="field">
+                <div class="field-top">
+                  <label for="strip-price">Smart strip price</label>
+                  <span class="mini-note">optional</span>
+                </div>
+                <div class="input-wrap">
+                  <span class="prefix" aria-hidden="true">$</span>
+                  <input id="strip-price" type="number" inputmode="decimal" min="0" max="1000" step="0.5" value="" placeholder="e.g. 10" aria-describedby="strip-help">
+                  <span class="unit">USD</span>
+                </div>
+              </div>
+            </div>
+            <p class="field-help" id="strip-help">Only used for the payback estimate: how many months until a switchable power strip pays for itself.</p>
+          </div>
+
+          <div class="callout">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.7v5M12 7.7v.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            <div><strong>Simple math, right in your browser:</strong> Watts × hours/day × 365 ÷ 1,000 = kWh/year. Nothing is saved or sent anywhere.</div>
+          </div>
+        </article>
+
+        <article class="card result-card" aria-live="polite">
+          <div class="result-head">
+            <div>
+              <span class="pill">Your standby estimate</span>
+              <h2>What’s being wasted while it’s off</h2>
+            </div>
+            <span class="result-context" id="result-context">1 × 5 W · 24 h/day</span>
+          </div>
+
+          <div class="hero-result">
+            <div class="hero-main">
+              <span class="hero-label">Wasted every year</span>
+              <div class="hero-number"><strong id="yearly-cost">$5.69</strong></div>
+            </div>
+            <div class="kwh-badge"><span>Energy</span><strong id="yearly-kwh-badge">43.8 kWh / yr</strong></div>
+          </div>
+
+          <div class="period-grid">
+            <div class="period">
+              <span>Daily</span>
+              <strong id="daily-cost">$0.02</strong>
+              <small id="daily-kwh">0.12 kWh</small>
+            </div>
+            <div class="period">
+              <span>Monthly</span>
+              <strong id="monthly-cost">$0.47</strong>
+              <small id="monthly-kwh">3.65 kWh</small>
+            </div>
+            <div class="period is-yearly">
+              <span>Yearly</span>
+              <strong id="yearly-cost-tile">$5.69</strong>
+              <small id="yearly-kwh">43.8 kWh</small>
+            </div>
+          </div>
+
+          <div class="breakdown">
+            <h3>How it adds up</h3>
+            <dl>
+              <div><dt>Standby load</dt><dd id="bd-load">1 × 5 W = 5 W</dd></div>
+              <div><dt>Standby hours</dt><dd id="bd-hours">24 h/day × 365 = 8,760 h/yr</dd></div>
+              <div><dt>Energy wasted</dt><dd id="bd-energy">43.8 kWh/yr</dd></div>
+              <div><dt>Electricity rate</dt><dd id="bd-rate">$0.13 / kWh</dd></div>
+              <div class="total"><dt>Yearly cost</dt><dd id="bd-yearly">$5.69</dd></div>
+            </dl>
+          </div>
+
+          <div class="payback">
+            <div class="payback-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="6.2" width="15" height="5.4" rx="1.8" stroke="currentColor" stroke-width="1.7"/><path d="M8 15.2h8M8 18.4h5M12 11.6v3.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </div>
+            <div class="payback-copy">
+              <span class="payback-label">Smart power strip payback</span>
+              <p id="payback-line">Switch this load off 16 h/day → saves $3.80 a year. Enter a strip price above to see how many months it takes to pay for itself.</p>
+            </div>
+          </div>
+
+          <div class="share-row">
+            <button class="share-btn" id="share-result" type="button" data-default-label="Copy result">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18.5" r="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span id="share-label">Copy result</span>
+            </button>
+            <button class="link-btn" id="copy-link" type="button">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10.2 13.8a4 4 0 0 0 5.7 0l2.6-2.6a4 4 0 0 0-5.7-5.7l-1.2 1.2M13.8 10.2a4 4 0 0 0-5.7 0l-2.6 2.6a4 4 0 0 0 5.7 5.7l1.2-1.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span id="copy-link-label">Copy link</span>
+            </button>
+          </div>
+          <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+
+          <div class="result-footnotes">
+            <p>Berkeley Lab’s rule of thumb: <strong>1 W left on 24/7 ≈ 9 kWh a year</strong>, about $1.20 at 13¢/kWh. Multiply up for every device.</p>
+            <p>Presets are <strong>standards limits or survey ranges</strong> from U.S. official sources — not a measurement of your exact model. Your own watt meter reading beats any estimate.</p>
+          </div>
+        </article>
+      </div>
+
+      <section class="sources" aria-labelledby="sources-title">
+        <div class="sources-head">
+          <span class="card-kicker">Official references</span>
+          <h2 id="sources-title">Where the numbers come from</h2>
+          <p>Every preset, the reference rate and the 16-hour strip example trace back to a U.S. official source, checked December 30, 2026. No savings rates or prices are invented.</p>
+        </div>
+        <div class="source-grid">
+          <article class="source-card">
+            <div class="source-top"><span class="src-tag">TV</span><span class="src-watt">≤ 1.0 W preset</span></div>
+            <p>ENERGY STAR® Version 9.1 Televisions specification: internet-connected TVs must draw <strong>≤ 1.0 W</strong> in Standby Mode (≤ 0.5 W if not internet-connected).</p>
+            <a href="https://www.energystar.gov/sites/default/files/2024-08/ENERGY%20STAR%20Version%209.1%20Televisions%20Specification.pdf" target="_blank" rel="noopener noreferrer">energystar.gov — Televisions Version 9.1 (PDF) ↗</a>
+          </article>
+          <article class="source-card">
+            <div class="source-top"><span class="src-tag">Game Console</span><span class="src-watt">≤ 0.5 W preset</span></div>
+            <p>U.S. EPA Recognition Program for Game Consoles, Version 1.0: maximum Standby power requirement is <strong>0.5 W</strong>.</p>
+            <a href="https://www.energystar.gov/sites/default/files/specs/Final%20Version%201%200%20EPA%20Voluntary%20Criteria%20for%20Energy%20Efficient%20Game%20Consoles.pdf" target="_blank" rel="noopener noreferrer">energystar.gov — EPA Game Consoles V1.0 (PDF) ↗</a>
+          </article>
+          <article class="source-card">
+            <div class="source-top"><span class="src-tag">Cable Box</span><span class="src-watt">15 W preset</span></div>
+            <p>U.S. Energy Information Administration (2015): set-top boxes “remain in a standby mode drawing nearly full power, <strong>often around 15–20 watts</strong>.”</p>
+            <a href="https://www.eia.gov/TodayinEnergy/detail.php?id=20172" target="_blank" rel="noopener noreferrer">eia.gov — Today in Energy: television set-top boxes ↗</a>
+          </article>
+          <article class="source-card">
+            <div class="source-top"><span class="src-tag">Microwave</span><span class="src-watt">3 W preset</span></div>
+            <p>U.S. DOE technical support document on microwave standby: “the large majority of microwave ovens consume <strong>between 2.1 and 3 W</strong> of standby power.”</p>
+            <a href="https://www1.eere.energy.gov/buildings/appliance_standards/pdfs/mwo_snopr_ch3_mta.pdf" target="_blank" rel="noopener noreferrer">energy.gov — Microwave ovens standby analysis (PDF) ↗</a>
+          </article>
+          <article class="source-card">
+            <div class="source-top"><span class="src-tag">Phone Charger</span><span class="src-watt">0.1 W preset</span></div>
+            <p>U.S. DOE Level VI external power supply standards: maximum no-load power is <strong>≤ 0.100 W</strong> for supplies from 1 W up to 49 W (≤ 0.210 W for 49–250 W).</p>
+            <a href="https://www.energy.gov/sites/default/files/2014/02/f7/eps_ecs_final_rule.pdf" target="_blank" rel="noopener noreferrer">energy.gov — External power supplies final rule (PDF) ↗</a>
+          </article>
+          <article class="source-card">
+            <div class="source-top"><span class="src-tag">Desktop PC</span><span class="src-watt">8.0 W preset</span></div>
+            <p>U.S. DOE FEMP, Low Standby Power Product Purchasing Requirements: desktop computer example — <strong>8.0 W</strong> less-efficient model, <strong>1.0 W</strong> FEMP requirement, <strong>0.1 W</strong> best available.</p>
+            <a href="https://www.energy.gov/cmei/femp/low-standby-power-product-purchasing-requirements-and-compliance-resources" target="_blank" rel="noopener noreferrer">energy.gov — FEMP low standby power requirements ↗</a>
+          </article>
+          <article class="source-card">
+            <div class="source-top"><span class="src-tag">Rate &amp; rule of thumb</span><span class="src-watt">13¢/kWh · 16 h example</span></div>
+            <p>Berkeley Lab (LBNL) Standby Power FAQ: 1 W constant for a year = <strong>9 kWh/yr ≈ $1.20 at 13¢/kWh</strong>; most products draw <strong>less than 0.5 W</strong>; standby is typically <strong>5–10%</strong> of residential electricity use. A switchable power strip lets you “switch everything to zero with one action.”</p>
+            <a href="https://standby.lbl.gov/frequently-asked-questions" target="_blank" rel="noopener noreferrer">standby.lbl.gov — Standby Power FAQ ↗</a>
+          </article>
+          <article class="source-card">
+            <div class="source-top"><span class="src-tag">Why a power strip</span><span class="src-watt">DOE &amp; ENERGY STAR</span></div>
+            <p>ENERGY STAR: a power strip as a central “turn off” point “allows you to completely disconnect the power supply from the power source, eliminating standby power consumption.” Berkeley Lab: limited research suggests an aggressive approach can cut standby use by about <strong>20%</strong>.</p>
+            <a href="https://www.energystar.gov/products/recent_program_updates/low-no-cost-tips" target="_blank" rel="noopener noreferrer">energystar.gov — Low- to No-Cost Tips ↗</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-card">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M13.3 3.5 7 13.4h4.1l-1.1 7.1 6.9-10.4h-4.2l.6-6.6Z" fill="#10B981"/><circle cx="18.6" cy="5.6" r="1.7" fill="#F59E0B"/></svg>
+            </span>
+            <div>
+              <strong>Smart Living Lab</strong>
+              <small>Small home upgrades, tested and explained.</small>
+            </div>
+          </div>
+          <div class="footer-links" aria-label="Smart Living Lab links">
+            <a class="footer-link" href="https://www.youtube.com/@SmartLivingLabDaily" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="m10.2 9.3 4.8 2.7-4.8 2.7V9.3Z" fill="currentColor"/></svg>
+              YouTube @SmartLivingLabDaily
+            </a>
+            <a class="footer-link" href="https://smart-living-lab-tips.blogspot.com/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 4.5h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              smart-living-lab-tips.blogspot.com
+            </a>
+            <a class="footer-link" href="https://smart-living-lab-tips.blogspot.com/2026/12/stop-vampire-energy-drain-standby-power-fixes.html" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 4.8h9.2L18 7.6v11.6a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V5.8a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.6 11h6.8M8.6 14.4h6.8M8.6 17.6h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              Guide: Stop “Vampire” Energy Drain
+            </a>
+            <a class="footer-link" href="https://www.pinterest.com/smartlivinglabtips/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.6" stroke="currentColor" stroke-width="1.8"/><path d="M10.4 17.6 12.6 8.2M11.2 13.4c.6 1 1.7 1.4 2.7 1 1.6-.6 2.2-2.8 1.4-4.4-.7-1.5-2.9-1.9-4.4-1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              pinterest.com/smartlivinglabtips
+            </a>
+          </div>
+        </div>
+        <p class="footer-disclaimer"><strong>Estimate only:</strong> actual standby power and bills vary by device, settings and utility. Preset values are U.S. official standards limits or survey ranges, not a promise of savings. Confirm your rate on your electricity bill and check a device’s label or measure it before relying on the number.</p>
+        <p class="footer-meta">Official figures checked 2026.12.30 · No ads, no trackers · Nothing you type is stored or sent anywhere.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!--
+    [Ad slot placeholder]
+    After an ad network approves this site, add its verification script and ad unit below this line.
+    This file currently contains no external scripts, trackers or ad code.
+  -->
+
+  <script>
+  /* ENERGY_CORE_START */
+  const EnergyCore = (() => {
+    "use strict";
+
+    const DAYS_PER_YEAR = 365;
+    const HOURS_PER_YEAR = 24 * DAYS_PER_YEAR; // 8,760
+    const STRIP_OFF_HOURS = 16; // "off 16 h/day" example from the Smart Living Lab guide
+
+    const PRESETS = Object.freeze({
+      tv: {
+        watts: 1.0,
+        label: "TV",
+        basis: "TV · ENERGY STAR® Version 9.1: internet-connected TVs must draw ≤ 1.0 W in standby (≤ 0.5 W if not internet-connected)."
+      },
+      console: {
+        watts: 0.5,
+        label: "Game Console",
+        basis: "Game Console · EPA Recognition Program for Game Consoles V1.0: standby limit ≤ 0.5 W."
+      },
+      cable: {
+        watts: 15,
+        label: "Cable Box",
+        basis: "Cable Box · U.S. EIA: set-top boxes left in standby often draw around 15–20 W."
+      },
+      microwave: {
+        watts: 3,
+        label: "Microwave",
+        basis: "Microwave · U.S. DOE: the large majority of microwave ovens draw 2.1–3 W in standby (preset uses the top of that range)."
+      },
+      charger: {
+        watts: 0.1,
+        label: "Phone Charger",
+        basis: "Phone Charger · U.S. DOE Level VI: no-load limit for 1–49 W external power supplies is ≤ 0.1 W."
+      },
+      desktop: {
+        watts: 8.0,
+        label: "Desktop PC",
+        basis: "Desktop PC · U.S. DOE FEMP: less-efficient desktop example 8.0 W standby (FEMP requirement 1.0 W; best available 0.1 W)."
+      }
+    });
+
+    function num(value, fallback = 0) {
+      const parsed = Number(String(value == null ? "" : value).replace(/,/g, ""));
+      return Number.isFinite(parsed) ? parsed : fallback;
+    }
+
+    function clamp(value, min, max) {
+      if (!Number.isFinite(value)) return min;
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function calc({ watts, hoursPerDay, rate, devices }) {
+      const cleanWatts = clamp(num(watts, 0), 0, 500);
+      const cleanHours = clamp(num(hoursPerDay, 0), 0, 24);
+      const cleanRate = clamp(num(rate, 0), 0, 5);
+      const cleanDevices = clamp(Math.floor(num(devices, 0)), 0, 99);
+
+      const totalWatts = cleanWatts * cleanDevices;
+      const dailyKwh = (totalWatts * cleanHours) / 1000;
+      const yearlyKwh = dailyKwh * DAYS_PER_YEAR;
+      const monthlyKwh = yearlyKwh / 12;
+
+      const dailyCost = dailyKwh * cleanRate;
+      const monthlyCost = monthlyKwh * cleanRate;
+      const yearlyCost = yearlyKwh * cleanRate;
+
+      const stripOffDailyKwh = (totalWatts * STRIP_OFF_HOURS) / 1000;
+      const stripYearlySavings = stripOffDailyKwh * DAYS_PER_YEAR * cleanRate;
+
+      return {
+        watts: cleanWatts,
+        hoursPerDay: cleanHours,
+        rate: cleanRate,
+        devices: cleanDevices,
+        totalWatts,
+        dailyKwh,
+        monthlyKwh,
+        yearlyKwh,
+        dailyCost,
+        monthlyCost,
+        yearlyCost,
+        stripOffHours: STRIP_OFF_HOURS,
+        stripYearlySavings
+      };
+    }
+
+    function paybackMonths(stripPrice, yearlySavings) {
+      const price = clamp(num(stripPrice, 0), 0, 1000);
+      if (price <= 0 || !(yearlySavings > 0)) return null;
+      return price / (yearlySavings / 12);
+    }
+
+    return Object.freeze({
+      DAYS_PER_YEAR,
+      HOURS_PER_YEAR,
+      STRIP_OFF_HOURS,
+      PRESETS,
+      calc,
+      paybackMonths
+    });
+  })();
+  /* ENERGY_CORE_END */
+
+  (() => {
+    "use strict";
+
+    const $ = (id) => document.getElementById(id);
+    const costFormatter = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const kwhFormatter = new Intl.NumberFormat("en-US", { maximumFractionDigits: 3 });
+    const intFormatter = new Intl.NumberFormat("en-US");
+
+    const formatCost = (value) => {
+      const v = Number(value) || 0;
+      if (v > 0 && v < 0.005) return "<$0.01";
+      return costFormatter.format(v);
+    };
+    const formatKwh = (value) => kwhFormatter.format(Number(value) || 0);
+    const formatWatts = (value) => String(Math.round((Number(value) || 0) * 1000) / 1000);
+    const formatHours = (value) => {
+      const rounded = Math.round((Number(value) || 0) * 10) / 10;
+      return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+    };
+
+    function copyTextFallback(text) {
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.top = "-1000px";
+      textarea.style.left = "-1000px";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (error) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (error) {
+          // Fall through to the legacy copy path.
+        }
+      }
+      return copyTextFallback(text);
+    }
+
+    const shareSupported = typeof navigator.share === "function";
+    const shareButton = $("share-result");
+    const shareLabel = $("share-label");
+    const shareStatus = $("share-status");
+    const linkButton = $("copy-link");
+    const linkLabel = $("copy-link-label");
+
+    shareButton.dataset.defaultLabel = shareSupported ? "Share result" : "Copy result";
+    shareLabel.textContent = shareButton.dataset.defaultLabel;
+
+    function readInputs() {
+      return {
+        watts: $("watts").value,
+        hoursPerDay: $("hours").value,
+        rate: $("rate").value,
+        devices: $("count").value
+      };
+    }
+
+    function update() {
+      const result = EnergyCore.calc(readInputs());
+      const wattsRaw = $("watts").value;
+      const wattsNum = Number(wattsRaw);
+
+      let activeKey = null;
+      if (String(wattsRaw).trim() !== "" && Number.isFinite(wattsNum)) {
+        Object.keys(EnergyCore.PRESETS).forEach((key) => {
+          if (Math.abs(wattsNum - EnergyCore.PRESETS[key].watts) < 1e-9) activeKey = key;
+        });
+      }
+      document.querySelectorAll(".preset").forEach((button) => {
+        const active = button.dataset.preset === activeKey;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      $("preset-basis").textContent = activeKey
+        ? EnergyCore.PRESETS[activeKey].basis
+        : "Custom value — enter the watts from the device label, or measure it with a plug-in watt meter.";
+
+      $("result-context").textContent = `${result.devices} × ${formatWatts(result.watts)} W · ${formatHours(result.hoursPerDay)} h/day`;
+      $("yearly-cost").textContent = formatCost(result.yearlyCost);
+      $("yearly-cost-tile").textContent = formatCost(result.yearlyCost);
+      $("yearly-kwh-badge").textContent = `${formatKwh(result.yearlyKwh)} kWh / yr`;
+
+      $("daily-cost").textContent = formatCost(result.dailyCost);
+      $("daily-kwh").textContent = `${formatKwh(result.dailyKwh)} kWh`;
+      $("monthly-cost").textContent = formatCost(result.monthlyCost);
+      $("monthly-kwh").textContent = `${formatKwh(result.monthlyKwh)} kWh`;
+      $("yearly-kwh").textContent = `${formatKwh(result.yearlyKwh)} kWh`;
+
+      $("bd-load").textContent = `${result.devices} × ${formatWatts(result.watts)} W = ${formatWatts(result.totalWatts)} W`;
+      $("bd-hours").textContent = `${formatHours(result.hoursPerDay)} h/day × 365 = ${intFormatter.format(Math.round(result.hoursPerDay * EnergyCore.DAYS_PER_YEAR))} h/yr`;
+      $("bd-energy").textContent = `${formatKwh(result.yearlyKwh)} kWh/yr`;
+      $("bd-rate").textContent = `${costFormatter.format(result.rate)} / kWh`;
+      $("bd-yearly").textContent = formatCost(result.yearlyCost);
+
+      const priceRaw = $("strip-price").value.trim();
+      const priceNum = Number(priceRaw);
+      let paybackLine;
+      if (!(result.stripYearlySavings > 0)) {
+        paybackLine = "Switch this load off at the strip for 16 h/day to start saving — the strip pays for itself once it is cutting real standby hours.";
+      } else if (priceRaw === "" || !Number.isFinite(priceNum) || priceNum <= 0) {
+        paybackLine = `Switch this load off 16 h/day → saves ${formatCost(result.stripYearlySavings)} a year. Enter a strip price above to see how many months it takes to pay for itself.`;
+      } else {
+        const months = EnergyCore.paybackMonths(priceNum, result.stripYearlySavings);
+        let duration;
+        if (months >= 1) {
+          const rounded = Math.round(months);
+          duration = `${rounded} month${rounded === 1 ? "" : "s"}`;
+        } else {
+          duration = `${Math.max(1, Math.round(months * 30))} days`;
+        }
+        paybackLine = `Switch this load off 16 h/day → saves ${formatCost(result.stripYearlySavings)} a year. A ${formatCost(priceNum)} strip pays for itself in about ${duration}.`;
+      }
+      $("payback-line").textContent = paybackLine;
+    }
+
+    document.querySelectorAll(".preset").forEach((button) => {
+      button.addEventListener("click", () => {
+        $("watts").value = button.dataset.watts;
+        update();
+      });
+    });
+    ["watts", "hours", "rate", "count", "strip-price"].forEach((id) => {
+      $(id).addEventListener("input", update);
+    });
+
+    function buildShareText() {
+      const result = EnergyCore.calc(readInputs());
+      const lines = [];
+      lines.push("Standby Power Cost Calculator — Smart Living Lab");
+      lines.push(`${result.devices} × ${formatWatts(result.watts)} W in standby, ${formatHours(result.hoursPerDay)} h/day at ${costFormatter.format(result.rate)}/kWh`);
+      lines.push(`= ${formatKwh(result.yearlyKwh)} kWh and ${formatCost(result.yearlyCost)} a year (${formatCost(result.monthlyCost)}/month).`);
+      if (result.stripYearlySavings > 0) {
+        lines.push(`A smart power strip switched off 16 h/day saves about ${formatCost(result.stripYearlySavings)} a year.`);
+      }
+      return lines.join("\n");
+    }
+
+    function shareUrl() {
+      return window.location.href.split("#")[0];
+    }
+
+    let shareResetTimer = null;
+    function flash(label, status, tone) {
+      clearTimeout(shareResetTimer);
+      shareButton.classList.add("is-copied");
+      shareLabel.textContent = label;
+      shareStatus.textContent = status;
+      shareStatus.classList.toggle("is-error", tone === "error");
+      shareResetTimer = setTimeout(() => {
+        shareButton.classList.remove("is-copied");
+        shareLabel.textContent = shareButton.dataset.defaultLabel;
+        shareStatus.textContent = "";
+        shareStatus.classList.remove("is-error");
+      }, 2400);
+    }
+
+    shareButton.addEventListener("click", async () => {
+      const text = buildShareText();
+      const url = shareUrl();
+      if (typeof navigator.share === "function") {
+        try {
+          await navigator.share({ title: "Standby Power Cost Calculator — Smart Living Lab", text, url });
+          flash("Shared!", "Thanks for sharing Smart Living Lab.");
+          return;
+        } catch (error) {
+          if (error && error.name === "AbortError") return;
+        }
+      }
+      const ok = await copyText(`${text}\n${url}`);
+      if (!ok) {
+        shareStatus.textContent = "Couldn't copy automatically — please copy the address bar link instead.";
+        shareStatus.classList.add("is-error");
+        return;
+      }
+      flash("Copied!", "Result and link copied — paste it into a message or email.");
+    });
+
+    let linkResetTimer = null;
+    linkButton.addEventListener("click", async () => {
+      const ok = await copyText(shareUrl());
+      if (!ok) {
+        shareStatus.textContent = "Couldn't copy the link — please copy it from the address bar.";
+        shareStatus.classList.add("is-error");
+        return;
+      }
+      clearTimeout(linkResetTimer);
+      linkLabel.textContent = "Link copied!";
+      shareStatus.textContent = "Link copied to your clipboard.";
+      shareStatus.classList.remove("is-error");
+      linkResetTimer = setTimeout(() => {
+        linkLabel.textContent = "Copy link";
+        if (!shareButton.classList.contains("is-copied")) shareStatus.textContent = "";
+      }, 2000);
+    });
+
+    update();
+  })();
+  </script>
+</body>
+</html>

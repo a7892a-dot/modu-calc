@@ -435,6 +435,22 @@
     .footnotes strong { color: #6D5B4D; font-weight: 800; }
     .footnotes .emphasis { color: #9A4E16; font-weight: 750; }
 
+    /* Share */
+    .share-row { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; margin-top: 14px; }
+    .share-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 16px; border-radius: 999px; cursor: pointer;
+      border: 1.5px solid #F6D3B3; background: #FFF7EF; color: var(--orange-dark);
+      font-size: 12.5px; font-weight: 850; letter-spacing: -0.025em;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .share-btn svg { width: 15px; height: 15px; flex: 0 0 15px; }
+    .share-btn:hover { background: #FFF0E2; border-color: #FDBA74; transform: translateY(-1px); }
+    .share-btn:focus-visible { outline: 3px solid rgba(249, 115, 22, 0.35); outline-offset: 2px; }
+    .share-btn.is-copied { background: var(--mint-soft); border-color: #A7F3D0; color: var(--mint-deep); box-shadow: 0 4px 12px rgba(16, 185, 129, 0.10); }
+    .share-status { min-height: 17px; color: var(--mint-deep); font-size: 11.5px; font-weight: 700; line-height: 1.5; }
+    .share-status.is-warn { color: #B45309; }
+
     .habit-group { margin: 15px 0 0; padding: 0; border: 0; }
     .habit-group legend { width: 100%; display: flex; align-items: baseline; justify-content: space-between; padding: 0; margin-bottom: 7px; color: #4F4036; font-size: 12.5px; font-weight: 800; }
     .habit-group legend span { color: #9A8A7D; font-size: 10.5px; font-weight: 650; }
@@ -676,6 +692,14 @@
               <p>비영업용 승용자동차 표준세율 기준이에요. 지자체 조례·감면·신규등록·말소·이전에 따른 일할계산은 반영하지 않아요.</p>
               <p>2027년 1월 공제율은 <strong>현행 시행령(연 5%)과 지자체 공고(4.57~4.58%)</strong>를 기준으로 했어요. 최종 금액은 위택스·이택스 또는 고지서에서 확인하세요.</p>
             </div>
+
+            <div class="share-row">
+              <button type="button" class="share-btn" id="share-car" data-share="car">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18.5" r="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span class="share-btn-label">결과·링크 복사 공유</span>
+              </button>
+              <span class="share-status" id="share-car-status" role="status" aria-live="polite"></span>
+            </div>
           </article>
         </div>
       </section>
@@ -810,6 +834,14 @@
               <p>주 40시간·주휴 포함 표준형은 고용노동부 월 환산 기준 <strong>209시간</strong>을, 그 외 근무형태는 <strong>4.345주</strong>를 곱했어요. 원 단위는 반올림했어요.</p>
               <p>주휴수당은 4주 평균 주 소정근로시간 15시간 이상·개근 시 발생하며, 통상 5일 근무 사업장 기준 최대 8시간이에요.</p>
               <p id="wage-freelance-note" hidden><span class="emphasis">프리랜서(3.3%)는 근로자성이 인정되지 않으면 주휴수당 대상이 아닐 수 있어요.</span> 세금·4대보험은 별도 확인이 필요해요.</p>
+            </div>
+
+            <div class="share-row">
+              <button type="button" class="share-btn" id="share-wage" data-share="wage">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18.5" r="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span class="share-btn-label">결과·링크 복사 공유</span>
+              </button>
+              <span class="share-status" id="share-wage-status" role="status" aria-live="polite"></span>
             </div>
           </article>
         </div>
@@ -949,6 +981,14 @@
               <p>1℃ 낮춤: 한국에너지공단은 <strong>에너지 소비량 7% 절감</strong>으로 안내해요. 2025년 보도자료에는 20℃에 가깝게 낮출 때 <strong>5.5% 추정</strong>도 있어 두 값을 범위로 보여드려요.</p>
               <p>창문 5.5%·밸브 4.4%·샤워 7.2%는 공단 2025년 보도자료의 한 달 도시가스 사용량 기준 추정치예요. 창문 5.5%는 에어캡·문풍지·커튼 세 가지 묶음 기준이며 뽁뽁이 단독 효과가 아니에요.</p>
               <p>실제 절감은 집 구조·단열·난방 습관·요금제에 따라 달라지는 <strong>참고치</strong>예요.</p>
+            </div>
+
+            <div class="share-row">
+              <button type="button" class="share-btn" id="share-heating" data-share="heating">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18.5" r="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span class="share-btn-label">결과·링크 복사 공유</span>
+              </button>
+              <span class="share-status" id="share-heating-status" role="status" aria-live="polite"></span>
             </div>
           </article>
         </div>
@@ -1538,6 +1578,125 @@
     });
     ["heat-window", "heat-valve", "heat-shower"].forEach((id) => {
       $(id).addEventListener("change", updateHeating);
+    });
+
+    /* ---------- Share (result + link) ---------- */
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (error) {
+          // 권한이 막혀 있으면 아래 대체 방식으로 시도
+        }
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.top = "-1000px";
+      textarea.style.left = "-1000px";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (error) {
+        ok = false;
+      }
+      document.body.removeChild(textarea);
+      return ok;
+    }
+
+    function buildSharePayload(name) {
+      const baseUrl = window.location.href.split("#")[0];
+      if (name === "car") {
+        const cc = clampInput(parseNumber($("car-cc").value, 0), 0, 10000);
+        const age = clampInput(Math.floor(parseNumber($("car-age").value, 1)), 1, 30);
+        const r = CalcCore.calcCarTax({ cc, age });
+        const ageText = r.age >= 12 ? "12년차 이상" : `${r.age}년차`;
+        return {
+          title: "2027년 1월 자동차세 연납 계산｜모두의 생활백서",
+          text: `2027년 1월 자동차세 연납 (${formatNumber(r.cc)}cc · ${ageText})\n1월 연납 납부액 ${formatWon(r.prepayTotal)} · 아끼는 금액 ${formatWon(r.savings)}\n연납 안 하면 ${formatWon(r.normalTotal)}`,
+          url: `${baseUrl}#car`
+        };
+      }
+      if (name === "wage") {
+        const hourly = clampInput(parseNumber($("wage-hourly").value, 0), 0, 100000);
+        const dailyHours = clampInput(parseNumber($("wage-daily").value, 8), 0, 8);
+        const daysPerWeek = clampInput(Math.floor(parseNumber($("wage-days").value, 5)), 0, 7);
+        const eligible = dailyHours * daysPerWeek >= 15;
+        const taxMode = document.querySelector('input[name="wage-tax"]:checked')?.value || "gross";
+        const r = CalcCore.calcWage({
+          hourly,
+          dailyHours,
+          daysPerWeek,
+          includeHoliday: eligible ? wageHolidayPreference : false,
+          taxMode
+        });
+        return {
+          title: "2027년 최저임금·주휴수당 계산｜모두의 생활백서",
+          text: `2027년 최저임금·주휴수당 (시급 ${formatWon(r.hourly)} · 주 ${formatHours(r.scheduledHours)}시간 · ${r.includeHoliday ? "주휴 포함" : "주휴 미포함"})\n월 환산 ${formatWon(r.net)} (${r.taxMode === "freelance" ? "3.3% 공제 후" : "세전"})\n주급 ${formatWon(r.weeklyTotal)} · 주휴수당 ${formatWon(r.holidayPay)}`,
+          url: `${baseUrl}#wage`
+        };
+      }
+      const bill = clampInput(parseNumber($("heat-monthly").value, 0), 0, 10000000);
+      const habits = {
+        window: $("heat-window").checked,
+        valve: $("heat-valve").checked,
+        shower: $("heat-shower").checked
+      };
+      const r = CalcCore.calcHeating({ monthlyBill: bill, tempDrop: heatTempDrop, habits });
+      return {
+        title: "겨울 난방비 절약 시뮬레이션｜모두의 생활백서",
+        text: `겨울 난방비 절약 시뮬레이션 (월 ${formatWon(r.monthlyBill)} · ${r.tempDrop}℃ 낮춤 · 습관 ${r.activeHabits.length}개)\n예상 절약액 최대 ${formatWon(r.high.saving)} (${formatRate(r.high.rate)}) → 예상 난방비 ${formatWon(r.high.after)}`,
+        url: `${baseUrl}#heating`
+      };
+    }
+
+    const shareTimers = new WeakMap();
+    function flashShare(button, labelEl, statusEl, label, statusText) {
+      button.classList.add("is-copied");
+      labelEl.textContent = label;
+      statusEl.classList.remove("is-warn");
+      statusEl.textContent = statusText;
+      clearTimeout(shareTimers.get(button));
+      shareTimers.set(button, setTimeout(() => {
+        button.classList.remove("is-copied");
+        labelEl.textContent = "결과·링크 복사 공유";
+        statusEl.textContent = "";
+      }, 2400));
+    }
+
+    async function handleShare(button) {
+      const name = button.dataset.share;
+      const labelEl = button.querySelector(".share-btn-label");
+      const statusEl = $(`share-${name}-status`);
+      const payload = buildSharePayload(name);
+
+      if (typeof navigator.share === "function") {
+        try {
+          await navigator.share({ title: payload.title, text: payload.text, url: payload.url });
+          flashShare(button, labelEl, statusEl, "공유했어요!", "공유 창을 열었어요.");
+          return;
+        } catch (error) {
+          if (error && error.name === "AbortError") return;
+        }
+      }
+
+      const ok = await copyText(`${payload.text}\n${payload.url}`);
+      if (!ok) {
+        statusEl.classList.add("is-warn");
+        statusEl.textContent = "복사에 실패했어요. 브라우저의 클립보드 권한을 확인해 주세요.";
+        return;
+      }
+      flashShare(button, labelEl, statusEl, "복사했어요!", "결과와 링크를 복사했어요. 메신저에 붙여 넣어 보세요.");
+    }
+
+    document.querySelectorAll("[data-share]").forEach((button) => {
+      button.addEventListener("click", () => handleShare(button));
     });
 
     /* ---------- Initial state ---------- */

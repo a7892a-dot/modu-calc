@@ -194,6 +194,9 @@
     .action-btn.ghost { flex: 0 1 auto; background: #FFFBF7; border-color: #EFDED0; color: #7A6656; }
     .action-btn.ghost:hover { border-color: #FDBA74; color: var(--orange-dark); background: #FFF8F1; }
     .action-btn.ghost.is-arming { border-color: #FCA5A5; background: #FEF2F2; color: #B91C1C; }
+    .action-btn.share { flex: 1 1 200px; background: #FFFBF7; border-color: #A7F3D0; color: var(--mint-deep); }
+    .action-btn.share:hover { background: var(--mint-soft); border-color: var(--mint); transform: translateY(-1px); }
+    .action-btn.share.is-copied { background: linear-gradient(135deg, #34D399 0%, #10B981 58%, #059669 100%); border-color: transparent; color: #fff; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.26); }
     .action-btn:focus-visible, .filter-tab:focus-visible, .channel:focus-visible, .brand:focus-visible, .link-card:focus-visible, .source-link:focus-visible {
       outline: 3px solid rgba(249, 115, 22, 0.35); outline-offset: 2px;
     }
@@ -453,6 +456,10 @@
           <button class="action-btn primary" id="copy-summary" type="button">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8.5" y="8.5" width="10.5" height="10.5" rx="2.4" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 8.5V6.8a2.3 2.3 0 0 0-2.3-2.3H6.8a2.3 2.3 0 0 0-2.3 2.3v6.4a2.3 2.3 0 0 0 2.3 2.3h1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
             <span id="copy-summary-label">내 체크리스트 요약 복사</span>
+          </button>
+          <button class="action-btn share" id="share-checklist" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="6" cy="12" r="2.5" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="18.5" r="2.5" stroke="currentColor" stroke-width="1.8"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            <span id="share-checklist-label">결과·링크 복사 공유</span>
           </button>
           <button class="action-btn ghost" id="reset-all" type="button">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.8 12a7.2 7.2 0 1 0 2.1-5.1M4.8 5.2v3.4h3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1198,6 +1205,48 @@
         copyButton.classList.remove("is-copied");
         updateUI();
       }, 2000);
+    });
+
+    /* ---------- Share checklist (result + link) ---------- */
+    const shareButton = $("share-checklist");
+    const shareLabel = $("share-checklist-label");
+    let shareResetTimer = null;
+
+    shareButton.addEventListener("click", async () => {
+      const url = window.location.href.split("#")[0];
+      const summary = buildSummary();
+      const title = "2026 귀속 연말정산 누락 방지 체크리스트｜모두의 생활백서";
+
+      if (typeof navigator.share === "function") {
+        try {
+          await navigator.share({ title, text: summary.text, url });
+          shareButton.classList.add("is-copied");
+          shareLabel.textContent = "공유했어요!";
+          setStatus("공유 창을 열었어요.", "ok");
+          clearTimeout(shareResetTimer);
+          shareResetTimer = setTimeout(() => {
+            shareButton.classList.remove("is-copied");
+            shareLabel.textContent = "결과·링크 복사 공유";
+          }, 2200);
+          return;
+        } catch (error) {
+          if (error && error.name === "AbortError") return;
+        }
+      }
+
+      const copied = await copyText(summary.text + "\n\n" + url);
+      if (!copied) {
+        setStatus("공유할 내용을 복사하지 못했어요. 브라우저의 클립보드 권한을 확인해 주세요.", "warn");
+        return;
+      }
+      shareButton.classList.add("is-copied");
+      shareLabel.textContent = "복사했어요!";
+      setStatus("체크리스트 요약과 링크를 복사했어요. 메신저에 붙여 넣어 보세요.", "ok");
+      clearTimeout(shareResetTimer);
+      shareResetTimer = setTimeout(() => {
+        shareButton.classList.remove("is-copied");
+        shareLabel.textContent = "결과·링크 복사 공유";
+      }, 2200);
     });
 
     /* ---------- Reset (two-step) ---------- */

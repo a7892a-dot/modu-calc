@@ -1,17 +1,22 @@
-# 모두의 생활백서 — 생활 계산기 3종 + 연말정산 체크리스트
+# 모두의 생활백서 — 생활 계산기 3종 + 연말정산 체크리스트 + Smart Living Lab 대기전력 계산기
 
 GitHub Pages에서 바로 쓰는 **무료 생활 도구**입니다. 빌드 도구·외부 스크립트·트래커 없이 정적 HTML 파일만으로 동작합니다.
 
 - 라이브: https://a7892a-dot.github.io/modu-calc/
 - 연말정산 체크리스트: https://a7892a-dot.github.io/modu-calc/checklist.html
+- 영문 대기전력 계산기(Smart Living Lab): https://a7892a-dot.github.io/modu-calc/energy-calc.html
 
 ## 파일 구성
 
 | 파일 | 설명 |
 |---|---|
-| `index.html` | 2027년 기준 생활 계산기 3종 (자동차세 연납 · 최저임금/주휴수당 · 겨울 난방비 절약) + 체크리스트 배너 |
-| `checklist.html` | 2026 귀속 연말정산 누락 방지 체크리스트 (19개 항목, 진행률·필터·localStorage 저장·요약 복사·전체 초기화) |
-| `sources.md` | 계산기 공식 수치·근거·가정 정리 |
+| `index.html` | 2027년 기준 생활 계산기 3종 (자동차세 연납 · 최저임금/주휴수당 · 겨울 난방비 절약) + 체크리스트 배너 + 결과별 `결과·링크 복사 공유` 버튼 |
+| `checklist.html` | 2026 귀속 연말정산 누락 방지 체크리스트 (19개 항목, 진행률·필터·localStorage 저장·요약 복사·결과·링크 복사 공유·전체 초기화) |
+| `energy-calc.html` | Smart Living Lab 영문 `Standby Power Cost Calculator` (기기 프리셋 6종·일/월/연 kWh·비용·스마트 전원 스트립 회수 기간·Share/Copy Result) |
+| `fonts/` | Smart Living Lab 브랜드 폰트 Poppins 3종(Regular·SemiBold·ExtraBold, OFL) — `energy-calc.html`에서만 자체 호스팅(외부 폰트 요청 없음) |
+| `sitemap.xml` · `robots.txt` | 검색엔진용 사이트맵(3개 페이지)·크롤링 안내 |
+| `sources.md` | 생활 계산기 공식 수치·근거·가정 정리 |
+| `work/sll-energy-calc/sources.md` | 대기전력 계산기 기기별 기준값·공식 출처·확인 내역(작업 폴더, 저장소 밖) |
 
 ## 연말정산 체크리스트 (`checklist.html`)
 
@@ -20,6 +25,14 @@ GitHub Pages에서 바로 쓰는 **무료 생활 도구**입니다. 빌드 도�
 - **출처**: 국세청 보도참고자료(2026-12-02·12-16·12-23), 국세청 연말정산 종합 안내(연금계좌·기부금·신용카드·의료비/교육비·월세), 국세청 연말정산 Q&A, 조세특례제한법 제30조 개정문, 국세청 연말정산신고안내(2026.12) — 공식 확인 기준일 2026-12-30
 - **검증**: `work/modu-tax-checklist/verify_checklist.py` — 데스크톱·모바일(390×844) 브라우저에서 112개 항목 통과(진행률·저장/복원·필터·복사·초기화·가로 넘침 없음·콘솔 오류 0건·기존 계산기 회귀 포함)
 - **주의**: 체크리스트는 공식 자료 정리본이며, 실제 공제 가능 여부·환급액은 개인 상황과 회사·관할 세무서 안내에 따라 달라집니다. 허위·추정 환급액은 표기하지 않았습니다.
+
+## 영문 대기전력 계산기 (`energy-calc.html`, Smart Living Lab)
+
+- **브랜드**: 딥 네이비 `#0F172A` · 에메랄드 `#10B981` · 앰버 `#F59E0B` · 오프화이트 `#F8FAFC`
+- **기기 프리셋 6종**(모두 미국 정부·EPA·LBNL 공식 문서의 기준값/범위만 사용, 선택 시 근거 문구 표시): TV 1.0 W (ENERGY STAR TV v9.1) · Game Console 0.5 W (EPA Game Console v1.0) · Cable Box 15 W (U.S. EIA: often 15–20 W) · Microwave 3 W (U.S. DOE: large majority 2.1–3 W) · Phone Charger 0.1 W (U.S. DOE Level VI no-load ≤0.1 W) · Desktop PC 8.0 W (U.S. DOE FEMP less-efficient example)
+- **입력**: Standby Watts(W) · Hours/day in standby · Electricity rate($/kWh, 기본 0.13 = Berkeley Lab 예시 요율, 직접 수정 안내) · Number of devices · Smart strip price(선택)
+- **출력**: Daily / Monthly / Yearly kWh & cost($), 계산 내역, Smart power strip payback 한 줄(16시간/일 꺼둘 때 절약액, 스트립 가격 입력 시 회수 개월), Share/Copy Result·Copy link 버튼
+- **하단 연결**: YouTube `@SmartLivingLabDaily`, 블로그 `smart-living-lab-tips.blogspot.com`, EP2 가이드(`.../stop-vampire-energy-drain-standby-power-fixes.html`), Pinterest `pinterest.com/smartlivinglabtips`
 
 ## 로컬에서 확인하기
 
@@ -45,6 +58,7 @@ LD_LIBRARY_PATH=/workspace/.local/chromium-libs/usr/lib/x86_64-linux-gnu \
 - **최저임금·주휴수당**: 2027년 최저시급 10,700원, 주 40시간·주휴 포함 표준형은 고용노동부 월 환산 기준 209시간(2,236,300원)을 적용했습니다. 그 외 근무형태는 `주급 × 4.345`로 환산하고, 주 15시간 미만은 주휴수당을 자동 제외합니다. 세금은 **세전** 또는 **3.3% 사업소득 원천징수 참고치**만 반영했습니다.
 - **난방비**: 한국에너지공단의 1℃ 낮춤 7% 안내와 2025년 보도자료 5.5% 추정을 범위로 보여주고, 보조 습관 추정치(창문 단열 3종 5.5%, 밸브 4.4%, 샤워 5분 7.2%)를 곱셈 결합한 참고 모델입니다. 실제 절감액은 집 구조·단열·요금제에 따라 달라집니다.
 - **연말정산 체크리스트**: 국세청 보도참고자료·연말정산 종합 안내·Q&A, 조세특례제한법 개정문 등 공식 자료만으로 정리했습니다. 추정 환급액·절약률은 쓰지 않았습니다.
+- **대기전력 계산기**: `kWh = W × 시간 × 365 ÷ 1,000`, `비용 = kWh × 요율`. 프리셋은 스펙 한도 또는 조사 범위이며 특정 기기의 실측값이 아닙니다. 스마트 스트립 절약 예시는 가이드의 "하루 16시간 꺼둠" 가정입니다. 기본 요율 13¢/kWh는 Berkeley Lab FAQ의 예시 요율이며 현재 미국 평균 요금이 아닙니다.
 
 ## 주의사항
 
