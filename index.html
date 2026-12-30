@@ -127,6 +127,31 @@
     }
     .hero p { max-width: 620px; margin: 0 auto; color: var(--muted); font-size: 14px; line-height: 1.65; letter-spacing: -0.015em; }
 
+    /* Checklist link banner */
+    .tool-link {
+      width: min(100%, 790px); margin: 0 auto 14px; padding: 11px 14px;
+      display: flex; align-items: center; gap: 11px;
+      border-radius: 18px; border: 1px solid #FDBA74;
+      background: linear-gradient(135deg, #FFF4E8 0%, #FFFFFF 72%);
+      box-shadow: var(--shadow-soft); text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .tool-link:hover { transform: translateY(-1px); border-color: var(--orange); box-shadow: var(--shadow); }
+    .tool-link-badge {
+      flex: 0 0 auto; padding: 3px 7px; border-radius: 8px; background: var(--orange); color: #fff;
+      font-size: 10px; font-weight: 850; letter-spacing: 0.04em; line-height: 1.4;
+    }
+    .tool-link-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; line-height: 1.35; }
+    .tool-link-copy strong { color: #3A271C; font-size: 13px; font-weight: 850; letter-spacing: -0.03em; }
+    .tool-link-copy small { color: #8C6A52; font-size: 11px; font-weight: 650; }
+    .tool-link-arrow { flex: 0 0 auto; color: var(--orange-dark); font-size: 17px; font-weight: 900; line-height: 1; }
+    .tool-link:focus-visible { outline: 3px solid rgba(249, 115, 22, 0.35); outline-offset: 2px; }
+    @media (max-width: 520px) {
+      .tool-link { padding: 10px 12px; gap: 9px; }
+      .tool-link-copy strong { font-size: 12px; }
+      .tool-link-copy small { font-size: 10.5px; }
+    }
+
     /* Tabs */
     .tabs {
       width: min(100%, 790px); margin: 0 auto 20px; padding: 6px;
@@ -513,6 +538,15 @@
 
     <main id="main">
       <noscript><div class="noscript">계산기를 사용하려면 브라우저에서 JavaScript를 허용해 주세요.</div></noscript>
+
+      <a class="tool-link" href="checklist.html" aria-label="2026 귀속 연말정산 누락 방지 체크리스트 열기">
+        <span class="tool-link-badge">NEW</span>
+        <span class="tool-link-copy">
+          <strong>2026 귀속 연말정산 누락 방지 체크리스트</strong>
+          <small>12/31 전 마감부터 1/15 간소화 개통 후 챙길 것까지 — 진행률까지 한눈에</small>
+        </span>
+        <span class="tool-link-arrow" aria-hidden="true">→</span>
+      </a>
 
       <div class="tabs" role="tablist" aria-label="생활 계산기 선택">
         <button class="tab" id="tab-car" type="button" role="tab" aria-selected="true" aria-controls="panel-car" tabindex="0" data-tab="car">
@@ -934,6 +968,10 @@
             </div>
           </div>
           <div class="footer-links" aria-label="공식 채널 바로가기">
+            <a class="footer-link" href="checklist.html">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="3.5" stroke="currentColor" stroke-width="1.8"/><path d="m8.2 12.2 2.6 2.6 5-5.6" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              연말정산 체크리스트
+            </a>
             <a class="footer-link" href="https://youtube.com/@TV-zd8pb" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="m10.2 9.3 4.8 2.7-4.8 2.7V9.3Z" fill="currentColor"/></svg>
               유튜브
