@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2027 급여명세서 4대보험료 인상 계산기｜모두의 생활백서</title>
+  <meta name="description" content="2027년 1월 1일부터 국민연금 10%·고용보험 2.0%·장기요양 13.90%로 오릅니다. 월급을 넣으면 2026년과 2027년 4대보험료(근로자 본인 부담)를 비교해 한 달·연간 인상액을 바로 계산해 드려요. 보건복지부·고용노동부 공식 요율 기준.">
+  <meta name="theme-color" content="#FFF8F0">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://a7892a-dot.github.io/modu-calc/paycheck-2027.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="모두의 생활백서">
+  <meta property="og:title" content="2027 급여명세서 4대보험료 인상 계산기｜모두의 생활백서">
+  <meta property="og:description" content="월급 넣고 2027년 4대보험료 인상액(국민연금·고용보험·장기요양)을 2026년과 비교해 계산해 보세요.">
+  <meta property="og:url" content="https://a7892a-dot.github.io/modu-calc/paycheck-2027.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="2027 급여명세서 4대보험료 인상 계산기">
+  <meta name="twitter:description" content="월급을 넣으면 2027년 국민연금·고용보험·장기요양 인상분을 한 달·연간으로 계산해 드려요.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F97316'/%3E%3Cpath d='M32 13c7 11 14 18 14 26a14 14 0 0 1-28 0c0-8 7-15 14-26Z' fill='%23fff'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 급여명세서 4대보험료 인상 계산기",
+    "description": "월급을 입력해 2026년과 2027년 4대보험료(국민연금·건강보험·장기요양·고용보험) 근로자 본인 부담을 비교하는 무료 계산기",
+    "url": "https://a7892a-dot.github.io/modu-calc/paycheck-2027.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <style>
+    :root {
+      --cream: #FFF8F0;
+      --cream-deep: #FFF1E4;
+      --orange: #F97316;
+      --orange-dark: #C2410C;
+      --orange-soft: #FFF0E4;
+      --mint: #10B981;
+      --mint-deep: #047857;
+      --mint-soft: #ECFDF5;
+      --blue: #1C76DC;
+      --blue-soft: #EEF6FF;
+      --red: #DC2626;
+      --red-dark: #991B1B;
+      --red-soft: #FEF2F2;
+      --ink: #241C17;
+      --muted: #74675D;
+      --line: #F1E2D3;
+      --line-soft: #F7EDE3;
+      --white: #FFFFFF;
+      --shadow: 0 22px 60px rgba(120, 72, 30, 0.10);
+      --shadow-soft: 0 8px 26px rgba(120, 72, 30, 0.07);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 15px;
+      --font: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; color: var(--ink); font-family: var(--font);
+      background:
+        radial-gradient(ellipse at 4% 0%, rgba(249, 115, 22, 0.14), transparent 30rem),
+        radial-gradient(ellipse at 100% 16%, rgba(16, 185, 129, 0.10), transparent 28rem),
+        var(--cream);
+      min-height: 100vh; line-height: 1.5; word-break: keep-all;
+    }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    [hidden] { display: none !important; }
+    a { color: inherit; }
+    .skip-link { position: fixed; left: 16px; top: -80px; z-index: 100; padding: 10px 14px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; }
+    .skip-link:focus { top: 16px; }
+    .page { width: min(100%, 980px); margin: 0 auto; padding: 0 20px 32px; }
+
+    .site-header { padding-top: 18px; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 14px; flex: 0 0 42px; display: grid; place-items: center; color: #fff; background: linear-gradient(145deg, #FB923C 0%, #F97316 58%, #EA580C 100%); box-shadow: 0 8px 18px rgba(249, 115, 22, 0.28); }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+    .brand-text strong { font-size: 17px; font-weight: 850; letter-spacing: -0.035em; }
+    .brand-text small { margin-top: 2px; font-size: 10.5px; color: var(--muted); font-weight: 650; letter-spacing: 0.04em; }
+    .channel-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .channel { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.72); color: #5E4B3D; font-size: 11.5px; font-weight: 750; text-decoration: none; white-space: nowrap; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease; }
+    .channel svg { width: 14px; height: 14px; flex: 0 0 14px; }
+    .channel:hover { background: #fff; box-shadow: var(--shadow-soft); transform: translateY(-1px); }
+    .channel--youtube { color: #C2410C; }
+    .channel--blog { color: #047857; }
+
+    .hero { text-align: center; padding: 20px 0 18px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: center; padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.75); border: 1px solid #F5E4D5; color: #A35B29; font-size: 11.5px; font-weight: 750; letter-spacing: -0.01em; }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12); }
+    .eyebrow strong { color: var(--orange-dark); font-weight: 850; }
+    .hero h1 { margin: 11px 0 7px; font-size: clamp(29px, 4.6vw, 42px); line-height: 1.16; font-weight: 900; letter-spacing: -0.06em; }
+    .hero h1 span { color: var(--orange); position: relative; white-space: nowrap; }
+    .hero h1 span::after { content: ""; position: absolute; left: 2%; right: 0; bottom: 2px; height: 7px; z-index: -1; border-radius: 10px; background: rgba(249, 115, 22, 0.15); }
+    .hero p { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: 14px; line-height: 1.65; letter-spacing: -0.015em; }
+
+    .card { background: var(--white); border: 1px solid rgba(239, 219, 202, 0.92); border-radius: var(--radius-xl); padding: 24px; box-shadow: var(--shadow); position: relative; overflow: hidden; overflow: clip; margin-bottom: 16px; }
+    .card-kicker { display: block; margin-bottom: 2px; color: #B05B25; font-size: 11px; font-weight: 800; letter-spacing: 0.015em; }
+    .card-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .card-head h2 { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 850; letter-spacing: -0.045em; }
+    .card-head p { margin: 3px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .preset-btn { min-height: 38px; padding: 7px 12px; border-radius: 999px; border: 1.5px solid #EFDED0; background: #FFFBF7; color: #6E5B4C; font-size: 12px; font-weight: 800; cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+    .preset-btn:hover { border-color: #FDBA74; color: var(--orange-dark); background: #FFF8F1; }
+    .preset-btn:focus-visible, .action-btn:focus-visible, .mode-btn:focus-visible, .check-row:focus-within { outline: 3px solid rgba(249, 115, 22, 0.35); outline-offset: 2px; }
+
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .field { border: 1px solid #EFE1D4; border-radius: 18px; background: #FFFBF7; padding: 14px 14px 12px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { display: block; color: #3A2A20; font-size: 13px; font-weight: 850; letter-spacing: -0.03em; line-height: 1.4; }
+    .field .hint { display: block; margin-top: 2px; color: #8B7A6D; font-size: 11px; line-height: 1.5; }
+    .input-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+    .input-row input[type="number"] { width: 96px; min-height: 46px; padding: 0 10px; border: 1.5px solid #E4D2C2; border-radius: 13px; background: #fff; color: var(--ink); font-size: 18px; font-weight: 850; text-align: right; font-variant-numeric: tabular-nums; }
+    .input-row input[type="number"]:focus { outline: 3px solid rgba(249, 115, 22, 0.25); border-color: var(--orange); }
+    .input-row .unit { color: #7A6656; font-size: 13px; font-weight: 800; flex: 0 0 auto; }
+    .input-row input[type="range"] { flex: 1 1 auto; min-width: 60px; accent-color: var(--orange); height: 32px; }
+    .field select { width: 100%; min-height: 46px; margin-top: 9px; padding: 0 10px; border: 1.5px solid #E4D2C2; border-radius: 13px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 750; }
+    .field select:focus { outline: 3px solid rgba(249, 115, 22, 0.25); border-color: var(--orange); }
+
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: 15px; background: #FFF1E4; border: 1px solid #F5DEC9; margin-bottom: 12px; }
+    .mode-btn { min-height: 42px; border: 0; border-radius: 11px; background: transparent; color: #8A6A52; font-size: 12.5px; font-weight: 850; cursor: pointer; transition: background 0.15s, color 0.15s, box-shadow 0.15s; }
+    .mode-btn[aria-pressed="true"] { background: #fff; color: var(--orange-dark); box-shadow: 0 3px 10px rgba(120, 72, 30, 0.10); }
+    .method-note { margin: 10px 2px 0; color: #8C7B6E; font-size: 11.5px; line-height: 1.6; }
+    .method-note strong { color: #6E5543; font-weight: 800; }
+
+    /* Result */
+    .result-card { padding: 0; }
+    .result-inner { padding: 24px; }
+    .result-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .grade-pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; font-size: 16px; font-weight: 900; letter-spacing: -0.03em; }
+    .grade-pill .dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+    .grade-pill.safe { background: var(--mint-soft); color: var(--mint-deep); border: 1px solid #A7F3D0; }
+    .grade-pill.caution { background: #FFF7E6; color: #B45309; border: 1px solid #FDE68A; }
+    .grade-pill.danger { background: var(--red-soft); color: var(--red-dark); border: 1px solid #FCA5A5; }
+    .result-sub { color: var(--muted); font-size: 12px; font-weight: 650; }
+
+    .result-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .value-box { border-radius: 18px; padding: 14px 14px 12px; background: #FCF9F5; border: 1px solid #F3E6DA; min-width: 0; }
+    .value-box > span { display: block; color: #988879; font-size: 11px; font-weight: 700; }
+    .value-box strong { display: block; margin-top: 2px; color: #33251C; font-size: clamp(22px, 4vw, 30px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .value-box strong em { font-style: normal; font-size: 13px; font-weight: 800; color: #7A6553; margin-left: 2px; }
+    .value-box.is-dew strong { color: var(--blue); }
+    .value-box.is-surface strong { color: #3F2E23; }
+    .value-box.is-margin strong.safe { color: var(--mint-deep); }
+    .value-box.is-margin strong.caution { color: #B45309; }
+    .value-box.is-margin strong.danger { color: var(--red); }
+
+    .result-desc { margin: 14px 0 0; padding: 13px 15px; border-radius: 16px; background: #FFF8F0; border: 1px solid #F6E4D3; color: #55443A; font-size: 13px; line-height: 1.65; }
+    .result-desc strong { color: #33251C; font-weight: 850; }
+    .formula-box { margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: #F4F8FF; border: 1px solid #DBEAFE; color: #33506F; font-size: 11.5px; line-height: 1.65; }
+    .formula-box code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: #1E3A5F; word-break: break-word; }
+
+    .warning-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 7px; }
+    .warning-list li { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 13px; background: #FFF7E6; border: 1px solid #FDE68A; color: #854D0E; font-size: 12px; font-weight: 650; line-height: 1.55; }
+    .warning-list li.is-danger { background: var(--red-soft); border-color: #FCA5A5; color: var(--red-dark); }
+    .warning-list li.is-info { background: #F4F8FF; border-color: #DBEAFE; color: #33506F; }
+    .warning-list li svg { width: 16px; height: 16px; flex: 0 0 16px; margin-top: 1px; }
+
+    .action-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .action-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 0 18px; border-radius: 14px; font-size: 13.5px; font-weight: 850; letter-spacing: -0.025em; cursor: pointer; border: 1.5px solid transparent; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+    .action-btn svg { width: 17px; height: 17px; flex: 0 0 17px; }
+    .action-btn.primary { flex: 1 1 230px; color: #fff; background: linear-gradient(135deg, #FB923C 0%, #F97316 58%, #EA580C 100%); box-shadow: 0 8px 20px rgba(249, 115, 22, 0.28); }
+    .action-btn.primary:hover { transform: translateY(-1px); }
+    .action-btn.primary.is-copied { background: linear-gradient(135deg, #34D399 0%, #10B981 58%, #059669 100%); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.26); }
+    .action-btn.ghost { flex: 0 1 auto; background: #FFFBF7; border-color: #EFDED0; color: #7A6656; }
+    .action-btn.ghost:hover { border-color: #FDBA74; color: var(--orange-dark); background: #FFF8F1; }
+    .action-btn.ghost.is-arming { border-color: #FCA5A5; background: var(--red-soft); color: #B91C1C; }
+    .action-status { min-height: 18px; margin: 10px 2px 0; color: #8B7767; font-size: 11.5px; font-weight: 650; line-height: 1.5; }
+    .action-status.is-ok { color: var(--mint-deep); font-weight: 750; }
+    .action-status.is-warn { color: #B45309; font-weight: 750; }
+
+    /* Checklist */
+    .check-progress-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .check-progress-number { display: flex; align-items: baseline; gap: 3px; color: var(--orange); font-variant-numeric: tabular-nums; }
+    .check-progress-number strong { font-size: 34px; line-height: 1; font-weight: 900; letter-spacing: -0.05em; }
+    .check-progress-number span { font-size: 12px; font-weight: 800; color: #7A6553; }
+    .check-fraction { padding: 5px 10px; border-radius: 999px; background: #FFF4E8; border: 1px solid #FAD7B5; color: #9A4E16; font-size: 12px; font-weight: 850; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .check-track { height: 13px; margin-top: 11px; border-radius: 999px; background: #F6E7D8; overflow: hidden; box-shadow: inset 0 1px 2px rgba(120, 72, 30, 0.10); }
+    .check-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #FDBA74 0%, #F97316 55%, #EA580C 100%); transition: width 0.3s ease; }
+    .check-fill.is-complete { background: linear-gradient(90deg, #34D399 0%, #10B981 55%, #059669 100%); }
+    .check-date { margin-top: 8px; color: #8B7A6D; font-size: 11.5px; }
+    .check-list { display: grid; gap: 8px; margin-top: 14px; }
+    .check-item { border: 1px solid #EFE1D4; border-radius: 17px; background: #FFFBF7; transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease; }
+    .check-item:hover { border-color: #F8C99D; }
+    .check-item.is-checked { border-color: #9FE3C5; background: #F4FEF9; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.07); }
+    .check-row { display: flex; align-items: flex-start; gap: 11px; padding: 12px 14px; border-radius: 17px; cursor: pointer; }
+    .check-input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+    .check-box { position: relative; flex: 0 0 22px; width: 22px; height: 22px; margin-top: 1px; border-radius: 7px; border: 1.5px solid #D8C6B5; background: #fff; transition: all 0.15s ease; }
+    .check-input:checked + .check-box { border-color: var(--mint); background: var(--mint); }
+    .check-input:checked + .check-box::after { content: ""; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.2px 2.2px 0; transform: rotate(45deg); }
+    .check-input:focus-visible + .check-box { outline: 3px solid rgba(16, 185, 129, 0.30); outline-offset: 2px; }
+    .check-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; line-height: 1.5; }
+    .check-title { color: #33251C; font-size: 13.5px; font-weight: 850; letter-spacing: -0.035em; line-height: 1.45; }
+    .check-input:checked ~ .check-body .check-title { color: #6C7E73; }
+    .check-desc { color: #6B5B50; font-size: 11.5px; font-weight: 550; line-height: 1.6; }
+    .meta-pill { display: inline-flex; align-self: flex-start; margin-top: 3px; padding: 2px 7px; border-radius: 999px; background: #FFF1E3; border: 1px solid #FED7AA; color: #B45309; font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .meta-pill.mint { background: #E9FBF4; border-color: #A7F3D0; color: #047857; }
+    .meta-pill.blue { background: var(--blue-soft); border-color: #BFDBFE; color: #1D4ED8; }
+
+    /* Safety */
+    .safety-card { background: #FFF8F7; border-color: #FCD5D2; }
+    .safety-card .card-kicker { color: var(--red); }
+    .safety-list { margin: 0; padding-left: 18px; color: #5B3A38; font-size: 13px; line-height: 1.7; }
+    .safety-list li + li { margin-top: 4px; }
+    .safety-list strong { color: var(--red-dark); font-weight: 850; }
+
+    /* Sources & links */
+    .source-list { margin: 0; padding-left: 18px; color: #5E4D42; font-size: 12px; line-height: 1.7; }
+    .source-list li + li { margin-top: 3px; }
+    .source-list a, .inline-source { color: #9A4E16; font-weight: 750; text-decoration: underline; text-underline-offset: 2px; }
+    .disclaimer { margin: 12px 0 0; padding: 11px 13px; border-radius: 13px; background: #FFF8F0; border: 1px solid #F6E4D3; color: #786557; font-size: 11.5px; line-height: 1.65; }
+    .link-grid { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 12px; }
+    .link-card { display: flex; align-items: center; gap: 11px; padding: 13px 14px; border-radius: 16px; border: 1px solid #EFE1D4; background: #FFFBF7; text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+    .link-card:hover { transform: translateY(-1px); border-color: #FDBA74; box-shadow: var(--shadow-soft); }
+    .link-icon { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 12px; display: grid; place-items: center; background: #FFF0E4; color: var(--orange-dark); }
+    .link-icon svg { width: 20px; height: 20px; }
+    .link-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; line-height: 1.4; }
+    .link-copy strong { color: #3A2A20; font-size: 13px; font-weight: 850; letter-spacing: -0.03em; }
+    .link-copy small { color: #8D7C6F; font-size: 11px; font-weight: 650; }
+    .link-arrow { flex: 0 0 auto; color: #C9B09B; font-weight: 900; font-size: 15px; }
+
+    .site-footer { margin-top: 20px; }
+    .footer-card { display: grid; gap: 12px; padding: 20px 22px; border-radius: 24px; color: #F4E9DF; background: radial-gradient(ellipse at 92% 0%, rgba(249, 115, 22, 0.28), transparent 19rem), linear-gradient(135deg, #30231C 0%, #261C17 100%); box-shadow: 0 18px 44px rgba(48, 35, 28, 0.18); }
+    .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+    .footer-brand .brand-mark { width: 34px; height: 34px; flex-basis: 34px; border-radius: 11px; box-shadow: none; }
+    .footer-brand .brand-mark svg { width: 20px; height: 20px; }
+    .footer-brand strong { display: block; color: #fff; font-size: 15px; font-weight: 850; letter-spacing: -0.03em; }
+    .footer-brand small { display: block; margin-top: 1px; color: #C5B5A8; font-size: 10.5px; font-weight: 600; }
+    .footer-links { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .footer-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: #F9E7D8; font-size: 11px; font-weight: 700; text-decoration: none; }
+    .footer-link:hover { background: rgba(255,255,255,0.12); }
+    .footer-disclaimer { margin: 0; color: #CDBEB1; font-size: 11px; line-height: 1.68; }
+    .footer-disclaimer strong { color: #F4D7BF; font-weight: 750; }
+    .footer-meta { margin: 0; color: #9E8C7E; font-size: 10.5px; line-height: 1.55; }
+    .noscript { margin: 16px auto; padding: 14px 16px; max-width: 700px; border-radius: 14px; background: #FFF7E8; border: 1px solid #FDE3A7; color: #92400E; font-size: 13px; text-align: center; }
+
+    @media (min-width: 600px) { .link-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) {
+      .page { padding-left: 14px; padding-right: 14px; }
+      .card, .result-inner { padding: 19px 17px; }
+      .card { border-radius: 24px; }
+      .brand-text small { display: none; }
+      .channel { padding: 7px 8px; }
+      .channel span { display: none; }
+      .channel svg { width: 16px; height: 16px; flex-basis: 16px; }
+      .field-grid { grid-template-columns: 1fr; }
+      .field { padding: 13px 12px 11px; }
+      .result-values { grid-template-columns: 1fr; }
+      .value-box { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 11px 13px; }
+      .value-box strong { margin-top: 0; font-size: 24px; }
+      .action-btn.ghost { flex: 1 1 100%; }
+      .mode-btn { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    .pay-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12.5px; }
+    .pay-table th, .pay-table td { padding: 9px 7px; border-bottom: 1px solid #F3E6DA; text-align: right; font-variant-numeric: tabular-nums; line-height: 1.4; }
+    .pay-table thead th { color: #988879; font-size: 10.5px; font-weight: 750; border-bottom: 1.5px solid #EFDED0; }
+    .pay-table th:first-child, .pay-table td:first-child { text-align: left; font-weight: 750; color: #4A392E; }
+    .pay-table td.diff { color: #DC2626; font-weight: 850; white-space: nowrap; }
+    .pay-table td.zero { color: #988879; }
+    .pay-table tfoot td { font-weight: 900; color: #33251C; border-top: 1.5px solid #EFDED0; border-bottom: 0; }
+    .pay-table tfoot td.diff { color: #DC2626; }
+    .value-box.is-up strong { color: var(--red); }
+    .value-box.is-year strong { color: #B45309; }
+    .value-box.is-total strong { color: #33251C; }
+    .input-row input[type="number"].wide { width: 132px; }
+    @media (max-width: 520px) { .pay-table { font-size: 11.5px; } .pay-table th, .pay-table td { padding: 8px 4px; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#calculator">계산기 바로가기</a>
+  <div class="page">
+    <header class="site-header">
+      <div class="brand-row">
+        <a class="brand" href="index.html" aria-label="모두의 생활백서 생활 계산기 홈">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5c3.4 5.2 6.6 8.3 6.6 12.2a6.6 6.6 0 0 1-13.2 0c0-3.9 3.2-7 6.6-12.2Z" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 15.2c.3 1.3 1.2 2.1 2.5 2.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-text">
+            <strong>모두의 생활백서</strong>
+            <small>MODU LIFE LAB · 생활 도구</small>
+          </span>
+        </a>
+        <nav class="channel-links" aria-label="모두의 생활백서 공식 채널">
+          <a class="channel channel--youtube" href="https://youtube.com/@TV-zd8pb" target="_blank" rel="noopener noreferrer" aria-label="모두의 생활백서 유튜브 채널">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="m10.2 9.3 4.8 2.7-4.8 2.7V9.3Z" fill="currentColor"/></svg><span>유튜브</span>
+          </a>
+          <a class="channel channel--blog" href="https://modu-living-pick.blogspot.com/" target="_blank" rel="noopener noreferrer" aria-label="모두의 생활백서 구글 블로그">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 4.5h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>블로그</span>
+          </a>
+          <a class="channel channel--blog" href="https://a3365a.tistory.com/" target="_blank" rel="noopener noreferrer" aria-label="모두의 생활백서 티스토리 블로그">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.5h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8.5h7.6M12 8.5v8.5M9.4 13h5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>티스토리</span>
+          </a>
+        </nav>
+      </div>
+      <div class="hero">
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span> 2027.1.1. 시행 · <strong>4대보험료 인상</strong></div>
+        <h1>내 월급, <span>얼마나 빠질까?</span></h1>
+        <p>2027년 1월 1일부터 국민연금 10%, 고용보험 2.0%, 장기요양보험료율 13.90%로 오릅니다. 월급을 넣으면 2026년과 2027년 4대보험료(근로자 본인 부담)를 나란히 비교해 드려요.</p>
+      </div>
+    </header>
+
+    <main id="main">
+      <noscript><div class="noscript">계산을 사용하려면 브라우저에서 JavaScript를 허용해 주세요.</div></noscript>
+
+      <section class="card" id="calculator" aria-labelledby="calc-title">
+        <div class="card-head">
+          <div>
+            <span class="card-kicker">① 월급(세전) 입력</span>
+            <h2 id="calc-title">2027년 1월 급여명세서 미리 보기</h2>
+            <p>직장가입자(근로자 본인 부담) 기준이에요. 회사가 내는 사업주 부담은 빼고 계산해요.</p>
+          </div>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="월급 예시 채우기">
+          <button class="preset-btn" type="button" data-salary="2500000">월급 250만원</button>
+          <button class="preset-btn" type="button" data-salary="3000000">월급 300만원</button>
+          <button class="preset-btn" type="button" data-salary="4000000">월급 400만원</button>
+          <button class="preset-btn" type="button" data-salary="5000000">월급 500만원</button>
+        </div>
+
+        <div class="field-grid">
+          <div class="field full">
+            <label for="salary">월급 (세전 보수월액)</label>
+            <span class="hint">비과세 급여를 뺀 보수월액이에요. 모르면 세전 월급으로 먼저 확인해 보세요.</span>
+            <div class="input-row">
+              <input class="wide" type="number" id="salary" min="0" max="20000000" step="10000" value="3000000" inputmode="numeric" aria-describedby="salary-hint">
+              <span class="unit">원</span>
+              <input type="range" id="salary-range" min="1000000" max="8000000" step="100000" value="3000000" aria-label="월급 슬라이더">
+            </div>
+          </div>
+        </div>
+        <p class="method-note" id="salary-hint"><strong>계산 기준</strong> · 국민연금 본인 부담 4.75%→5.0%, 건강보험료 3.595% 동결, 장기요양보험료 = 건강보험료 × 13.14%→13.90%, 고용보험(실업급여) 0.9%→1.0%. 입력한 월급이 그대로 보수월액·기준소득월액에 반영된다고 가정해요.</p>
+      </section>
+
+      <section class="card result-card" aria-labelledby="result-title">
+        <div class="result-inner">
+          <div class="result-top">
+            <div>
+              <span class="card-kicker">② 결과</span>
+              <h2 id="result-title" style="margin:0;font-size:20px;line-height:1.25;font-weight:850;letter-spacing:-0.045em;">2027년 1월부터 한 달에 이만큼 더 빠져요</h2>
+            </div>
+            <span class="result-sub" id="result-salary-label">월급 3,000,000원 기준</span>
+          </div>
+
+          <div class="result-values">
+            <div class="value-box is-up"><span>한 달에 더 내는 돈</span><strong id="out-month-diff">+11,320<em>원</em></strong></div>
+            <div class="value-box is-year"><span>연간 더 내는 돈</span><strong id="out-year-diff">+135,840<em>원</em></strong></div>
+            <div class="value-box is-total"><span>2027년 월 4대보험료 합계</span><strong id="out-total-2027">302,841<em>원</em></strong></div>
+          </div>
+
+          <table class="pay-table" id="pay-table" aria-label="2026년과 2027년 4대보험료 비교표">
+            <thead>
+              <tr><th scope="col">항목 (근로자 본인 부담)</th><th scope="col">2026년</th><th scope="col">2027년</th><th scope="col">차이</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">국민연금 (4.75% → 5.0%)</th><td id="np-2026">142,500</td><td id="np-2027">150,000</td><td class="diff" id="np-diff">+7,500</td></tr>
+              <tr><th scope="row">건강보험 (3.595% 동결)</th><td id="hi-2026">107,850</td><td id="hi-2027">107,850</td><td class="zero" id="hi-diff">0</td></tr>
+              <tr><th scope="row">장기요양 (건보료 × 13.14% → 13.90%)</th><td id="lt-2026">14,171</td><td id="lt-2027">14,991</td><td class="diff" id="lt-diff">+820</td></tr>
+              <tr><th scope="row">고용보험 (0.9% → 1.0%)</th><td id="ei-2026">27,000</td><td id="ei-2027">30,000</td><td class="diff" id="ei-diff">+3,000</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td>합계</td><td id="sum-2026">291,521</td><td id="sum-2027">302,841</td><td class="diff" id="sum-diff">+11,320</td></tr>
+            </tfoot>
+          </table>
+
+          <p class="result-desc" id="result-desc"><strong>월급 300만원이면 한 달에 11,320원, 1년이면 135,840원을 더 내게 돼요.</strong> 건강보험료율(7.19%)은 그대로지만, 장기요양보험료율이 13.14%에서 13.90%로 올라 장기요양보험료도 함께 늘어요.</p>
+
+          <div class="formula-box">
+            <strong>계산식</strong> · 국민연금 = 월급 × 5.0% (2027) / 4.75% (2026) · 건강보험 = 월급 × 3.595% · 장기요양 = 건강보험료 × 13.90% (2027) / 13.14% (2026) · 고용보험 = 월급 × 1.0% (2027) / 0.9% (2026).<br>
+            원 단위는 반올림했어요. 실제 고지액은 보수월액·기준소득월액(전년도 소득·상한·하한), 연말 정산, 원 단위 절사 방식에 따라 달라질 수 있어요.
+          </div>
+
+          <ul class="warning-list">
+            <li class="is-info"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>지역가입자는 국민연금 10% 전액을 본인이 내고, 건강보험료는 소득·재산 점수로 따로 부과돼요. 이 계산기는 직장가입자(근로자 본인 부담) 기준이에요.</li>
+            <li id="high-warning" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4 3 19h18L12 4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4M12 16.5h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>월급이 650만원을 넘으면 국민연금 기준소득월액 상한 때문에 실제 국민연금 보험료는 계산값보다 적을 수 있어요.</li>
+            <li class="is-info"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>사업주도 국민연금 5.0%·고용보험 1.0%·장기요양보험료 절반을 똑같이 부담해요. 이 계산기에는 넣지 않았어요.</li>
+          </ul>
+
+          <div class="action-row">
+            <button class="action-btn primary" type="button" id="copy-btn">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 15.5V6.5a2 2 0 0 1 2-2h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              결과 복사하기
+            </button>
+          </div>
+          <p class="action-status" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="changes-title">
+        <span class="card-kicker">2027년 1월 1일부터</span>
+        <h2 id="changes-title" style="margin:0 0 2px;font-size:20px;line-height:1.25;font-weight:850;letter-spacing:-0.045em;">같이 바뀌는 것 4가지</h2>
+        <ul class="safety-list" style="margin-top:10px;color:#4A392E;">
+          <li><strong>국민연금 9.5% → 10.0%</strong> — 1988년 제도 출범 이후 첫 두 자릿수. 직장가입자는 근로자·사업주 각 5.0%, 지역가입자는 10% 전액 본인 부담.</li>
+          <li><strong>고용보험(실업급여) 1.8% → 2.0%</strong> — 노사 각각 1.0%씩 부담.</li>
+          <li><strong>장기요양보험료율 13.14% → 13.90%</strong> — 건강보험료율 7.19%는 동결. 세대당 월평균 19,029원 → 20,129원(+1,100원).</li>
+          <li><strong>고용보험 가입 기준: 월 60시간 → 월 보수 80만원 이상</strong> — 일한 시간과 관계없이 가입, 여러 곳 보수를 합쳐 80만원 이상이면 본인 신청으로 가입.</li>
+        </ul>
+        <p class="disclaimer">건강보험 외래진료가 연간 300회를 넘으면 301회째부터 본인부담이 90%로 오르는 제도도 2027년 1월 1일부터 시행돼요(아동·임산부·중증장애인·중증질환자 등 예외).</p>
+      </section>
+
+      <section class="card" aria-labelledby="source-title">
+        <span class="card-kicker">공식 자료</span>
+        <h2 id="source-title" style="margin:0 0 6px;font-size:20px;line-height:1.25;font-weight:850;letter-spacing:-0.045em;">이 숫자는 여기서 확인했어요</h2>
+        <ul class="source-list">
+          <li>보건복지부 · 「2027년부터 달라지는 국민연금 제도」(2026-12-30, 정책브리핑) — <a class="inline-source" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795959" target="_blank" rel="noopener noreferrer">보도자료</a> / 국민연금법 부칙(법률 제20903호)</li>
+          <li>고용노동부 · 「「고용보험법 시행령」 등 고용노동부 소관 시행령안 6건 국무회의 심의·의결」(2026-12-29) — <a class="inline-source" href="https://moel.go.kr/news/enews/report/enewsView.do?news_seq=20490" target="_blank" rel="noopener noreferrer">보도자료</a></li>
+          <li>고용보험 실업급여 보험료율 「1천분의 18 → 1천분의 20」 — 고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령 제12조제1항제2호(대통령령 제37053호, 2026-12-31 공포, 2027-01-01 시행)</li>
+          <li>보건복지부 · 「내년도 장기요양보험료율 0.9994% 확정」(2026-12-22, 정책브리핑) — <a class="inline-source" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794935" target="_blank" rel="noopener noreferrer">보도자료</a> / 노인장기요양보험법 시행령(대통령령 제37003호, 2026-12-29 공포)</li>
+          <li>보건복지부 제15차 건강보험정책심의위원회(2026-09-08) — 2027년 건강보험료율 7.19% 동결</li>
+          <li>국민건강보험법 시행령 별표 2 제5호의2 — 연간 외래진료 300회 초과 시 본인부담 90%(대통령령 제36675호, 2027-01-01 시행) — <a class="inline-source" href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EA%B5%AD%EB%AF%BC%EA%B1%B4%EA%B0%95%EB%B3%B4%ED%97%98%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9/(20270101,36675,20260915)" target="_blank" rel="noopener noreferrer">국가법령정보센터</a></li>
+        </ul>
+        <p class="disclaimer">공식 자료 확인일 2026-12-31. 이 도구는 안내용 계산기이며, 개인의 실제 보험료 고지액을 확정하지 않습니다. 내 보험료는 국민건강보험공단(The건강보험)·국민연금공단·근로복지공단 고지서로 확인하세요.</p>
+      </section>
+
+      <section class="card" aria-labelledby="more-title">
+        <span class="card-kicker">더 보기</span>
+        <h2 id="more-title" style="margin:0 0 2px;font-size:20px;line-height:1.25;font-weight:850;letter-spacing:-0.045em;">함께 보면 좋은 생활 도구</h2>
+        <div class="link-grid">
+          <a class="link-card" href="https://modu-living-pick.blogspot.com/" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 4.5h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <span class="link-copy"><strong>모두의 생활백서 구글 블로그</strong><small>2027년 1월 달라지는 월급·보험료·병원비 정리</small></span><span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="link-card" href="checklist.html">
+            <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4.5h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12 2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="link-copy"><strong>2026 연말정산 누락 방지 체크리스트</strong><small>19개 항목 진행률·자동 저장</small></span><span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="link-card" href="condensation.html">
+            <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5c3.4 5.2 6.6 8.3 6.6 12.2a6.6 6.6 0 0 1-13.2 0c0-3.9 3.2-7 6.6-12.2Z" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <span class="link-copy"><strong>겨울철 결로·곰팡이 위험 자가진단기</strong><small>이슬점으로 결로 위험 등급 계산</small></span><span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="link-card" href="index.html">
+            <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="3.5" width="15" height="17" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h2M12 12h2M16 12h.1M8 16h2M12 16h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="link-copy"><strong>생활 계산기 3종</strong><small>자동차세 연납 · 최저임금 · 겨울 난방비</small></span><span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="link-card" href="https://youtube.com/@TV-zd8pb" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="m10.2 9.3 4.8 2.7-4.8 2.7V9.3Z" fill="currentColor"/></svg></span>
+            <span class="link-copy"><strong>모두의 생활백서 유튜브</strong><small>Shorts로 1분 만에 보기</small></span><span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-card">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5c3.4 5.2 6.6 8.3 6.6 12.2a6.6 6.6 0 0 1-13.2 0c0-3.9 3.2-7 6.6-12.2Z" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <div><strong>모두의 생활백서</strong><small>생활꿀팁·절약 노하우 · 무료 생활 도구</small></div>
+          </div>
+          <div class="footer-links">
+            <a class="footer-link" href="https://youtube.com/@TV-zd8pb" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a class="footer-link" href="https://modu-living-pick.blogspot.com/" target="_blank" rel="noopener noreferrer">블로그</a>
+            <a class="footer-link" href="https://a3365a.tistory.com/" target="_blank" rel="noopener noreferrer">티스토리</a>
+          </div>
+        </div>
+        <p class="footer-disclaimer"><strong>안내</strong> · 입력한 월급은 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다. 이 도구는 공식 요율을 정리한 참고용 계산기로, 실제 보험료 고지액을 확정하지 않습니다.</p>
+        <p class="footer-meta">공식 자료 확인일 2026-12-31 · GitHub Pages 정적 도구 · 외부 스크립트·트래커 없음</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      var R = {
+        np2026: 0.0475, np2027: 0.0500,
+        hi: 0.03595,
+        lt2026: 0.1314, lt2027: 0.1390,
+        ei2026: 0.0090, ei2027: 0.0100
+      };
+      var salary = document.getElementById("salary");
+      var salaryRange = document.getElementById("salary-range");
+      var fmt = function (n) { return Math.round(n).toLocaleString("ko-KR"); };
+      var sgn = function (n) { var v = Math.round(n); return v > 0 ? "+" + v.toLocaleString("ko-KR") : v.toLocaleString("ko-KR"); };
+
+      function calc(monthly) {
+        var s = Math.max(0, monthly);
+        var r0 = Math.round;
+        var np26 = r0(s * R.np2026), np27 = r0(s * R.np2027);
+        var hi = r0(s * R.hi);
+        var lt26 = r0(hi * R.lt2026), lt27 = r0(hi * R.lt2027);
+        var ei26 = r0(s * R.ei2026), ei27 = r0(s * R.ei2027);
+        return {
+          np26: np26, np27: np27, hi: hi, lt26: lt26, lt27: lt27, ei26: ei26, ei27: ei27,
+          sum26: np26 + hi + lt26 + ei26, sum27: np27 + hi + lt27 + ei27
+        };
+      }
+
+      function render() {
+        var raw = parseFloat(salary.value);
+        if (!isFinite(raw) || raw < 0) raw = 0;
+        if (raw > 20000000) raw = 20000000;
+        var c = calc(raw);
+        var dNp = c.np27 - c.np26, dLt = c.lt27 - c.lt26, dEi = c.ei27 - c.ei26;
+        var dSum = c.sum27 - c.sum26;
+
+        document.getElementById("result-salary-label").textContent = "월급 " + fmt(raw) + "원 기준";
+        document.getElementById("out-month-diff").innerHTML = sgn(dSum) + "<em>원</em>";
+        document.getElementById("out-year-diff").innerHTML = sgn(dSum * 12) + "<em>원</em>";
+        document.getElementById("out-total-2027").innerHTML = fmt(c.sum27) + "<em>원</em>";
+
+        document.getElementById("np-2026").textContent = fmt(c.np26);
+        document.getElementById("np-2027").textContent = fmt(c.np27);
+        document.getElementById("np-diff").textContent = sgn(dNp);
+        document.getElementById("hi-2026").textContent = fmt(c.hi);
+        document.getElementById("hi-2027").textContent = fmt(c.hi);
+        document.getElementById("hi-diff").textContent = "0";
+        document.getElementById("lt-2026").textContent = fmt(c.lt26);
+        document.getElementById("lt-2027").textContent = fmt(c.lt27);
+        document.getElementById("lt-diff").textContent = sgn(dLt);
+        document.getElementById("ei-2026").textContent = fmt(c.ei26);
+        document.getElementById("ei-2027").textContent = fmt(c.ei27);
+        document.getElementById("ei-diff").textContent = sgn(dEi);
+        document.getElementById("sum-2026").textContent = fmt(c.sum26);
+        document.getElementById("sum-2027").textContent = fmt(c.sum27);
+        document.getElementById("sum-diff").textContent = sgn(dSum);
+
+        document.getElementById("result-desc").innerHTML =
+          "<strong>월급 " + fmt(raw) + "원이면 한 달에 " + fmt(dSum) + "원, 1년이면 " + fmt(dSum * 12) + "원을 더 내게 돼요.</strong> " +
+          "건강보험료율(7.19%)은 그대로지만, 장기요양보험료율이 13.14%에서 13.90%로 올라 장기요양보험료도 함께 늘어요.";
+        document.getElementById("high-warning").hidden = !(raw > 6500000);
+      }
+
+      function syncRange() {
+        var v = parseFloat(salary.value);
+        if (isFinite(v)) {
+          var r = Math.min(8000000, Math.max(1000000, v));
+          salaryRange.value = String(r);
+        }
+        render();
+      }
+
+      salary.addEventListener("input", function () { syncRange(); });
+      salaryRange.addEventListener("input", function () { salary.value = salaryRange.value; render(); });
+
+      Array.prototype.forEach.call(document.querySelectorAll(".preset-btn"), function (btn) {
+        btn.addEventListener("click", function () {
+          salary.value = btn.getAttribute("data-salary");
+          syncRange();
+        });
+      });
+
+      var copyBtn = document.getElementById("copy-btn");
+      var copyStatus = document.getElementById("copy-status");
+      var timer = null;
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok ? Promise.resolve() : Promise.reject();
+      }
+      copyBtn.addEventListener("click", function () {
+        var raw = parseFloat(salary.value); if (!isFinite(raw) || raw < 0) raw = 0;
+        var c = calc(raw);
+        var dSum = c.sum27 - c.sum26;
+        var NL = String.fromCharCode(10);
+        var lines = [
+          "[2027 4대보험료 인상 계산 — 모두의 생활백서]",
+          "월급(세전) " + fmt(raw) + "원 기준 (직장가입자 본인 부담)",
+          "· 한 달에 " + sgn(dSum) + "원 / 1년이면 " + sgn(dSum * 12) + "원 더 부담",
+          "· 2027년 월 합계 " + fmt(c.sum27) + "원 (2026년 " + fmt(c.sum26) + "원)",
+          " - 국민연금 " + fmt(c.np26) + " → " + fmt(c.np27) + " (" + sgn(c.np27 - c.np26) + ")",
+          " - 건강보험 " + fmt(c.hi) + " → " + fmt(c.hi) + " (동결)",
+          " - 장기요양 " + fmt(c.lt26) + " → " + fmt(c.lt27) + " (" + sgn(c.lt27 - c.lt26) + ")",
+          " - 고용보험 " + fmt(c.ei26) + " → " + fmt(c.ei27) + " (" + sgn(c.ei27 - c.ei26) + ")",
+          "계산: https://a7892a-dot.github.io/modu-calc/paycheck-2027.html",
+          "※ 공식 요율 기준 단순 계산, 실제 고지액과 다를 수 있음"
+        ];
+        var txt = lines.join(NL);
+        copyText(txt).then(function () {
+          copyBtn.classList.add("is-copied");
+          copyStatus.textContent = "복사했어요. 가족·친구에게 붙여넣어 보세요!";
+          copyStatus.className = "action-status is-ok";
+          clearTimeout(timer);
+          timer = setTimeout(function () { copyBtn.classList.remove("is-copied"); copyStatus.textContent = ""; copyStatus.className = "action-status"; }, 2200);
+        }).catch(function () {
+          copyStatus.textContent = "복사가 막혔어요. 결과 숫자를 길게 눌러 직접 복사해 주세요.";
+          copyStatus.className = "action-status is-warn";
+        });
+      });
+
+      syncRange();
+    })();
+  </script>
+</body>
+</html>
