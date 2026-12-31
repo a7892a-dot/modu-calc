@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2027 기초연금 확인기｜부모님 기초연금 자격·금액·신청 시점｜모두의 생활백서</title>
+  <meta name="description" content="만 65세 이상 기초연금, 받을 수 있는지·얼마인지·언제 신청하는지 30초 만에 확인하세요. 2026년 선정기준액 단독 247만 원·기준연금액 349,700원, 2027년 4월부터 3구간 차등(하위 30% 38만 원) 정부 발표안까지 공식 자료로 정리.">
+  <meta name="theme-color" content="#FFF8F0">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://a7892a-dot.github.io/modu-calc/basic-pension.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="모두의 생활백서">
+  <meta property="og:title" content="2027 기초연금 확인기｜부모님 기초연금 자격·금액·신청 시점｜모두의 생활백서">
+  <meta property="og:description" content="출생연도·소득인정액을 넣으면 기초연금 수급 가능 여부와 예상 월 금액, 신청 가능 시점을 바로 확인할 수 있어요.">
+  <meta property="og:url" content="https://a7892a-dot.github.io/modu-calc/basic-pension.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="2027 기초연금 확인기">
+  <meta name="twitter:description" content="부모님 기초연금, 신청 안 하면 0원. 받을 수 있는지·얼마인지·언제 신청하는지 확인해 보세요.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F97316'/%3E%3Cpath d='M32 13c7 11 14 18 14 26a14 14 0 0 1-28 0c0-8 7-15 14-26Z' fill='%23fff'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 기초연금 확인기",
+    "description": "출생연도와 소득인정액으로 기초연금 수급 가능 여부, 예상 월 금액, 신청 가능 시점을 확인하는 무료 도구",
+    "url": "https://a7892a-dot.github.io/modu-calc/basic-pension.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <style>
+    :root {
+      --cream: #FFF8F0;
+      --cream-deep: #FFF1E4;
+      --orange: #F97316;
+      --orange-dark: #C2410C;
+      --orange-soft: #FFF0E4;
+      --mint: #10B981;
+      --mint-deep: #047857;
+      --mint-soft: #ECFDF5;
+      --blue: #1C76DC;
+      --blue-soft: #EEF6FF;
+      --red: #DC2626;
+      --red-dark: #991B1B;
+      --red-soft: #FEF2F2;
+      --ink: #241C17;
+      --muted: #74675D;
+      --line: #F1E2D3;
+      --line-soft: #F7EDE3;
+      --white: #FFFFFF;
+      --shadow: 0 22px 60px rgba(120, 72, 30, 0.10);
+      --shadow-soft: 0 8px 26px rgba(120, 72, 30, 0.07);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 15px;
+      --font: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; color: var(--ink); font-family: var(--font);
+      background:
+        radial-gradient(ellipse at 4% 0%, rgba(249, 115, 22, 0.14), transparent 30rem),
+        radial-gradient(ellipse at 100% 16%, rgba(16, 185, 129, 0.10), transparent 28rem),
+        var(--cream);
+      min-height: 100vh; line-height: 1.5; word-break: keep-all;
+    }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    [hidden] { display: none !important; }
+    a { color: inherit; }
+    .skip-link { position: fixed; left: 16px; top: -80px; z-index: 100; padding: 10px 14px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; }
+    .skip-link:focus { top: 16px; }
+    .page { width: min(100%, 980px); margin: 0 auto; padding: 0 20px 32px; }
+
+    .site-header { padding-top: 18px; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 14px; flex: 0 0 42px; display: grid; place-items: center; color: #fff; background: linear-gradient(145deg, #FB923C 0%, #F97316 58%, #EA580C 100%); box-shadow: 0 8px 18px rgba(249, 115, 22, 0.28); }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+    .brand-text strong { font-size: 17px; font-weight: 850; letter-spacing: -0.035em; }
+    .brand-text small { margin-top: 2px; font-size: 10.5px; color: var(--muted); font-weight: 650; letter-spacing: 0.04em; }
+    .channel-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .channel { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.72); color: #5E4B3D; font-size: 11.5px; font-weight: 750; text-decoration: none; white-space: nowrap; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease; }
+    .channel svg { width: 14px; height: 14px; flex: 0 0 14px; }
+    .channel:hover { background: #fff; box-shadow: var(--shadow-soft); transform: translateY(-1px); }
+    .channel--youtube { color: #C2410C; }
+    .channel--blog { color: #047857; }
+
+    .hero { text-align: center; padding: 20px 0 18px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: center; padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.75); border: 1px solid #F5E4D5; color: #A35B29; font-size: 11.5px; font-weight: 750; letter-spacing: -0.01em; }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12); }
+    .eyebrow strong { color: var(--orange-dark); font-weight: 850; }
+    .hero h1 { margin: 11px 0 7px; font-size: clamp(29px, 4.6vw, 42px); line-height: 1.16; font-weight: 900; letter-spacing: -0.06em; }
+    .hero h1 span { color: var(--orange); position: relative; white-space: nowrap; }
+    .hero h1 span::after { content: ""; position: absolute; left: 2%; right: 0; bottom: 2px; height: 7px; z-index: -1; border-radius: 10px; background: rgba(249, 115, 22, 0.15); }
+    .hero p { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: 14px; line-height: 1.65; letter-spacing: -0.015em; }
+
+    .card { background: var(--white); border: 1px solid rgba(239, 219, 202, 0.92); border-radius: var(--radius-xl); padding: 24px; box-shadow: var(--shadow); position: relative; overflow: hidden; overflow: clip; margin-bottom: 16px; }
+    .card-kicker { display: block; margin-bottom: 2px; color: #B05B25; font-size: 11px; font-weight: 800; letter-spacing: 0.015em; }
+    .card-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .card-head h2 { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 850; letter-spacing: -0.045em; }
+    .card-head p { margin: 3px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .preset-btn { min-height: 38px; padding: 7px 12px; border-radius: 999px; border: 1.5px solid #EFDED0; background: #FFFBF7; color: #6E5B4C; font-size: 12px; font-weight: 800; cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+    .preset-btn:hover { border-color: #FDBA74; color: var(--orange-dark); background: #FFF8F1; }
+    .preset-btn:focus-visible, .action-btn:focus-visible, .mode-btn:focus-visible, .check-row:focus-within { outline: 3px solid rgba(249, 115, 22, 0.35); outline-offset: 2px; }
+
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .field { border: 1px solid #EFE1D4; border-radius: 18px; background: #FFFBF7; padding: 14px 14px 12px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { display: block; color: #3A2A20; font-size: 13px; font-weight: 850; letter-spacing: -0.03em; line-height: 1.4; }
+    .field .hint { display: block; margin-top: 2px; color: #8B7A6D; font-size: 11px; line-height: 1.5; }
+    .input-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+    .input-row input[type="number"] { width: 96px; min-height: 46px; padding: 0 10px; border: 1.5px solid #E4D2C2; border-radius: 13px; background: #fff; color: var(--ink); font-size: 18px; font-weight: 850; text-align: right; font-variant-numeric: tabular-nums; }
+    .input-row input[type="number"]:focus { outline: 3px solid rgba(249, 115, 22, 0.25); border-color: var(--orange); }
+    .input-row .unit { color: #7A6656; font-size: 13px; font-weight: 800; flex: 0 0 auto; }
+    .input-row input[type="range"] { flex: 1 1 auto; min-width: 60px; accent-color: var(--orange); height: 32px; }
+    .field select { width: 100%; min-height: 46px; margin-top: 9px; padding: 0 10px; border: 1.5px solid #E4D2C2; border-radius: 13px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 750; }
+    .field select:focus { outline: 3px solid rgba(249, 115, 22, 0.25); border-color: var(--orange); }
+
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: 15px; background: #FFF1E4; border: 1px solid #F5DEC9; margin-bottom: 12px; }
+    .mode-btn { min-height: 42px; border: 0; border-radius: 11px; background: transparent; color: #8A6A52; font-size: 12.5px; font-weight: 850; cursor: pointer; transition: background 0.15s, color 0.15s, box-shadow 0.15s; }
+    .mode-btn[aria-pressed="true"] { background: #fff; color: var(--orange-dark); box-shadow: 0 3px 10px rgba(120, 72, 30, 0.10); }
+    .method-note { margin: 10px 2px 0; color: #8C7B6E; font-size: 11.5px; line-height: 1.6; }
+    .method-note strong { color: #6E5543; font-weight: 800; }
+
+    /* Result */
+    .result-card { padding: 0; }
+    .result-inner { padding: 24px; }
+    .result-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .grade-pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; font-size: 16px; font-weight: 900; letter-spacing: -0.03em; }
+    .grade-pill .dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+    .grade-pill.safe { background: var(--mint-soft); color: var(--mint-deep); border: 1px solid #A7F3D0; }
+    .grade-pill.caution { background: #FFF7E6; color: #B45309; border: 1px solid #FDE68A; }
+    .grade-pill.danger { background: var(--red-soft); color: var(--red-dark); border: 1px solid #FCA5A5; }
+    .result-sub { color: var(--muted); font-size: 12px; font-weight: 650; }
+
+    .result-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .value-box { border-radius: 18px; padding: 14px 14px 12px; background: #FCF9F5; border: 1px solid #F3E6DA; min-width: 0; }
+    .value-box > span { display: block; color: #988879; font-size: 11px; font-weight: 700; }
+    .value-box strong { display: block; margin-top: 2px; color: #33251C; font-size: clamp(22px, 4vw, 30px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .value-box strong em { font-style: normal; font-size: 13px; font-weight: 800; color: #7A6553; margin-left: 2px; }
+    .value-box.is-dew strong { color: var(--blue); }
+    .value-box.is-surface strong { color: #3F2E23; }
+    .value-box.is-margin strong.safe { color: var(--mint-deep); }
+    .value-box.is-margin strong.caution { color: #B45309; }
+    .value-box.is-margin strong.danger { color: var(--red); }
+
+    .result-desc { margin: 14px 0 0; padding: 13px 15px; border-radius: 16px; background: #FFF8F0; border: 1px solid #F6E4D3; color: #55443A; font-size: 13px; line-height: 1.65; }
+    .result-desc strong { color: #33251C; font-weight: 850; }
+    .formula-box { margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: #F4F8FF; border: 1px solid #DBEAFE; color: #33506F; font-size: 11.5px; line-height: 1.65; }
+    .formula-box code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: #1E3A5F; word-break: break-word; }
+
+    .warning-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 7px; }
+    .warning-list li { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 13px; background: #FFF7E6; border: 1px solid #FDE68A; color: #854D0E; font-size: 12px; font-weight: 650; line-height: 1.55; }
+    .warning-list li.is-danger { background: var(--red-soft); border-color: #FCA5A5; color: var(--red-dark); }
+    .warning-list li.is-info { background: #F4F8FF; border-color: #DBEAFE; color: #33506F; }
+    .warning-list li svg { width: 16px; height: 16px; flex: 0 0 16px; margin-top: 1px; }
+
+    .action-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .action-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 0 18px; border-radius: 14px; font-size: 13.5px; font-weight: 850; letter-spacing: -0.025em; cursor: pointer; border: 1.5px solid transparent; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+    .action-btn svg { width: 17px; height: 17px; flex: 0 0 17px; }
+    .action-btn.primary { flex: 1 1 230px; color: #fff; background: linear-gradient(135deg, #FB923C 0%, #F97316 58%, #EA580C 100%); box-shadow: 0 8px 20px rgba(249, 115, 22, 0.28); }
+    .action-btn.primary:hover { transform: translateY(-1px); }
+    .action-btn.primary.is-copied { background: linear-gradient(135deg, #34D399 0%, #10B981 58%, #059669 100%); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.26); }
+    .action-btn.ghost { flex: 0 1 auto; background: #FFFBF7; border-color: #EFDED0; color: #7A6656; }
+    .action-btn.ghost:hover { border-color: #FDBA74; color: var(--orange-dark); background: #FFF8F1; }
+    .action-btn.ghost.is-arming { border-color: #FCA5A5; background: var(--red-soft); color: #B91C1C; }
+    .action-status { min-height: 18px; margin: 10px 2px 0; color: #8B7767; font-size: 11.5px; font-weight: 650; line-height: 1.5; }
+    .action-status.is-ok { color: var(--mint-deep); font-weight: 750; }
+    .action-status.is-warn { color: #B45309; font-weight: 750; }
+
+    /* Checklist */
+    .check-progress-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .check-progress-number { display: flex; align-items: baseline; gap: 3px; color: var(--orange); font-variant-numeric: tabular-nums; }
+    .check-progress-number strong { font-size: 34px; line-height: 1; font-weight: 900; letter-spacing: -0.05em; }
+    .check-progress-number span { font-size: 12px; font-weight: 800; color: #7A6553; }
+    .check-fraction { padding: 5px 10px; border-radius: 999px; background: #FFF4E8; border: 1px solid #FAD7B5; color: #9A4E16; font-size: 12px; font-weight: 850; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .check-track { height: 13px; margin-top: 11px; border-radius: 999px; background: #F6E7D8; overflow: hidden; box-shadow: inset 0 1px 2px rgba(120, 72, 30, 0.10); }
+    .check-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #FDBA74 0%, #F97316 55%, #EA580C 100%); transition: width 0.3s ease; }
+    .check-fill.is-complete { background: linear-gradient(90deg, #34D399 0%, #10B981 55%, #059669 100%); }
+    .check-date { margin-top: 8px; color: #8B7A6D; font-size: 11.5px; }
+    .check-list { display: grid; gap: 8px; margin-top: 14px; }
+    .check-item { border: 1px solid #EFE1D4; border-radius: 17px; background: #FFFBF7; transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease; }
+    .check-item:hover { border-color: #F8C99D; }
+    .check-item.is-checked { border-color: #9FE3C5; background: #F4FEF9; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.07); }
+    .check-row { display: flex; align-items: flex-start; gap: 11px; padding: 12px 14px; border-radius: 17px; cursor: pointer; }
+    .check-input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+    .check-box { position: relative; flex: 0 0 22px; width: 22px; height: 22px; margin-top: 1px; border-radius: 7px; border: 1.5px solid #D8C6B5; background: #fff; transition: all 0.15s ease; }
+    .check-input:checked + .check-box { border-color: var(--mint); background: var(--mint); }
+    .check-input:checked + .check-box::after { content: ""; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.2px 2.2px 0; transform: rotate(45deg); }
+    .check-input:focus-visible + .check-box { outline: 3px solid rgba(16, 185, 129, 0.30); outline-offset: 2px; }
+    .check-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; line-height: 1.5; }
+    .check-title { color: #33251C; font-size: 13.5px; font-weight: 850; letter-spacing: -0.035em; line-height: 1.45; }
+    .check-input:checked ~ .check-body .check-title { color: #6C7E73; }
+    .check-desc { color: #6B5B50; font-size: 11.5px; font-weight: 550; line-height: 1.6; }
+    .meta-pill { display: inline-flex; align-self: flex-start; margin-top: 3px; padding: 2px 7px; border-radius: 999px; background: #FFF1E3; border: 1px solid #FED7AA; color: #B45309; font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .meta-pill.mint { background: #E9FBF4; border-color: #A7F3D0; color: #047857; }
+    .meta-pill.blue { background: var(--blue-soft); border-color: #BFDBFE; color: #1D4ED8; }
+
+    /* Safety */
+    .safety-card { background: #FFF8F7; border-color: #FCD5D2; }
+    .safety-card .card-kicker { color: var(--red); }
+    .safety-list { margin: 0; padding-left: 18px; color: #5B3A38; font-size: 13px; line-height: 1.7; }
+    .safety-list li + li { margin-top: 4px; }
+    .safety-list strong { color: var(--red-dark); font-weight: 850; }
+
+    /* Sources & links */
+    .source-list { margin: 0; padding-left: 18px; color: #5E4D42; font-size: 12px; line-height: 1.7; }
+    .source-list li + li { margin-top: 3px; }
+    .source-list a, .inline-source { color: #9A4E16; font-weight: 750; text-decoration: underline; text-underline-offset: 2px; }
+    .disclaimer { margin: 12px 0 0; padding: 11px 13px; border-radius: 13px; background: #FFF8F0; border: 1px solid #F6E4D3; color: #786557; font-size: 11.5px; line-height: 1.65; }
+    .link-grid { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 12px; }
+    .link-card { display: flex; align-items: center; gap: 11px; padding: 13px 14px; border-radius: 16px; border: 1px solid #EFE1D4; background: #FFFBF7; text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+    .link-card:hover { transform: translateY(-1px); border-color: #FDBA74; box-shadow: var(--shadow-soft); }
+    .link-icon { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 12px; display: grid; place-items: center; background: #FFF0E4; color: var(--orange-dark); }
+    .link-icon svg { width: 20px; height: 20px; }
+    .link-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; line-height: 1.4; }
+    .link-copy strong { color: #3A2A20; font-size: 13px; font-weight: 850; letter-spacing: -0.03em; }
+    .link-copy small { color: #8D7C6F; font-size: 11px; font-weight: 650; }
+    .link-arrow { flex: 0 0 auto; color: #C9B09B; font-weight: 900; font-size: 15px; }
+
+    .site-footer { margin-top: 20px; }
+    .footer-card { display: grid; gap: 12px; padding: 20px 22px; border-radius: 24px; color: #F4E9DF; background: radial-gradient(ellipse at 92% 0%, rgba(249, 115, 22, 0.28), transparent 19rem), linear-gradient(135deg, #30231C 0%, #261C17 100%); box-shadow: 0 18px 44px rgba(48, 35, 28, 0.18); }
+    .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+    .footer-brand .brand-mark { width: 34px; height: 34px; flex-basis: 34px; border-radius: 11px; box-shadow: none; }
+    .footer-brand .brand-mark svg { width: 20px; height: 20px; }
+    .footer-brand strong { display: block; color: #fff; font-size: 15px; font-weight: 850; letter-spacing: -0.03em; }
+    .footer-brand small { display: block; margin-top: 1px; color: #C5B5A8; font-size: 10.5px; font-weight: 600; }
+    .footer-links { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .footer-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: #F9E7D8; font-size: 11px; font-weight: 700; text-decoration: none; }
+    .footer-link:hover { background: rgba(255,255,255,0.12); }
+    .footer-disclaimer { margin: 0; color: #CDBEB1; font-size: 11px; line-height: 1.68; }
+    .footer-disclaimer strong { color: #F4D7BF; font-weight: 750; }
+    .footer-meta { margin: 0; color: #9E8C7E; font-size: 10.5px; line-height: 1.55; }
+    .noscript { margin: 16px auto; padding: 14px 16px; max-width: 700px; border-radius: 14px; background: #FFF7E8; border: 1px solid #FDE3A7; color: #92400E; font-size: 13px; text-align: center; }
+
+    @media (min-width: 600px) { .link-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) {
+      .page { padding-left: 14px; padding-right: 14px; }
+      .card, .result-inner { padding: 19px 17px; }
+      .card { border-radius: 24px; }
+      .brand-text small { display: none; }
+      .channel { padding: 7px 8px; }
+      .channel span { display: none; }
+      .channel svg { width: 16px; height: 16px; flex-basis: 16px; }
+      .field-grid { grid-template-columns: 1fr; }
+      .field { padding: 13px 12px 11px; }
+      .result-values { grid-template-columns: 1fr; }
+      .value-box { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 11px 13px; }
+      .value-box strong { margin-top: 0; font-size: 24px; }
+      .action-btn.ghost { flex: 1 1 100%; }
+      .mode-btn { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    .pay-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12.5px; }
+    .pay-table th, .pay-table td { padding: 9px 7px; border-bottom: 1px solid #F3E6DA; text-align: right; font-variant-numeric: tabular-nums; line-height: 1.4; }
+    .pay-table thead th { color: #988879; font-size: 10.5px; font-weight: 750; border-bottom: 1.5px solid #EFDED0; }
+    .pay-table th:first-child, .pay-table td:first-child { text-align: left; font-weight: 750; color: #4A392E; }
+    .pay-table td.diff { color: #DC2626; font-weight: 850; white-space: nowrap; }
+    .pay-table td.zero { color: #988879; }
+    .pay-table tfoot td { font-weight: 900; color: #33251C; border-top: 1.5px solid #EFDED0; border-bottom: 0; }
+    .pay-table tfoot td.diff { color: #DC2626; }
+    .value-box.is-up strong { color: var(--red); }
+    .value-box.is-year strong { color: #B45309; }
+    .value-box.is-total strong { color: #33251C; }
+    .input-row input[type="number"].wide { width: 132px; }
+    @media (max-width: 520px) { .pay-table { font-size: 11.5px; } .pay-table th, .pay-table td { padding: 8px 4px; } }
+    .input-row input[type="number"]#asset { width: 150px; font-size: 16px; }
+    .input-row input[type="number"]#birth-year { width: 104px; font-size: 16px; }
+  </style>
+<body>
+  <a class="skip-link" href="#calculator">기초연금 확인기 바로가기</a>
+  <div class="page">
+    <header class="site-header">
+      <div class="brand-row">
+        <a class="brand" href="index.html" aria-label="모두의 생활백서 생활 계산기 홈">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5c3.4 5.2 6.6 8.3 6.6 12.2a6.6 6.6 0 0 1-13.2 0c0-3.9 3.2-7 6.6-12.2Z" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 15.2c.3 1.3 1.2 2.1 2.5 2.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-text">
+            <strong>모두의 생활백서</strong>
+            <small>MODU LIFE LAB · 생활 도구</small>
+          </span>
+        </a>
+        <nav class="channel-links" aria-label="모두의 생활백서 공식 채널">
+          <a class="channel channel--youtube" href="https://youtube.com/@TV-zd8pb" target="_blank" rel="noopener noreferrer" aria-label="모두의 생활백서 유튜브 채널">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="m10.2 9.3 4.8 2.7-4.8 2.7V9.3Z" fill="currentColor"/></svg><span>유튜브</span>
+          </a>
+          <a class="channel channel--blog" href="https://modu-living-pick.blogspot.com/" target="_blank" rel="noopener noreferrer" aria-label="모두의 생활백서 구글 블로그">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 4.5h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>블로그</span>
+          </a>
+          <a class="channel channel--blog" href="https://a3365a.tistory.com/" target="_blank" rel="noopener noreferrer" aria-label="모두의 생활백서 티스토리 블로그">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.5h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8.5h7.6M12 8.5v8.5M9.4 13h5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>티스토리</span>
+          </a>
+        </nav>
+      </div>
+      <div class="hero">
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span> 만 65세 이상 · <strong>기초연금 신청주의</strong></div>
+        <h1>부모님 기초연금, <span>얼마 받을 수 있을까?</span></h1>
+        <p>2026년 선정기준액과 기준연금액, 그리고 2027년 4월부터 달라지는 3구간 차등 지급안(정부 발표·국회 계류 중)을 공식 자료로 정리했어요. 출생연도와 소득인정액을 넣으면 받을 수 있는지, 언제부터 신청할 수 있는지 바로 확인할 수 있어요.</p>
+      </div>
+    </header>
+
+    <main id="main">
+      <noscript><div class="noscript">확인을 사용하려면 브라우저에서 JavaScript를 허용해 주세요.</div></noscript>
+
+      <section class="card" id="calculator" aria-labelledby="calc-title">
+        <div class="card-head">
+          <div>
+            <span class="card-kicker">① 부모님(또는 나) 정보 입력</span>
+            <h2 id="calc-title">기초연금 자격·금액·신청 시점 확인</h2>
+            <p>2026년 기준은 확정된 고시 금액이에요. 2027년 4월 금액은 정부 발표(개정안) 기준이에요.</p>
+          </div>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="소득인정액 예시 채우기">
+          <button class="preset-btn" type="button" data-asset="1000000">소득인정액 100만원</button>
+          <button class="preset-btn" type="button" data-asset="1500000">150만원</button>
+          <button class="preset-btn" type="button" data-asset="2000000">200만원</button>
+          <button class="preset-btn" type="button" data-asset="2470000">247만원</button>
+          <button class="preset-btn" type="button" data-asset="4000000">400만원</button>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="birth-year">출생연도</label>
+            <span class="hint">2027년에 만 65세가 되는 해는 <strong>1962년생</strong>이에요.</span>
+            <div class="input-row">
+              <input class="wide" type="number" id="birth-year" min="1900" max="1990" step="1" value="1962" inputmode="numeric">
+              <span class="unit">년</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="birth-month">생일 월</label>
+            <span class="hint">신청은 생일이 속한 달의 1개월 전 1일부터 가능해요.</span>
+            <div class="input-row">
+              <select class="wide" id="birth-month" aria-label="생일 월">
+                <option value="1">1월</option><option value="2">2월</option><option value="3">3월</option>
+                <option value="4">4월</option><option value="5">5월</option><option value="6">6월</option>
+                <option value="7">7월</option><option value="8">8월</option><option value="9">9월</option>
+                <option value="10">10월</option><option value="11">11월</option><option value="12">12월</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="household">가구 유형</label>
+            <span class="hint">배우자가 있으면 부부가구(선정기준액 160%)예요.</span>
+            <div class="input-row">
+              <select class="wide" id="household" aria-label="가구 유형">
+                <option value="single">단독가구 (배우자 없음)</option>
+                <option value="couple">부부가구 (배우자 있음)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="asset">월 소득인정액</label>
+            <span class="hint">소득평가액 + 재산의 월 소득환산액. 모르면 복지로 모의계산으로 확인하세요.</span>
+            <div class="input-row">
+              <input class="wide" type="number" id="asset" min="0" max="20000000" step="10000" value="1500000" inputmode="numeric">
+              <span class="unit">원</span>
+              <input type="range" id="asset-range" min="0" max="6000000" step="10000" value="1500000" aria-label="월 소득인정액 슬라이더">
+            </div>
+          </div>
+        </div>
+        <p class="method-note" id="asset-hint"><strong>소득인정액</strong> · 2026년 기준 근로소득은 월 116만 원을 뺀 뒤 70%만 반영하고, 재산은 기본재산액(대도시 1억 3,500만 원·중소도시 8,500만 원·농어촌 7,250만 원)과 금융재산 2,000만 원을 뺀 뒤 연 4%를 곱해 12로 나눠요. 정확한 값은 <strong>복지로 모의계산</strong>이나 국민연금공단(1355)에서 확인하세요.</p>
+      </section>
+
+      <section class="card result-card" aria-labelledby="result-title">
+        <div class="result-inner">
+          <div class="result-top">
+            <div>
+              <span class="card-kicker">② 결과</span>
+              <h2 id="result-title" style="margin:0;font-size:20px;line-height:1.25;font-weight:850;letter-spacing:-0.045em;">받을 수 있는지, 얼마인지, 언제 신청하는지</h2>
+            </div>
+            <span class="result-sub" id="result-label">1962년생 · 단독가구 · 소득인정액 1,500,000원</span>
+          </div>
+
+          <div class="result-values">
+            <div class="value-box is-total"><span>2026년 예상 월 기초연금</span><strong id="out-2026">349,700<em>원</em></strong></div>
+            <div class="value-box is-margin"><span>2026년 선정기준액과의 차이</span><strong id="out-margin" class="safe">+970,000<em>원</em></strong></div>
+            <div class="value-box is-up"><span>2027년 4월부터 (하위 30% 기준)</span><strong id="out-2027">380,000<em>원</em></strong></div>
+          </div>
+
+          <p class="result-desc" id="result-desc"></p>
+
+          <table class="pay-table" id="pay-table" aria-label="2026년과 2027년 4월 기초연금 비교표">
+            <thead>
+              <tr><th scope="col">구분 (단독가구 월 최대)</th><th scope="col">2026년 확정</th><th scope="col">2027년 4월부터 (개정안)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">소득 하위 0~30%</th><td>349,700원</td><td class="diff">380,000원 (+30,300)</td></tr>
+              <tr><th scope="row">30% 초과~45%</th><td>349,700원</td><td>약 359,000원 (물가 연동)</td></tr>
+              <tr><th scope="row">45% 초과~70%</th><td>349,700원</td><td>349,700원 (동결)</td></tr>
+              <tr><th scope="row">부부 감액률 (하위 45% 이하)</th><td>각 20%</td><td class="diff">각 10%</td></tr>
+              <tr><th scope="row">하위 30% 부부 합계</th><td>559,520원</td><td class="diff">684,000원 (+124,480)</td></tr>
+            </tbody>
+          </table>
+
+          <div class="formula-box">
+            <strong>계산 기준</strong> · 2026년 선정기준액 단독 2,470,000원 / 부부 3,952,000원(보건복지부고시 제2026-156호) · 2026년 기준연금액 349,700원 · 부부 둘 다 수급이면 각 20% 감액(기초연금법 제8조①). 2027년 4월 금액은 정부가 2026년 12월 31일 발표한 개정안 기준이며, <strong>국회 통과와 고시</strong>가 남아 있어요.
+          </div>
+
+          <ul class="warning-list">
+            <li id="warn-under" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4 3 19h18L12 4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4M12 16.5h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>아직 만 65세 전이에요. 생일이 속한 달의 1개월 전 1일부터 사전 신청하면 생일이 있는 달부터 받을 수 있어요.</li>
+            <li id="warn-over" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4 3 19h18L12 4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4M12 16.5h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>2026년 선정기준액을 넘어요. 2027년 선정기준액은 아직 고시 전(법정 기한 2026-12-31)이라, 새 기준이 나오면 다시 확인해 보세요.</li>
+            <li id="warn-ok" hidden><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12.2 2.3 2.3 4.7-4.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>기초연금은 <strong>신청한 달부터</strong> 지급돼요. 늦게 신청해도 그 전 달은 소급되지 않아요!</li>
+            <li class="is-info"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>국민연금 월 급여가 2026년 기준 524,550원(기준연금액의 150%) 이하면 감액이 없어요. 그보다 많으면 연금액·A급여액에 따라 기초연금이 줄어요.</li>
+            <li class="is-info"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>소득인정액과 기초연금을 합한 금액이 선정기준액을 넘으면 초과분만큼 감액돼요(소득역전 방지). 지급일은 매월 25일(토·공휴일이면 전날)이에요.</li>
+          </ul>
+
+          <div class="action-row">
+            <button class="action-btn primary" type="button" id="copy-btn">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 15.5V6.5a2 2 0 0 1 2-2h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              결과 복사하기
+            </button>
+          </div>
+          <p class="action-status" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="changes-title">
+        <span class="card-kicker">2027년 4월·7월 예정 (국회 계류 중)</span>
+        <h2 id="changes-title" style="margin:0 0 2px;font-size:20px;line-height:1.25;font-weight:850;letter-spacing:-0.045em;">달라지는 것 4가지 — 아직 법이 아닙니다</h2>
+        <ul class="safety-list" style="margin-top:10px;color:#4A392E;">
+          <li><strong>4월 1일부터 3구간 차등</strong> — 소득 하위 0~30% 월 38만 원 · 30~45% 약 35만 9,000원 · 45~70% 34만 9,700원 동결(정부 발표 기준).</li>
+          <li><strong>부부 감액률 20% → 10%</strong> — 소득 하위 45% 이하 부부만(약 234만 명). 하위 30% 부부 합계 68만 4,000원.</li>
+          <li><strong>7월부터 직역연금 수급자·배우자도</strong> — 공무원·군인·사학연금 수급자·배우자가 소득 하위 45% 이하면 받을 수 있어요(약 11만 명).</li>
+          <li><strong>아직 확정 아님</strong> — 기초연금법 개정안(의안 2224166)은 12월 7일 복지위·12월 21일 법사위를 통과했지만 12월 29일·31일 본회의에서 처리되지 못해 국회에 계류 중이에요. 통과·고시 후 금액이 확정돼요.</li>
+        </ul>
+        <p class="disclaimer">이미 시행이 확정된 변경도 있어요. 2027년 1월 21일부터 장애인연금 수급권자(중증장애인)는 65세가 되는 날 기초연금을 신청한 것으로 간주(법률 제22097호)되고, 2027년 4월 21일부터 19세 이후 국내에 5년 이상 거주하지 않은 사람은 원칙적으로 제외돼요.</p>
+      </section>
+
+      <section class="card" aria-labelledby="apply-title">
+        <span class="card-kicker">신청 안내</span>
+        <h2 id="apply-title" style="margin:0 0 6px;font-size:20px;line-height:1.25;font-weight:850;letter-spacing:-0.045em;">신청 방법과 준비물</h2>
+        <ul class="source-list">
+          <li><strong>언제</strong> · 만 65세 생일이 속하는 달의 1개월 전 1일부터 신청 가능. 신청한 달부터 지급(사전 신청자는 생일이 있는 달부터), 소급 없음.</li>
+          <li><strong>어디서</strong> · 읍·면·동 행정복지센터, 국민연금공단 지사, 복지로(bokjiro.go.kr). 온라인은 본인·배우자·같은 주소의 자녀만 가능.</li>
+          <li><strong>준비물</strong> · 신분증, 사회복지서비스 및 급여 제공(변경) 신청서, 소득·재산 신고서, 금융정보 등 제공 동의서, 본인 명의 통장 사본.</li>
+          <li><strong>거동이 불편하면</strong> · 국민연금공단 ‘찾아뵙는 서비스’(☎ 1355) / 상담은 보건복지상담센터 129.</li>
+        </ul>
+        <p class="disclaimer">2027년에 새로 만 65세가 되는 사람은 1962년생이에요. 1961년생 이전 출생자는 이미 65세 이상이므로 지금도 신청할 수 있어요.</p>
+      </section>
+
+      <section class="card" aria-labelledby="source-title">
+        <span class="card-kicker">공식 자료</span>
+        <h2 id="source-title" style="margin:0 0 6px;font-size:20px;line-height:1.25;font-weight:850;letter-spacing:-0.045em;">이 숫자는 여기서 확인했어요</h2>
+        <ul class="source-list">
+          <li>보건복지부 · 「2026년 노인 단독가구, 소득인정액 월 247만 원 이하면 기초연금 받는다」(2026-01-01) — <a class="inline-source" href="https://www.mohw.go.kr/board.es?mid=a10503010100&amp;bid=0027&amp;act=view&amp;list_no=1488478" target="_blank" rel="noopener noreferrer">보도자료</a></li>
+          <li>보건복지부고시 제2026-156호 · 「기초연금 지급대상자 선정기준액, 기준연금액 및 소득인정액 산정 세부기준에 관한 고시」(2026-07-28) — 2026년 선정기준액 2,470,000원·3,952,000원, 기준연금액 349,700원</li>
+          <li>「기초연금법」 제3조·제5조·제6조·제8조 — <a class="inline-source" href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=000500000&amp;lsNm=%EA%B8%B0%EC%B4%88%EC%97%B0%EA%B8%88%EB%B2%95&amp;mode=10" target="_blank" rel="noopener noreferrer">국가법령정보센터</a></li>
+          <li>기초연금 누리집(보건복지부) · 연금지급·신청안내 — <a class="inline-source" href="https://basicpension.mohw.go.kr/menu.es?mid=a10202020000" target="_blank" rel="noopener noreferrer">신청한 달부터 지급</a></li>
+          <li>재정경제부 「2027년부터 이렇게 달라집니다」·보건복지부 「2027년부터 달라지는 정책」(2026-12-31) — <a class="inline-source" href="https://www.korea.kr/news/policyNewsView.do?newsId=148979056" target="_blank" rel="noopener noreferrer">정책브리핑</a></li>
+          <li>「기초연금법」 일부개정법률(법률 제22097호, 2026-10-20 공포) — 장애인연금 수급권자 신청 간주(2027-01-21 시행), 국내 5년 거주 요건(2027-04-21 시행)</li>
+        </ul>
+        <p class="disclaimer">공식 자료 확인일 2026-12-31. 2027년 선정기준액과 3구간 경계(소득인정액 하위 30%·45%)는 아직 고시 전이에요. 이 도구는 안내용이며 개인의 수급 자격·금액을 확정하지 않습니다. 실제 자격과 금액은 행정복지센터·국민연금공단(1355)에서 확인하세요.</p>
+      </section>
+
+      <section class="card" aria-labelledby="more-title">
+        <span class="card-kicker">더 보기</span>
+        <h2 id="more-title" style="margin:0 0 2px;font-size:20px;line-height:1.25;font-weight:850;letter-spacing:-0.045em;">함께 보면 좋은 생활 도구</h2>
+        <div class="link-grid">
+          <a class="link-card" href="https://modu-living-pick.blogspot.com/" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 4.5h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <span class="link-copy"><strong>모두의 생활백서 구글 블로그</strong><small>2027년 기초연금 신청·금액 총정리</small></span><span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="link-card" href="paycheck-2027.html">
+            <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="3.5" width="15" height="17" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h2M12 12h2M16 12h.1M8 16h2M12 16h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="link-copy"><strong>2027 급여명세서 4대보험료 인상 계산기</strong><small>국민연금 10%·고용보험 2.0%·장기요양 13.90%</small></span><span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="link-card" href="index.html">
+            <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="3.5" width="15" height="17" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h2M12 12h2M16 12h.1M8 16h2M12 16h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="link-copy"><strong>생활 계산기 3종</strong><small>자동차세 연납 · 최저임금 · 겨울 난방비</small></span><span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="link-card" href="https://youtube.com/@TV-zd8pb" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="m10.2 9.3 4.8 2.7-4.8 2.7V9.3Z" fill="currentColor"/></svg></span>
+            <span class="link-copy"><strong>모두의 생활백서 유튜브</strong><small>Shorts로 1분 만에 보기</small></span><span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-card">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5c3.4 5.2 6.6 8.3 6.6 12.2a6.6 6.6 0 0 1-13.2 0c0-3.9 3.2-7 6.6-12.2Z" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <div><strong>모두의 생활백서</strong><small>생활꿀팁·절약 노하우 · 무료 생활 도구</small></div>
+          </div>
+          <div class="footer-links">
+            <a class="footer-link" href="https://youtube.com/@TV-zd8pb" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a class="footer-link" href="https://modu-living-pick.blogspot.com/" target="_blank" rel="noopener noreferrer">블로그</a>
+            <a class="footer-link" href="https://a3365a.tistory.com/" target="_blank" rel="noopener noreferrer">티스토리</a>
+          </div>
+        </div>
+        <p class="footer-disclaimer"><strong>안내</strong> · 입력한 값은 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다. 이 도구는 공식 기준을 정리한 참고용이며 실제 수급 자격·금액을 확정하지 않습니다.</p>
+        <p class="footer-meta">공식 자료 확인일 2026-12-31 · GitHub Pages 정적 도구 · 외부 스크립트·트래커 없음</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      var BASE_2026 = 349700, BASE_2027_TIER1 = 380000, CUT_RATE_2026 = 0.20, CUT_RATE_2027_LOW = 0.10;
+      var LIMITS = { single: 2470000, couple: 3952000 };
+      var birthYear = document.getElementById("birth-year");
+      var birthMonth = document.getElementById("birth-month");
+      var household = document.getElementById("household");
+      var asset = document.getElementById("asset");
+      var assetRange = document.getElementById("asset-range");
+      var fmt = function (n) { return Math.round(n).toLocaleString("ko-KR"); };
+
+      function applyCut(base, hh) {
+        if (hh === "couple") return Math.round(base * (1 - CUT_RATE_2026) / 10) * 10;
+        return base;
+      }
+
+      function render() {
+        var by = parseInt(birthYear.value, 10);
+        if (!isFinite(by)) by = 1962;
+        by = Math.min(1990, Math.max(1900, by));
+        var bm = parseInt(birthMonth.value, 10) || 1;
+        var hh = household.value === "couple" ? "couple" : "single";
+        var a = parseFloat(asset.value);
+        if (!isFinite(a) || a < 0) a = 0;
+        if (a > 20000000) a = 20000000;
+
+        var limit = LIMITS[hh];
+        var age2026 = 2026 - by;
+        var age2027 = 2027 - by;
+        var eligibleAge2026 = age2026 >= 65;
+        var eligibleAge2027 = age2027 >= 65;
+        var within = a <= limit;
+        var margin = limit - a;
+
+        document.getElementById("result-label").textContent =
+          by + "년생 · " + (hh === "couple" ? "부부가구" : "단독가구") + " · 소득인정액 " + fmt(a) + "원";
+
+        var out2026 = document.getElementById("out-2026");
+        var outMargin = document.getElementById("out-margin");
+        var out2027 = document.getElementById("out-2027");
+        var marginBox = outMargin.parentNode;
+        var desc = document.getElementById("result-desc");
+
+        // 2026 amount
+        var amt2026;
+        if (!eligibleAge2026) {
+          amt2026 = 0;
+        } else if (!within) {
+          amt2026 = 0;
+        } else {
+          amt2026 = applyCut(BASE_2026, hh) * (hh === "couple" ? 2 : 1);
+        }
+        out2026.innerHTML = fmt(amt2026) + "<em>원</em>";
+
+        // margin display
+        marginBox.className = "value-box is-margin";
+        if (eligibleAge2026 && within) {
+          outMargin.className = "safe";
+          outMargin.innerHTML = "+" + fmt(margin) + "<em>원</em>";
+        } else if (!within) {
+          outMargin.className = "danger";
+          outMargin.innerHTML = "-" + fmt(-margin) + "<em>원</em>";
+        } else {
+          outMargin.className = "caution";
+          outMargin.innerHTML = "만 65세 전";
+        }
+
+        // 2027 April (tier 1 reference)
+        var amt2027 = hh === "couple"
+          ? Math.round(BASE_2027_TIER1 * (1 - CUT_RATE_2027_LOW) / 10) * 10 * 2
+          : BASE_2027_TIER1;
+        out2027.innerHTML = fmt(amt2027) + "<em>원</em>";
+
+        // messages
+        var msg = "";
+        if (!eligibleAge2026) {
+          var reach = by + 65;
+          msg = "<strong>만 65세가 되는 해는 " + reach + "년이에요.</strong> 기초연금은 만 65세 이상부터 신청할 수 있어요. ";
+          if (bm === 1) {
+            msg += "1월생이면 " + (reach - 1) + "년 12월 1일부터 사전 신청할 수 있어요.";
+          } else {
+            msg += "생일이 " + bm + "월이면 " + reach + "년 " + (bm - 1) + "월 1일부터 사전 신청할 수 있고, 생일이 있는 달부터 받을 수 있어요.";
+          }
+        } else if (!within) {
+          msg = "<strong>소득인정액 " + fmt(a) + "원이 2026년 선정기준액 " + fmt(limit) + "원을 " + fmt(-margin) + "원 넘어요.</strong> " +
+            "2026년 기준으로는 기초연금 대상이 아니에요. 2027년 선정기준액은 아직 고시 전(법정 기한 2026-12-31)이라, 새 기준이 나오면 다시 확인해 보세요.";
+        } else {
+          msg = "<strong>소득인정액 " + fmt(a) + "원은 2026년 선정기준액 " + fmt(limit) + "원 이하예요.</strong> 만 65세 이상이라면 받을 수 있어요. " +
+            (hh === "couple"
+              ? "부부가 둘 다 받으면 각 279,760원(20% 감액), 합계 월 최대 559,520원이에요. "
+              : "월 최대 349,700원이에요. ") +
+            "신청한 달부터 지급되고, 늦게 신청해도 그 전 달은 소급되지 않아요.";
+        }
+        desc.innerHTML = msg;
+
+        document.getElementById("warn-under").hidden = !(eligibleAge2026 === false);
+        document.getElementById("warn-over").hidden = !(eligibleAge2026 && !within);
+        document.getElementById("warn-ok").hidden = !(eligibleAge2026 && within);
+      }
+
+      function syncRange() {
+        var v = parseFloat(asset.value);
+        if (isFinite(v)) {
+          var r = Math.min(6000000, Math.max(0, v));
+          assetRange.value = String(r);
+        }
+        render();
+      }
+
+      asset.addEventListener("input", syncRange);
+      assetRange.addEventListener("input", function () { asset.value = assetRange.value; render(); });
+      birthYear.addEventListener("input", render);
+      birthMonth.addEventListener("change", render);
+      household.addEventListener("change", render);
+
+      Array.prototype.forEach.call(document.querySelectorAll(".preset-btn"), function (btn) {
+        btn.addEventListener("click", function () {
+          asset.value = btn.getAttribute("data-asset");
+          syncRange();
+        });
+      });
+
+      var copyBtn = document.getElementById("copy-btn");
+      var copyStatus = document.getElementById("copy-status");
+      var timer = null;
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+        var ta = document.createElement("textarea");
+        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        document.body.removeChild(ta);
+        return ok ? Promise.resolve() : Promise.reject();
+      }
+      copyBtn.addEventListener("click", function () {
+        var by = parseInt(birthYear.value, 10) || 1962;
+        var bm = parseInt(birthMonth.value, 10) || 1;
+        var hh = household.value === "couple" ? "couple" : "single";
+        var a = parseFloat(asset.value); if (!isFinite(a) || a < 0) a = 0;
+        var limit = LIMITS[hh];
+        var within = a <= limit;
+        var NL = String.fromCharCode(10);
+        var head = "[" + by + "년생 · " + (hh === "couple" ? "부부가구" : "단독가구") + " 기초연금 확인 — 모두의 생활백서]" + NL;
+        var body;
+        if (!within) {
+          body = "· 소득인정액 " + fmt(a) + "원 → 2026년 선정기준액 " + fmt(limit) + "원 초과 (" + fmt(a - limit) + "원 초과)" + NL +
+            "· 2027년 선정기준액은 아직 고시 전";
+        } else {
+          body = "· 소득인정액 " + fmt(a) + "원 → 2026년 선정기준액 " + fmt(limit) + "원 이하" + NL +
+            "· 2026년 예상 월 기초연금: " + (hh === "couple" ? "부부 합계 최대 559,520원 (각 279,760원)" : "최대 349,700원") + NL +
+            "· 2027년 4월부터(개정안·국회 계류 중): 하위 30% " + (hh === "couple" ? "부부 합계 684,000원" : "월 380,000원") + NL +
+            "· 신청: 생일이 속한 달의 1개월 전 1일부터 · 신청한 달부터 지급(소급 없음)";
+        }
+        var txt = head + body + NL + "확인하기: https://a7892a-dot.github.io/modu-calc/basic-pension.html" + NL +
+          "※ 2026년 고시 기준, 2027년 4월 금액은 국회 통과 전 개정안 기준";
+        copyText(txt).then(function () {
+          copyBtn.classList.add("is-copied");
+          copyStatus.textContent = "복사했어요. 가족에게 붙여넣어 보세요!";
+          copyStatus.className = "action-status is-ok";
+          clearTimeout(timer);
+          timer = setTimeout(function () { copyBtn.classList.remove("is-copied"); copyStatus.textContent = ""; copyStatus.className = "action-status"; }, 2200);
+        }).catch(function () {
+          copyStatus.textContent = "복사가 막혔어요. 결과 숫자를 길게 눌러 직접 복사해 주세요.";
+          copyStatus.className = "action-status is-warn";
+        });
+      });
+
+      syncRange();
+    })();
+  </script>
+</body>
+</html>
