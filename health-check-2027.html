@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2027 국가건강검진 대상 확인기｜모두의 생활백서</title>
+  <meta name="description" content="2027년은 홀수년생 차례! 출생연도·가입유형·성별을 넣으면 2027년 일반건강검진 대상 여부, 흉부 X선(50세 이상) 대상, 나이별 추가 검사, 6대 암검진 대상을 바로 확인해 드려요. 국민건강보험공단·보건복지부 공식 기준.">
+  <meta name="theme-color" content="#FFF8F0">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://a7892a-dot.github.io/modu-calc/health-check-2027.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="모두의 생활백서">
+  <meta property="og:title" content="2027 국가건강검진 대상 확인기｜모두의 생활백서">
+  <meta property="og:description" content="2027년 국가건강검진 대상인지 3초 만에 확인해 보세요. 흉부 X선은 50세 이상만!">
+  <meta property="og:url" content="https://a7892a-dot.github.io/modu-calc/health-check-2027.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="2027 국가건강검진 대상 확인기">
+  <meta name="twitter:description" content="출생연도만 넣으면 2027년 건강검진 대상과 흉부 X선 대상, 추가 검사를 알려드려요.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23F97316'/%3E%3Cpath d='M32 13c7 11 14 18 14 26a14 14 0 0 1-28 0c0-8 7-15 14-26Z' fill='%23fff'/%3E%3C/svg%3E">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 국가건강검진 대상 확인기",
+    "description": "출생연도·가입유형·성별을 입력해 2027년 일반건강검진 대상 여부, 흉부 X선 대상, 나이별 추가 검사, 6대 암검진 대상을 확인하는 무료 도구",
+    "url": "https://a7892a-dot.github.io/modu-calc/health-check-2027.html",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <style>
+    :root {
+      --cream: #FFF8F0;
+      --cream-deep: #FFF1E4;
+      --orange: #F97316;
+      --orange-dark: #C2410C;
+      --orange-soft: #FFF0E4;
+      --mint: #10B981;
+      --mint-deep: #047857;
+      --mint-soft: #ECFDF5;
+      --blue: #1C76DC;
+      --blue-soft: #EEF6FF;
+      --red: #DC2626;
+      --red-dark: #991B1B;
+      --red-soft: #FEF2F2;
+      --ink: #241C17;
+      --muted: #74675D;
+      --line: #F1E2D3;
+      --line-soft: #F7EDE3;
+      --white: #FFFFFF;
+      --shadow: 0 22px 60px rgba(120, 72, 30, 0.10);
+      --shadow-soft: 0 8px 26px rgba(120, 72, 30, 0.07);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 15px;
+      --font: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; color: var(--ink); font-family: var(--font);
+      background:
+        radial-gradient(ellipse at 4% 0%, rgba(249, 115, 22, 0.14), transparent 30rem),
+        radial-gradient(ellipse at 100% 16%, rgba(16, 185, 129, 0.10), transparent 28rem),
+        var(--cream);
+      min-height: 100vh; line-height: 1.5; word-break: keep-all;
+    }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { color: inherit; }
+    [hidden] { display: none !important; }
+    a { color: inherit; }
+    .skip-link { position: fixed; left: 16px; top: -80px; z-index: 100; padding: 10px 14px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; }
+    .skip-link:focus { top: 16px; }
+    .page { width: min(100%, 980px); margin: 0 auto; padding: 0 20px 32px; }
+
+    .site-header { padding-top: 18px; }
+    .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 14px; flex: 0 0 42px; display: grid; place-items: center; color: #fff; background: linear-gradient(145deg, #FB923C 0%, #F97316 58%, #EA580C 100%); box-shadow: 0 8px 18px rgba(249, 115, 22, 0.28); }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+    .brand-text strong { font-size: 17px; font-weight: 850; letter-spacing: -0.035em; }
+    .brand-text small { margin-top: 2px; font-size: 10.5px; color: var(--muted); font-weight: 650; letter-spacing: 0.04em; }
+    .channel-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .channel { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.72); color: #5E4B3D; font-size: 11.5px; font-weight: 750; text-decoration: none; white-space: nowrap; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease; }
+    .channel svg { width: 14px; height: 14px; flex: 0 0 14px; }
+    .channel:hover { background: #fff; box-shadow: var(--shadow-soft); transform: translateY(-1px); }
+    .channel--youtube { color: #C2410C; }
+    .channel--blog { color: #047857; }
+
+    .hero { text-align: center; padding: 20px 0 18px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 7px; flex-wrap: wrap; justify-content: center; padding: 5px 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.75); border: 1px solid #F5E4D5; color: #A35B29; font-size: 11.5px; font-weight: 750; letter-spacing: -0.01em; }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.12); }
+    .eyebrow strong { color: var(--orange-dark); font-weight: 850; }
+    .hero h1 { margin: 11px 0 7px; font-size: clamp(29px, 4.6vw, 42px); line-height: 1.16; font-weight: 900; letter-spacing: -0.06em; }
+    .hero h1 span { color: var(--orange); position: relative; white-space: nowrap; }
+    .hero h1 span::after { content: ""; position: absolute; left: 2%; right: 0; bottom: 2px; height: 7px; z-index: -1; border-radius: 10px; background: rgba(249, 115, 22, 0.15); }
+    .hero p { max-width: 640px; margin: 0 auto; color: var(--muted); font-size: 14px; line-height: 1.65; letter-spacing: -0.015em; }
+
+    .card { background: var(--white); border: 1px solid rgba(239, 219, 202, 0.92); border-radius: var(--radius-xl); padding: 24px; box-shadow: var(--shadow); position: relative; overflow: hidden; overflow: clip; margin-bottom: 16px; }
+    .card-kicker { display: block; margin-bottom: 2px; color: #B05B25; font-size: 11px; font-weight: 800; letter-spacing: 0.015em; }
+    .card-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .card-head h2 { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 850; letter-spacing: -0.045em; }
+    .card-head p { margin: 3px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 16px; }
+    .preset-btn { min-height: 38px; padding: 7px 12px; border-radius: 999px; border: 1.5px solid #EFDED0; background: #FFFBF7; color: #6E5B4C; font-size: 12px; font-weight: 800; cursor: pointer; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+    .preset-btn:hover { border-color: #FDBA74; color: var(--orange-dark); background: #FFF8F1; }
+    .preset-btn:focus-visible, .action-btn:focus-visible, .mode-btn:focus-visible, .check-row:focus-within { outline: 3px solid rgba(249, 115, 22, 0.35); outline-offset: 2px; }
+
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .field { border: 1px solid #EFE1D4; border-radius: 18px; background: #FFFBF7; padding: 14px 14px 12px; min-width: 0; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { display: block; color: #3A2A20; font-size: 13px; font-weight: 850; letter-spacing: -0.03em; line-height: 1.4; }
+    .field .hint { display: block; margin-top: 2px; color: #8B7A6D; font-size: 11px; line-height: 1.5; }
+    .input-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; }
+    .input-row input[type="number"] { width: 96px; min-height: 46px; padding: 0 10px; border: 1.5px solid #E4D2C2; border-radius: 13px; background: #fff; color: var(--ink); font-size: 18px; font-weight: 850; text-align: right; font-variant-numeric: tabular-nums; }
+    .input-row input[type="number"]:focus { outline: 3px solid rgba(249, 115, 22, 0.25); border-color: var(--orange); }
+    .input-row .unit { color: #7A6656; font-size: 13px; font-weight: 800; flex: 0 0 auto; }
+    .input-row input[type="range"] { flex: 1 1 auto; min-width: 60px; accent-color: var(--orange); height: 32px; }
+    .field select { width: 100%; min-height: 46px; margin-top: 9px; padding: 0 10px; border: 1.5px solid #E4D2C2; border-radius: 13px; background: #fff; color: var(--ink); font-size: 13px; font-weight: 750; }
+    .field select:focus { outline: 3px solid rgba(249, 115, 22, 0.25); border-color: var(--orange); }
+
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; border-radius: 15px; background: #FFF1E4; border: 1px solid #F5DEC9; margin-bottom: 12px; }
+    .mode-btn { min-height: 42px; border: 0; border-radius: 11px; background: transparent; color: #8A6A52; font-size: 12.5px; font-weight: 850; cursor: pointer; transition: background 0.15s, color 0.15s, box-shadow 0.15s; }
+    .mode-btn[aria-pressed="true"] { background: #fff; color: var(--orange-dark); box-shadow: 0 3px 10px rgba(120, 72, 30, 0.10); }
+    .method-note { margin: 10px 2px 0; color: #8C7B6E; font-size: 11.5px; line-height: 1.6; }
+    .method-note strong { color: #6E5543; font-weight: 800; }
+
+    /* Result */
+    .result-card { padding: 0; }
+    .result-inner { padding: 24px; }
+    .result-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .grade-pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; font-size: 16px; font-weight: 900; letter-spacing: -0.03em; }
+    .grade-pill .dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+    .grade-pill.safe { background: var(--mint-soft); color: var(--mint-deep); border: 1px solid #A7F3D0; }
+    .grade-pill.caution { background: #FFF7E6; color: #B45309; border: 1px solid #FDE68A; }
+    .grade-pill.danger { background: var(--red-soft); color: var(--red-dark); border: 1px solid #FCA5A5; }
+    .result-sub { color: var(--muted); font-size: 12px; font-weight: 650; }
+
+    .result-values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    .value-box { border-radius: 18px; padding: 14px 14px 12px; background: #FCF9F5; border: 1px solid #F3E6DA; min-width: 0; }
+    .value-box > span { display: block; color: #988879; font-size: 11px; font-weight: 700; }
+    .value-box strong { display: block; margin-top: 2px; color: #33251C; font-size: clamp(22px, 4vw, 30px); font-weight: 900; letter-spacing: -0.04em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+    .value-box strong em { font-style: normal; font-size: 13px; font-weight: 800; color: #7A6553; margin-left: 2px; }
+    .value-box.is-dew strong { color: var(--blue); }
+    .value-box.is-surface strong { color: #3F2E23; }
+    .value-box.is-margin strong.safe { color: var(--mint-deep); }
+    .value-box.is-margin strong.caution { color: #B45309; }
+    .value-box.is-margin strong.danger { color: var(--red); }
+
+    .result-desc { margin: 14px 0 0; padding: 13px 15px; border-radius: 16px; background: #FFF8F0; border: 1px solid #F6E4D3; color: #55443A; font-size: 13px; line-height: 1.65; }
+    .result-desc strong { color: #33251C; font-weight: 850; }
+    .formula-box { margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: #F4F8FF; border: 1px solid #DBEAFE; color: #33506F; font-size: 11.5px; line-height: 1.65; }
+    .formula-box code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: #1E3A5F; word-break: break-word; }
+
+    .warning-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 7px; }
+    .warning-list li { display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px; border-radius: 13px; background: #FFF7E6; border: 1px solid #FDE68A; color: #854D0E; font-size: 12px; font-weight: 650; line-height: 1.55; }
+    .warning-list li.is-danger { background: var(--red-soft); border-color: #FCA5A5; color: var(--red-dark); }
+    .warning-list li.is-info { background: #F4F8FF; border-color: #DBEAFE; color: #33506F; }
+    .warning-list li svg { width: 16px; height: 16px; flex: 0 0 16px; margin-top: 1px; }
+
+    .action-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .action-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; padding: 0 18px; border-radius: 14px; font-size: 13.5px; font-weight: 850; letter-spacing: -0.025em; cursor: pointer; border: 1.5px solid transparent; transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
+    .action-btn svg { width: 17px; height: 17px; flex: 0 0 17px; }
+    .action-btn.primary { flex: 1 1 230px; color: #fff; background: linear-gradient(135deg, #FB923C 0%, #F97316 58%, #EA580C 100%); box-shadow: 0 8px 20px rgba(249, 115, 22, 0.28); }
+    .action-btn.primary:hover { transform: translateY(-1px); }
+    .action-btn.primary.is-copied { background: linear-gradient(135deg, #34D399 0%, #10B981 58%, #059669 100%); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.26); }
+    .action-btn.ghost { flex: 0 1 auto; background: #FFFBF7; border-color: #EFDED0; color: #7A6656; }
+    .action-btn.ghost:hover { border-color: #FDBA74; color: var(--orange-dark); background: #FFF8F1; }
+    .action-btn.ghost.is-arming { border-color: #FCA5A5; background: var(--red-soft); color: #B91C1C; }
+    .action-status { min-height: 18px; margin: 10px 2px 0; color: #8B7767; font-size: 11.5px; font-weight: 650; line-height: 1.5; }
+    .action-status.is-ok { color: var(--mint-deep); font-weight: 750; }
+    .action-status.is-warn { color: #B45309; font-weight: 750; }
+
+    /* Checklist */
+    .check-progress-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .check-progress-number { display: flex; align-items: baseline; gap: 3px; color: var(--orange); font-variant-numeric: tabular-nums; }
+    .check-progress-number strong { font-size: 34px; line-height: 1; font-weight: 900; letter-spacing: -0.05em; }
+    .check-progress-number span { font-size: 12px; font-weight: 800; color: #7A6553; }
+    .check-fraction { padding: 5px 10px; border-radius: 999px; background: #FFF4E8; border: 1px solid #FAD7B5; color: #9A4E16; font-size: 12px; font-weight: 850; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .check-track { height: 13px; margin-top: 11px; border-radius: 999px; background: #F6E7D8; overflow: hidden; box-shadow: inset 0 1px 2px rgba(120, 72, 30, 0.10); }
+    .check-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #FDBA74 0%, #F97316 55%, #EA580C 100%); transition: width 0.3s ease; }
+    .check-fill.is-complete { background: linear-gradient(90deg, #34D399 0%, #10B981 55%, #059669 100%); }
+    .check-date { margin-top: 8px; color: #8B7A6D; font-size: 11.5px; }
+    .check-list { display: grid; gap: 8px; margin-top: 14px; }
+    .check-item { border: 1px solid #EFE1D4; border-radius: 17px; background: #FFFBF7; transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease; }
+    .check-item:hover { border-color: #F8C99D; }
+    .check-item.is-checked { border-color: #9FE3C5; background: #F4FEF9; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.07); }
+    .check-row { display: flex; align-items: flex-start; gap: 11px; padding: 12px 14px; border-radius: 17px; cursor: pointer; }
+    .check-input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+    .check-box { position: relative; flex: 0 0 22px; width: 22px; height: 22px; margin-top: 1px; border-radius: 7px; border: 1.5px solid #D8C6B5; background: #fff; transition: all 0.15s ease; }
+    .check-input:checked + .check-box { border-color: var(--mint); background: var(--mint); }
+    .check-input:checked + .check-box::after { content: ""; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.2px 2.2px 0; transform: rotate(45deg); }
+    .check-input:focus-visible + .check-box { outline: 3px solid rgba(16, 185, 129, 0.30); outline-offset: 2px; }
+    .check-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; line-height: 1.5; }
+    .check-title { color: #33251C; font-size: 13.5px; font-weight: 850; letter-spacing: -0.035em; line-height: 1.45; }
+    .check-input:checked ~ .check-body .check-title { color: #6C7E73; }
+    .check-desc { color: #6B5B50; font-size: 11.5px; font-weight: 550; line-height: 1.6; }
+    .meta-pill { display: inline-flex; align-self: flex-start; margin-top: 3px; padding: 2px 7px; border-radius: 999px; background: #FFF1E3; border: 1px solid #FED7AA; color: #B45309; font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .meta-pill.mint { background: #E9FBF4; border-color: #A7F3D0; color: #047857; }
+    .meta-pill.blue { background: var(--blue-soft); border-color: #BFDBFE; color: #1D4ED8; }
+
+    /* Safety */
+    .safety-card { background: #FFF8F7; border-color: #FCD5D2; }
+    .safety-card .card-kicker { color: var(--red); }
+    .safety-list { margin: 0; padding-left: 18px; color: #5B3A38; font-size: 13px; line-height: 1.7; }
+    .safety-list li + li { margin-top: 4px; }
+    .safety-list strong { color: var(--red-dark); font-weight: 850; }
+
+    /* Sources & links */
+    .source-list { margin: 0; padding-left: 18px; color: #5E4D42; font-size: 12px; line-height: 1.7; }
+    .source-list li + li { margin-top: 3px; }
+    .source-list a, .inline-source { color: #9A4E16; font-weight: 750; text-decoration: underline; text-underline-offset: 2px; }
+    .disclaimer { margin: 12px 0 0; padding: 11px 13px; border-radius: 13px; background: #FFF8F0; border: 1px solid #F6E4D3; color: #786557; font-size: 11.5px; line-height: 1.65; }
+    .link-grid { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 12px; }
+    .link-card { display: flex; align-items: center; gap: 11px; padding: 13px 14px; border-radius: 16px; border: 1px solid #EFE1D4; background: #FFFBF7; text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease; }
+    .link-card:hover { transform: translateY(-1px); border-color: #FDBA74; box-shadow: var(--shadow-soft); }
+    .link-icon { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 12px; display: grid; place-items: center; background: #FFF0E4; color: var(--orange-dark); }
+    .link-icon svg { width: 20px; height: 20px; }
+    .link-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; line-height: 1.4; }
+    .link-copy strong { color: #3A2A20; font-size: 13px; font-weight: 850; letter-spacing: -0.03em; }
+    .link-copy small { color: #8D7C6F; font-size: 11px; font-weight: 650; }
+    .link-arrow { flex: 0 0 auto; color: #C9B09B; font-weight: 900; font-size: 15px; }
+
+    .site-footer { margin-top: 20px; }
+    .footer-card { display: grid; gap: 12px; padding: 20px 22px; border-radius: 24px; color: #F4E9DF; background: radial-gradient(ellipse at 92% 0%, rgba(249, 115, 22, 0.28), transparent 19rem), linear-gradient(135deg, #30231C 0%, #261C17 100%); box-shadow: 0 18px 44px rgba(48, 35, 28, 0.18); }
+    .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+    .footer-brand .brand-mark { width: 34px; height: 34px; flex-basis: 34px; border-radius: 11px; box-shadow: none; }
+    .footer-brand .brand-mark svg { width: 20px; height: 20px; }
+    .footer-brand strong { display: block; color: #fff; font-size: 15px; font-weight: 850; letter-spacing: -0.03em; }
+    .footer-brand small { display: block; margin-top: 1px; color: #C5B5A8; font-size: 10.5px; font-weight: 600; }
+    .footer-links { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .footer-link { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.06); color: #F9E7D8; font-size: 11px; font-weight: 700; text-decoration: none; }
+    .footer-link:hover { background: rgba(255,255,255,0.12); }
+    .footer-disclaimer { margin: 0; color: #CDBEB1; font-size: 11px; line-height: 1.68; }
+    .footer-disclaimer strong { color: #F4D7BF; font-weight: 750; }
+    .footer-meta { margin: 0; color: #9E8C7E; font-size: 10.5px; line-height: 1.55; }
+    .noscript { margin: 16px auto; padding: 14px 16px; max-width: 700px; border-radius: 14px; background: #FFF7E8; border: 1px solid #FDE3A7; color: #92400E; font-size: 13px; text-align: center; }
+
+    @media (min-width: 600px) { .link-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) {
+      .page { padding-left: 14px; padding-right: 14px; }
+      .card, .result-inner { padding: 19px 17px; }
+      .card { border-radius: 24px; }
+      .brand-text small { display: none; }
+      .channel { padding: 7px 8px; }
+      .channel span { display: none; }
+      .channel svg { width: 16px; height: 16px; flex-basis: 16px; }
+      .field-grid { grid-template-columns: 1fr; }
+      .field { padding: 13px 12px 11px; }
+      .result-values { grid-template-columns: 1fr; }
+      .value-box { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 11px 13px; }
+      .value-box strong { margin-top: 0; font-size: 24px; }
+      .action-btn.ghost { flex: 1 1 100%; }
+      .mode-btn { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
+    .pay-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 12.5px; }
+    .pay-table th, .pay-table td { padding: 9px 7px; border-bottom: 1px solid #F3E6DA; text-align: right; font-variant-numeric: tabular-nums; line-height: 1.4; }
+    .pay-table thead th { color: #988879; font-size: 10.5px; font-weight: 750; border-bottom: 1.5px solid #EFDED0; }
+    .pay-table th:first-child, .pay-table td:first-child { text-align: left; font-weight: 750; color: #4A392E; }
+    .pay-table td.diff { color: #DC2626; font-weight: 850; white-space: nowrap; }
+    .pay-table td.zero { color: #988879; }
+    .pay-table tfoot td { font-weight: 900; color: #33251C; border-top: 1.5px solid #EFDED0; border-bottom: 0; }
+    .pay-table tfoot td.diff { color: #DC2626; }
+    .value-box.is-up strong { color: var(--red); }
+    .value-box.is-year strong { color: #B45309; }
+    .value-box.is-total strong { color: #33251C; }
+    .input-row input[type="number"].wide { width: 132px; }
+    @media (max-width: 520px) { .pay-table { font-size: 11.5px; } .pay-table th, .pay-table td { padding: 8px 4px; } }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#calculator">계산기 바로가기</a>
+  <div class="page">
+    <header class="site-header">
+      <div class="brand-row">
+        <a class="brand" href="index.html" aria-label="모두의 생활백서 생활 계산기 홈">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5c3.4 5.2 6.6 8.3 6.6 12.2a6.6 6.6 0 0 1-13.2 0c0-3.9 3.2-7 6.6-12.2Z" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 15.2c.3 1.3 1.2 2.1 2.5 2.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-text">
+            <strong>모두의 생활백서</strong>
+            <small>MODU LIFE LAB · 생활 도구</small>
+          </span>
+        </a>
+        <nav class="channel-links" aria-label="모두의 생활백서 공식 채널">
+          <a class="channel channel--youtube" href="https://youtube.com/@TV-zd8pb" target="_blank" rel="noopener noreferrer" aria-label="모두의 생활백서 유튜브 채널">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="m10.2 9.3 4.8 2.7-4.8 2.7V9.3Z" fill="currentColor"/></svg><span>유튜브</span>
+          </a>
+          <a class="channel channel--blog" href="https://modu-living-pick.blogspot.com/" target="_blank" rel="noopener noreferrer" aria-label="모두의 생활백서 구글 블로그">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 4.5h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>블로그</span>
+          </a>
+          <a class="channel channel--blog" href="https://a3365a.tistory.com/" target="_blank" rel="noopener noreferrer" aria-label="모두의 생활백서 티스토리 블로그">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.5h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="M8.2 8.5h7.6M12 8.5v8.5M9.4 13h5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>티스토리</span>
+          </a>
+        </nav>
+      </div>
+      <div class="hero">
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span> 2027.1.1. 검진분부터 · <strong>홀수년생 차례</strong></div>
+        <h1>올해 나는, <span>건강검진 대상일까?</span></h1>
+        <p>출생연도와 가입유형만 고르면 끝. 2027년 일반건강검진 대상 여부, 흉부 X선(50세 이상) 대상, 나이별 추가 검사, 6대 암검진까지 한 번에 확인해 드려요.</p>
+      </div>
+    </header>
+    <main id="main">
+      <noscript><div class="noscript">확인을 사용하려면 브라우저에서 JavaScript를 허용해 주세요.</div></noscript>
+
+      <section class="card" id="calculator" aria-labelledby="calc-title">
+        <div class="card-head">
+          <div>
+            <span class="card-kicker">① 출생연도 · 가입유형 입력</span>
+            <h2 id="calc-title">2027년 내 건강검진 대상 확인</h2>
+            <p>국민건강보험공단 「2027년 국가건강검진 제도 개편 안내」(2026.12.10)와 일반·암검진 실시안내 기준이에요.</p>
+          </div>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="출생연도 예시 채우기">
+          <button class="preset-btn" type="button" data-birth="1961">1961년생</button>
+          <button class="preset-btn" type="button" data-birth="1967">1967년생</button>
+          <button class="preset-btn" type="button" data-birth="1971">1971년생</button>
+          <button class="preset-btn" type="button" data-birth="1977">1977년생</button>
+          <button class="preset-btn" type="button" data-birth="1987">1987년생</button>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="birth">출생연도</label>
+            <span class="hint">양력 4자리 (예: 1977)</span>
+            <div class="input-row">
+              <input class="wide" type="number" id="birth" min="1930" max="2015" step="1" value="1977" inputmode="numeric">
+              <span class="unit">년생</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="sex">성별</label>
+            <span class="hint">여성은 골밀도·유방암·자궁경부암 대상이 달라져요</span>
+            <select id="sex">
+              <option value="f">여성</option>
+              <option value="m">남성</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="type">건강보험 가입유형</label>
+            <span class="hint">직장가입자는 사무직·비사무직에 따라 주기가 달라져요</span>
+            <select id="type">
+              <option value="local_head">지역가입자 세대주</option>
+              <option value="local_member">지역가입자 세대원 · 피부양자</option>
+              <option value="work_office">직장가입자 (사무직)</option>
+              <option value="work_field">직장가입자 (비사무직 · 현장직)</option>
+              <option value="medicaid">의료급여 수급권자</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="risk">50세 미만인데 고위험 직업군(70개 직종)인가요?</label>
+            <span class="hint">고용보험에 신고된 직종 기준 — 교사·간호사·조리사·택배원·용접원 등 70개. 50세 이상이면 해당 없음.</span>
+            <select id="risk">
+              <option value="no">아니요 / 잘 모르겠어요</option>
+              <option value="yes">예 (고용보험 신고 직종이 70개 목록)</option>
+            </select>
+          </div>
+        </div>
+        <p class="method-note"><strong>계산 기준</strong> · 검진 나이 = 2027 − 출생연도(공단 안내 방식) · 2년 주기 검진은 2027년(홀수 해)에 홀수년도 출생자가 대상 · 비사무직 직장가입자는 출생연도와 관계없이 매년 · 흉부 X선은 2027년 1월 1일 검진분부터 50세 이상(1977년생~) · 암검진은 2027년 1월 1일 시행 고시 기준.</p>
+      </section>
+
+      <section class="card result-card" aria-labelledby="result-title">
+        <div class="result-inner">
+          <div class="result-top">
+            <div>
+              <span class="card-kicker">② 결과</span>
+              <h2 id="result-title" style="margin:0;font-size:20px;line-height:1.25;font-weight:850;letter-spacing:-0.045em;">2027년 내 검진 대상</h2>
+            </div>
+            <span class="result-sub" id="result-birth-label">1977년생 · 여성 기준</span>
+          </div>
+
+          <div class="result-top" style="margin-top:12px;">
+            <span class="grade-pill safe" id="grade"><span class="dot" aria-hidden="true"></span><span id="grade-text">대상</span></span>
+            <span class="result-sub" id="result-sub"></span>
+          </div>
+
+          <div class="result-values">
+            <div class="value-box is-total"><span>2027년 검진 나이</span><strong id="v-age">50<em>세</em></strong></div>
+            <div class="value-box is-up"><span>일반건강검진</span><strong id="v-general">대상</strong></div>
+            <div class="value-box is-year"><span>흉부 X선 검사</span><strong id="v-xray">대상</strong></div>
+          </div>
+
+          <p class="result-desc" id="result-desc"></p>
+          <div class="formula-box" id="extra-box"></div>
+          <div class="formula-box" id="cancer-box" style="background:#F4FBF7;border-color:#C7EEDB;color:#1F5140;"></div>
+          <ul class="warning-list" id="warn-list"></ul>
+
+          <div class="action-row">
+            <button class="action-btn primary" type="button" id="copy-btn">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 15.5V6.5a2 2 0 0 1 2-2h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              결과 복사하기
+            </button>
+          </div>
+          <p class="action-status" id="copy-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="changes-title">
+        <span class="card-kicker">2027년 1월 1일 검진분부터</span>
+        <h2 id="changes-title" style="margin:0 0 2px;font-size:20px;line-height:1.25;font-weight:850;letter-spacing:-0.045em;">달라지는 것 3가지</h2>
+        <ul class="safety-list" style="margin-top:10px;color:#4A392E;list-style:none;padding-left:0;">
+          <li><strong>① 흉부방사선(X선) 검사: 20세 이상 → 50세 이상</strong> — 2027년 기준 1977년생부터. 20~49세는 고용보험에 신고된 고위험 직업군 70개 직종(결핵검사 의무·감염병 취약 26개 + 호흡기 유해인자 44개)만 계속 받아요.</li>
+          <li><strong>② 의료급여 건강검진 + 생애전환기검진 → 20세 이상 일반건강검진으로 통합</strong> — 66세 이상 의료급여 수급권자는 흉부방사선·요검사·혈액검사·혈압측정·구강검진 5개가 추가돼 7개 → 12개 항목을 받아요.</li>
+          <li><strong>③ 학생건강검진이 국가건강검진 체계로 전환</strong> — 일반검진 초1·4, 중·고1 / 구강검진 초 전 학년, 중·고1. 2027년 4월 중 실시.</li>
+        </ul>
+        <p class="disclaimer">검진 기간은 2027년 1월 1일~12월 31일(기간 연장 없음), 확진검사는 2028년 3월 31일까지예요. 2026년에 못 받은 짝수년생은 공단에 '전년도 미수검 추가'를 신청하면 2027년에 받을 수 있고, 이때는 종전(2026년) 기준이 적용돼 흉부 X선도 받을 수 있어요.</p>
+      </section>
+
+      <section class="card" aria-labelledby="fine-title">
+        <span class="card-kicker">과태료, 사실만</span>
+        <h2 id="fine-title" style="margin:0 0 2px;font-size:20px;line-height:1.25;font-weight:850;letter-spacing:-0.045em;">국가검진 미수검 과태료 기준</h2>
+        <ul class="safety-list" style="margin-top:10px;color:#4A392E;list-style:none;padding-left:0;">
+          <li><strong>개인 · 국가건강검진 미수검 자체 → 과태료 없음</strong> — 고용노동부 상담 답변 기준, 국민건강보험법상 건강검진 미수검은 과태료 대상이 아니에요.</li>
+          <li><strong>사업주 · 근로자 건강진단 미실시 → 1명당 1차 10만 원</strong> — 산업안전보건법 제175조 제4항 제7호(법 상한 1천만 원 이하), 시행령 별표 35 기준 1·2·3차 10만·20만·30만 원.</li>
+          <li><strong>근로자 · 회사가 실시하는 건강진단 미수검 → 1차 5만 원</strong> — 산업안전보건법 제133조·제175조 제6항 제3호(법 상한 300만 원 이하), 시행령 별표 35 기준 5만·10만·15만 원.</li>
+        </ul>
+        <p class="disclaimer">과태료는 고용노동부가 사업장 감독 등에서 적발 시 부과하며, 모든 사업장에 일괄 부과되는 것은 아니에요. 50세 미만이 흉부 X선을 빼고 나머지 국가건강검진 항목을 모두 받으면 산업안전보건법상 일반건강진단을 실시한 것으로 인정돼 과태료가 부과되지 않아요(공단 Q&amp;A Q18). 특수건강진단은 흉부 X선이 필요해 사업장이 별도 비용을 부담해 실시해야 해요.</p>
+      </section>
+
+      <section class="card" aria-labelledby="source-title">
+        <span class="card-kicker">공식 자료</span>
+        <h2 id="source-title" style="margin:0 0 6px;font-size:20px;line-height:1.25;font-weight:850;letter-spacing:-0.045em;">이 숫자는 여기서 확인했어요</h2>
+        <ul class="source-list">
+          <li>국민건강보험공단 · 「2027년 국가건강검진 제도 개편 안내」(2026-12-10) — <a class="inline-source" href="https://www.nhis.or.kr/nhis/together/wbhaea01000m01.do?mode=view&articleNo=11015825" target="_blank" rel="noopener noreferrer">공지사항</a> (붙임: 설명자료·다빈도 질의응답)</li>
+          <li>국민건강보험공단 · 일반건강검진 실시안내 — <a class="inline-source" href="https://www.nhis.or.kr/nhis/healthin/wbhaca04500m01.do" target="_blank" rel="noopener noreferrer">건강모아</a> · 암검진 실시안내 — <a class="inline-source" href="https://www.nhis.or.kr/nhis/healthin/wbhaca04600m01.do" target="_blank" rel="noopener noreferrer">건강모아</a></li>
+          <li>보건복지부 · 「2027년 노인 의료급여 수급권자 건강검진 확대로 건강보험 가입자와 동일 혜택」(2026-12-30) — <a class="inline-source" href="https://www.mohw.go.kr/board.es?mid=a10503010100&amp;bid=0027&amp;act=view&amp;list_no=1493381" target="_blank" rel="noopener noreferrer">보도자료</a></li>
+          <li>보건복지부 · 「국가건강검진 '흉부 방사선 검사' 대상 50세 이상으로 조정」(2025-12-31) — <a class="inline-source" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156737700" target="_blank" rel="noopener noreferrer">정책브리핑</a></li>
+          <li>국민건강보험법 시행령 제25조(2027-01-01 시행, 대통령령 제37051호) — 2년마다 1회 이상, 사무직에 종사하지 않는 직장가입자는 1년에 1회</li>
+          <li>출생연도 짝·홀 규칙 — 대한민국 정책브리핑 「건강검진, 따뜻한 봄날에 하면 여유롭습니다」(2026-03-20) · 「2030세대 주목! 국가건강검진」(2019-05-10)</li>
+          <li>산업안전보건법 제129조·제133조·제175조(시행 2027-01-01, 법률 제21374호) · 같은 법 시행규칙 제196조(일반건강진단 실시의 인정) · 시행령 별표 35(과태료 부과기준, 개정 2026-12-07)</li>
+          <li>고용노동부 빠른인터넷상담(2024-11-20) — 국가건강보험법에 따른 건강검진 미수검은 과태료 대상이 아님</li>
+          <li>암검진 실시기준(보건복지부고시 제2026-214호·제2026-271호, 2027-01-01 시행) · 국가암지식정보센터(cancer.go.kr) 암종별 검진 대상·주기</li>
+        </ul>
+        <p class="disclaimer">공식 자료 확인일 2027-01-01. 2027년 성·연령별 검사항목은 공단 안내(2026-12~2027-01) 기준이며, 2027년 고시 개정 반영 시 달라질 수 있어요. 개인의 최종 대상·항목은 공단 '검진대상 조회'와 검진표가 기준이에요. 이 도구는 의학적 진단이 아닌 안내용이에요.</p>
+      </section>
+
+      <section class="card" aria-labelledby="more-title">
+        <span class="card-kicker">더 보기</span>
+        <h2 id="more-title" style="margin:0 0 2px;font-size:20px;line-height:1.25;font-weight:850;letter-spacing:-0.045em;">함께 보면 좋은 생활 도구</h2>
+        <div class="link-grid">
+          <a class="link-card" href="https://modu-living-pick.blogspot.com/" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6.5 4.5h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 12.5h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <span class="link-copy"><strong>모두의 생활백서 구글 블로그</strong><small>2027년 국가건강검진 총정리</small></span><span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="link-card" href="basic-pension.html">
+            <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4.5h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.8"/><path d="m8.5 12 2.2 2.2 4.8-4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="link-copy"><strong>2027 기초연금 확인기</strong><small>부모님 기초연금 수급 가능 여부·예상 금액</small></span><span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="link-card" href="paycheck-2027.html">
+            <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="3.5" width="15" height="17" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h2M12 12h2M16 12h.1M8 16h2M12 16h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="link-copy"><strong>2027 급여명세서 4대보험료 인상 계산기</strong><small>월급 넣고 2026년과 비교</small></span><span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="link-card" href="index.html">
+            <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="4.5" y="3.5" width="15" height="17" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h2M12 12h2M16 12h.1M8 16h2M12 16h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <span class="link-copy"><strong>생활 계산기 3종</strong><small>자동차세 연납 · 최저임금 · 겨울 난방비</small></span><span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="link-card" href="https://youtube.com/@TV-zd8pb" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="m10.2 9.3 4.8 2.7-4.8 2.7V9.3Z" fill="currentColor"/></svg></span>
+            <span class="link-copy"><strong>모두의 생활백서 유튜브</strong><small>Shorts로 1분 만에 보기</small></span><span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-card">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3.5c3.4 5.2 6.6 8.3 6.6 12.2a6.6 6.6 0 0 1-13.2 0c0-3.9 3.2-7 6.6-12.2Z" stroke="currentColor" stroke-width="1.8"/></svg></span>
+            <div><strong>모두의 생활백서</strong><small>생활꿀팁·절약 노하우 · 무료 생활 도구</small></div>
+          </div>
+          <div class="footer-links">
+            <a class="footer-link" href="https://youtube.com/@TV-zd8pb" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a class="footer-link" href="https://modu-living-pick.blogspot.com/" target="_blank" rel="noopener noreferrer">블로그</a>
+            <a class="footer-link" href="https://a3365a.tistory.com/" target="_blank" rel="noopener noreferrer">티스토리</a>
+          </div>
+        </div>
+        <p class="footer-disclaimer"><strong>안내</strong> · 입력한 정보는 브라우저 안에서만 계산되며 서버로 전송·저장되지 않습니다. 이 도구는 공단·복지부 공식 기준을 정리한 참고용 도구로, 개인의 최종 검진 대상·항목을 확정하지 않습니다. 실제 대상 여부는 국민건강보험공단 '건강모아 &gt; 나의 건강 &gt; 검진대상 조회'와 검진표로 확인하세요.</p>
+        <p class="footer-meta">공식 자료 확인일 2027-01-01 · GitHub Pages 정적 도구 · 외부 스크립트·트래커 없음</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      var $ = function (id) { return document.getElementById(id); };
+      var birthEl = $("birth"), sexEl = $("sex"), typeEl = $("type"), riskEl = $("risk");
+      var TYPE_LABEL = { local_head: "지역가입자 세대주", local_member: "지역가입자 세대원·피부양자", work_office: "직장가입자(사무직)", work_field: "직장가입자(비사무직)", medicaid: "의료급여 수급권자" };
+
+      function evaluate(birth, sex, type, risk) {
+        var age = 2027 - birth;
+        var odd = (birth % 2) === 1;
+        var female = sex === "f";
+
+        // ---- 일반건강검진 대상 ----
+        var general = false, generalNote = "";
+        if (age < 20 && type !== "local_head" && type !== "work_office" && type !== "work_field") {
+          general = false; generalNote = "20세 미만은 일반건강검진 대상이 아니에요";
+        } else if (type === "work_field") {
+          general = true; generalNote = "비사무직 직장가입자는 해마다 대상";
+        } else if (odd) {
+          general = true; generalNote = "2027년은 홀수 해 — 홀수년도 출생자가 대상";
+        } else {
+          general = false; generalNote = "짝수년도 출생자 — 다음 차례는 2028년";
+        }
+        if (type === "medicaid" && age < 20) { general = false; generalNote = "20세 미만은 일반건강검진 대상이 아니에요"; }
+
+        // ---- 흉부 X선 ----
+        var xray = "비대상", xrayNote = "";
+        if (!general) {
+          xray = "비대상"; xrayNote = "일반검진 대상이 아니면 고위험 직종이어도 흉부 X선은 나오지 않아요";
+        } else if (age >= 50) {
+          xray = "대상"; xrayNote = "50세 이상 — 직종과 관계없이 대상";
+        } else if (risk === "yes") {
+          xray = "대상"; xrayNote = "50세 미만 고위험 직업군(70개 직종) — 계속 대상";
+        } else {
+          xray = "비대상"; xrayNote = "50세 미만은 원칙적으로 제외(원하면 본인 부담으로 별도 검사 가능)";
+        }
+
+        // ---- 나이별 추가 검사 (공단 성·연령별 표) ----
+        var extras = [];
+        if ((sex === "m" && age >= 24 && (age - 24) % 4 === 0) || (female && age >= 40 && (age - 40) % 4 === 0)) extras.push(["이상지질혈증 검사(콜레스테롤 4종)", "4년마다"]);
+        if (age === 40) { extras.push(["B형간염 검사", "40세 1회 · 보균자·면역자는 제외"]); extras.push(["치면세균막 검사", "40세 · 구강검진 시"]); extras.push(["생활습관평가", "40·50·60·70세"]); }
+        if (age === 50) extras.push(["생활습관평가", "40·50·60·70세"]);
+        if (age === 56) { extras.push(["C형간염 검사", "56세 1회"]); extras.push(["폐기능 검사", "56·66세"]); }
+        if (age === 66) { extras.push(["폐기능 검사", "56·66세"]); extras.push(["노인신체기능 검사", "66·70·80세"]); }
+        if (age === 70) { extras.push(["생활습관평가", "40·50·60·70세"]); extras.push(["노인신체기능 검사", "66·70·80세"]); }
+        if (age === 60) extras.push(["생활습관평가", "40·50·60·70세"]);
+        if (age === 80) extras.push(["노인신체기능 검사", "66·70·80세"]);
+        if (female && (age === 54 || age === 60 || age === 66)) extras.push(["골밀도 검사", "54·60·66세 여성"]);
+        if (age >= 66) extras.push(["인지기능장애 검사", "66세 이상 2년마다"]);
+        if (age >= 20 && age <= 34 && age % 2 === 0) extras.push(["정신건강검사(우울증·조기정신증)", "20~34세 2년마다"]);
+        if (age >= 35 && age <= 39) extras.push(["정신건강검사(우울증)", "35~39세 중 1회"]);
+
+        // ---- 국가암검진 ----
+        var cancers = [];
+        var cycleNote = odd ? "2027년 대상" : "짝수년생 — 다음 차례 2028년";
+        if (age >= 40) cancers.push(["위암 (위내시경 또는 위장조영)", "40세 이상 · 2년마다 — " + cycleNote]);
+        if (female && age >= 40) cancers.push(["유방암 (유방촬영)", "40세 이상 여성 · 2년마다 — " + cycleNote]);
+        if (female && age >= 20) cancers.push(["자궁경부암 (자궁경부세포검사)", "20세 이상 여성 · 2년마다 — " + cycleNote]);
+        if (age >= 50) cancers.push(["대장암 (분변잠혈검사)", "50세 이상 · 해마다 (출생연도 무관)"]);
+        if (age >= 40) cancers.push(["간암 (간 초음파 + 혈청알파태아단백)", "40세 이상 고위험군이면 6개월마다"]);
+        if (age >= 54 && age <= 74) cancers.push(["폐암 (저선량 흉부 CT)", "54~74세 고위험군(30갑년 이상 흡연 등)이면 2년마다"]);
+
+        // ---- 경고/안내 ----
+        var warns = [];
+        if (general && !odd && type !== "work_field") warns.push(["info", "2026년에 검진을 못 받은 짝수년생이라면 공단에 '전년도 미수검 추가'를 신청하면 2027년에 받을 수 있어요. 이때는 2026년 기준이 적용돼 흉부 X선도 대상이에요."]);
+        if (general && age < 50) warns.push(["info", "흉부 X선은 2027년부터 50세 이상만 받아요. 50세 미만은 고위험 직업군(70개 직종)일 때만 대상이에요."]);
+        if (general && type === "work_field") warns.push(["info", "비사무직 직장가입자는 매년 대상이에요. 흉부 X선은 50세 미만이면 고위험 직업군일 때만 받아요."]);
+        warns.push(["info", "검진표는 전자문서로 먼저 발송돼요. 못 받았으면 1577-1000 또는 가까운 지사에서 재발급받아요."]);
+        warns.push(["info", "최종 확인은 공단 '건강모아 > 나의 건강 > 검진대상 조회'와 검진표예요. 이 결과는 공단 안내 기준으로 계산한 참고값이에요."]);
+
+        return { age: age, odd: odd, female: female, general: general, generalNote: generalNote, xray: xray, xrayNote: xrayNote, extras: extras, cancers: cancers, warns: warns, cycleNote: cycleNote };
+      }
+
+      var last = null;
+
+      function render() {
+        var birth = parseInt(birthEl.value, 10);
+        if (!isFinite(birth) || birth < 1930 || birth > 2015) {
+          $("result-desc").textContent = "출생연도를 1930~2015 사이 4자리로 입력해 주세요.";
+          return;
+        }
+        var sex = sexEl.value, type = typeEl.value, risk = riskEl.value;
+        var r = evaluate(birth, sex, type, risk);
+        last = { birth: birth, sex: sex, type: type, risk: risk, r: r };
+
+        $("result-birth-label").textContent = birth + "년생 · " + (r.female ? "여성" : "남성") + " · " + TYPE_LABEL[type];
+        $("v-age").innerHTML = r.age + "<em>세</em>";
+        $("v-general").textContent = r.general ? "대상" : "비대상";
+        $("v-general").style.color = r.general ? "#047857" : "#988879";
+        $("v-xray").textContent = r.xray;
+        $("v-xray").style.color = r.xray === "대상" ? "#B45309" : "#988879";
+        $("result-sub").textContent = r.generalNote;
+
+        var grade = $("grade"), gt = $("grade-text");
+        if (r.general && r.xray === "대상") { grade.className = "grade-pill safe"; gt.textContent = "검진 대상 · 흉부 X선 대상"; }
+        else if (r.general) { grade.className = "grade-pill safe"; gt.textContent = "일반검진 대상"; }
+        else { grade.className = "grade-pill caution"; gt.textContent = "2027년 일반검진 대상 아님"; }
+
+        var desc;
+        if (r.general) {
+          desc = "<strong>2027년 일반건강검진 대상이에요.</strong> " + r.generalNote + ". " + r.xrayNote + ".";
+        } else {
+          desc = "<strong>2027년 일반건강검진 대상이 아니에요.</strong> " + r.generalNote + ". 비사무직 직장가입자라면 출생연도와 관계없이 매년 대상이에요.";
+        }
+        $("result-desc").innerHTML = desc;
+
+        // 추가 검사
+        var eb = $("extra-box"), h = "<strong style=\"display:block;margin-bottom:4px;color:#1E3A5F;\">나이별 추가 검사 (공단 성·연령별 검사항목)</strong>";
+        if (!r.general) {
+          h += "<span>일반검진 대상이 아니어서 2027년에는 추가 검사도 해당 없음이에요.</span>";
+        } else if (r.extras.length === 0) {
+          h += "<span>해당 나이에 붙는 추가 검사 없음 — 공통 항목(진찰·신체계측·시력청력·혈압·혈액·요검사·구강검진" + (r.xray === "대상" ? "·흉부 X선" : "") + ")만 받아요.</span>";
+        } else {
+          h += "<ul style=\"margin:0;padding-left:16px;\">";
+          for (var i = 0; i < r.extras.length; i++) h += "<li><strong>" + r.extras[i][0] + "</strong> — " + r.extras[i][1] + "</li>";
+          h += "</ul>";
+        }
+        if (r.general && r.odd && r.age >= 40) {
+          h += "<span style=\"display:block;margin-top:5px;\">정신건강검사(우울증)는 40·50·60·70대에 각 1회 — 올해 대상인지는 검진대상 조회에서 확인하세요.</span>";
+        }
+        eb.innerHTML = h;
+
+        // 암검진
+        var cb = $("cancer-box"), ch = "<strong style=\"display:block;margin-bottom:4px;color:#1F5140;\">국가암검진 (6대 암)</strong>";
+        if (r.cancers.length === 0) {
+          ch += "<span>해당 나이의 국가암검진 대상이 없어요.</span>";
+        } else {
+          ch += "<ul style=\"margin:0;padding-left:16px;\">";
+          for (var j = 0; j < r.cancers.length; j++) ch += "<li><strong>" + r.cancers[j][0] + "</strong> — " + r.cancers[j][1] + "</li>";
+          ch += "</ul>";
+          ch += "<span style=\"display:block;margin-top:5px;\">2년 주기 암검진의 짝·홀 배정은 보건소 안내 기준이에요. 비용: 공단 90%·수검자 10%(대장암·자궁경부암 전액 공단, 하위 50%·의료급여는 무료).</span>";
+        }
+        cb.innerHTML = ch;
+
+        // 경고
+        var wb = $("warn-list"), wh = "";
+        for (var k = 0; k < r.warns.length; k++) {
+          wh += "<li class=\"" + (r.warns[k][0] === "info" ? "is-info" : "") + "\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\" stroke=\"currentColor\" stroke-width=\"1.8\"/><path d=\"M12 8v5M12 16h.01\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\"/></svg>" + r.warns[k][1] + "</li>";
+        }
+        wb.innerHTML = wh;
+        $("copy-status").textContent = "";
+      }
+
+      function copyText() {
+        if (!last) return;
+        var L = last, r = L.r;
+        var lines = [];
+        lines.push("[2027 국가건강검진 대상 확인]");
+        lines.push(L.birth + "년생 · " + (r.female ? "여성" : "남성") + " · " + TYPE_LABEL[L.type]);
+        lines.push("2027년 검진 나이: " + r.age + "세");
+        lines.push("일반건강검진: " + (r.general ? "대상" : "비대상") + " (" + r.generalNote + ")");
+        lines.push("흉부 X선: " + r.xray + " (" + r.xrayNote + ")");
+        if (r.general && r.extras.length) {
+          lines.push("추가 검사: " + r.extras.map(function (x) { return x[0]; }).join(", "));
+        } else if (r.general) {
+          lines.push("추가 검사: 없음 (공통 항목만)");
+        }
+        if (r.cancers.length) lines.push("국가암검진: " + r.cancers.map(function (x) { return x[0] + "(" + x[1] + ")"; }).join(" / "));
+        lines.push("확인: https://a7892a-dot.github.io/modu-calc/health-check-2027.html");
+        lines.push("※ 공단 '검진대상 조회'와 검진표가 최종 기준");
+        var txt = lines.join("\\n");
+        var done = function () {
+          $("copy-status").textContent = "결과를 복사했어요. 가족에게 붙여넣어 보내 보세요.";
+          $("copy-status").className = "action-status is-ok";
+          $("copy-btn").classList.add("is-copied");
+          setTimeout(function () { $("copy-btn").classList.remove("is-copied"); }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done, function () { fallback(txt, done); });
+        } else { fallback(txt, done); }
+      }
+
+      function fallback(txt, done) {
+        var ta = document.createElement("textarea");
+        ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) {
+          $("copy-status").textContent = "복사가 안 됐어요. 결과를 길게 눌러 복사해 주세요.";
+          $("copy-status").className = "action-status is-warn";
+        }
+        document.body.removeChild(ta);
+      }
+
+      [birthEl, sexEl, typeEl, riskEl].forEach(function (el) {
+        el.addEventListener("input", render);
+        el.addEventListener("change", render);
+      });
+      var presets = document.querySelectorAll(".preset-btn");
+      for (var p = 0; p < presets.length; p++) {
+        presets[p].addEventListener("click", function () {
+          birthEl.value = this.getAttribute("data-birth");
+          render();
+        });
+      }
+      $("copy-btn").addEventListener("click", copyText);
+      render();
+    })();
+  </script>
+
+</body>
+</html>
